@@ -1,0 +1,22 @@
+---
+- name: Check M015 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: M015 trigger 1
+      ansible.builtin.debug:
+        msg: "{{ play_hosts }}"
+        verbosity: 1
+    - name: M015 trigger 2
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      loop: '{{ play_hosts }}'
+    - name: M015 control 1
+      ansible.builtin.debug:
+        msg: "{{ ansible_play_batch }}"
+        verbosity: 1
+    - name: M015 control 2
+      ansible.builtin.debug:
+        msg: "play_hosts"
+        verbosity: 1

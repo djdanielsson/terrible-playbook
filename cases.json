@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M015 trigger 1",
+      "expect": "hit",
+      "reason": "Legacy play_hosts magic variable.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M015 trigger 2",
+      "expect": "hit",
+      "reason": "A loop also consumes the deprecated variable.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M015 control 1",
+      "expect": "clean",
+      "reason": "Current equivalent.",
+      "line": 15
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M015 control 2",
+      "expect": "clean",
+      "reason": "Literal label does not read the variable.",
+      "line": 19
+    }
+  ],
+  "id": "M015",
+  "validator": "Native",
+  "description": "Use ansible_play_batch instead of deprecated play_hosts variable (removed in 2.23)",
+  "implemented": true,
+  "scope": "task"
+}
