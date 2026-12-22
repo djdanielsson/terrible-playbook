@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Removed modules may also produce syntax or modernization diagnostics."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L004 trigger",
+      "expect": "hit",
+      "reason": "Legacy bare include is deprecated and removed from current core.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L004 control",
+      "expect": "clean",
+      "reason": "include_tasks is the supported replacement.",
+      "line": 8
+    }
+  ],
+  "id": "L004",
+  "validator": "OPA",
+  "description": "Do not use deprecated modules.",
+  "implemented": true,
+  "scope": "task"
+}
