@@ -1,0 +1,17 @@
+---
+- name: Check Jinja position in task names
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Render {{ fixture_color }} configuration
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Configure {{ fixture_color }}
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Configure a fixed color
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
