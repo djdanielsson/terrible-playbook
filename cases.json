@@ -1,0 +1,34 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Enforcement target is core 2.23."
+  ],
+  "cases": [
+    {
+      "path": "inventory.yml",
+      "anchor": "fixture-color:",
+      "expect": "hit",
+      "reason": "Hyphen is invalid in a Python identifier.",
+      "line": 5
+    },
+    {
+      "path": "inventory.yml",
+      "anchor": "9fixture:",
+      "expect": "hit",
+      "reason": "Leading digit is invalid in a Python identifier.",
+      "line": 6
+    },
+    {
+      "path": "inventory.yml",
+      "anchor": "fixture_color2:",
+      "expect": "clean",
+      "reason": "Identifier permits underscores and a nonleading digit.",
+      "line": 7
+    }
+  ],
+  "id": "M026",
+  "validator": "Native",
+  "description": "Inventory variable names must be valid Python identifiers (enforced in 2.23)",
+  "implemented": true,
+  "scope": "task"
+}
