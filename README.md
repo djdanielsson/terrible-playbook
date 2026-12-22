@@ -1,27 +1,30 @@
-# terrible-playbook
+# L021
 
-A deliberately terrible Ansible playbook designed to trigger every possible
-[APME](https://github.com/ansible/apme) validation rule. This repo exists
-for demo and testing purposes — **do not use this as a reference for writing
-Ansible content.**
+Set mode explicitly for file/copy/template.
 
-## What's wrong with it?
+Validator: **OPA**. Scope: **task**.
+Primary playbook: [playbook.yml](playbook.yml).
 
-Everything. This playbook violates ~50 lint, modernization, risk, policy,
-and secrets-detection rules simultaneously, including:
+These are static fixtures for APME. Do not execute them with Ansible.
+The expectations follow the documented intent. Incidental findings from other rules are allowed.
+A clean case means this rule should not report the indicated case.
 
-- Short module names instead of FQCN
-- `shell` where `command` suffices, `command` where a module exists
-- Missing `changed_when`, `mode`, `name`, `no_log`
-- Hardcoded secrets (API keys, passwords, private keys)
-- Deprecated bare `include`, `with_items`, Python 2 interpreter
-- Parameterized command execution, downloads from untrusted sources
-- Argspec violations on `community.general` modules
-- Tabs in YAML, bad Jinja spacing, implicit state
-- A role with no `meta/main.yml`
+## Expected results
 
-## Usage
+| Expect | Source | Anchor | Rationale |
+| --- | --- | --- | --- |
+| **hit** | [`playbook.yml:6`](playbook.yml#L6) | name: L021 trigger 1 | New files can inherit an unsafe default. |
+| **hit** | [`playbook.yml:10`](playbook.yml#L10) | name: L021 trigger 2 | New directory has no explicit mode. |
+| **hit** | [`playbook.yml:14`](playbook.yml#L14) | name: L021 trigger 3 | Rendered file has no explicit mode. |
+| **clean** | [`playbook.yml:18`](playbook.yml#L18) | name: L021 control 1 | Mode is specified explicitly. |
+| **clean** | [`playbook.yml:23`](playbook.yml#L23) | name: L021 control 2 | No permission needs to be established for a path being deleted. |
+| **clean** | [`playbook.yml:27`](playbook.yml#L27) | name: L021 control 3 | Preserve explicitly chooses the source mode. |
+
+## Scan
 
 ```bash
-apme scan /path/to/terrible-playbook
+apme check --json -vv --skip-dep-scan .
 ```
+
+For initial findings, use the assessment view or the assessment tool on branch `apme/fixtures/all`.
+The CLI can format and apply automatic fixes in memory before returning its final findings. Inspect the initial findings, the proposed diff, and the validator diagnostics before interpreting an empty final report.
