@@ -1,0 +1,18 @@
+---
+- name: Check L102 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L102 trigger 1
+      ansible.builtin.set_fact:
+        ansible_play_hosts: ["fixture_host"]
+    - name: L102 trigger 2
+      ansible.builtin.set_fact:
+        hostvars: {}
+    - name: L102 control 1
+      ansible.builtin.set_fact:
+        fixture_play_hosts: ["fixture_host"]
+    - name: L102 control 2
+      ansible.builtin.debug:
+        msg: "{{ ansible_play_hosts }}"
+        verbosity: 1
