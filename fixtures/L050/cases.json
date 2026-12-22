@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L050 trigger 1",
+      "expect": "hit",
+      "reason": "CamelCase with uppercase characters.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L050 trigger 2",
+      "expect": "hit",
+      "reason": "All capitals is not lowercase snake case.",
+      "line": 9
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L050 control 1",
+      "expect": "clean",
+      "reason": "Valid lowercase snake case.",
+      "line": 12
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L050 control 2",
+      "expect": "clean",
+      "reason": "A numeric suffix is allowed in a valid identifier.",
+      "line": 15
+    }
+  ],
+  "id": "L050",
+  "validator": "Native",
+  "description": "Variable names: lowercase, underscores.",
+  "implemented": true,
+  "scope": "task"
+}

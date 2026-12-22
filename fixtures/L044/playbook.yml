@@ -1,0 +1,19 @@
+---
+- name: Check L044 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L044 trigger 1
+      ansible.builtin.apt:
+        name: "fixture-package"
+    - name: L044 trigger 2
+      ansible.builtin.file:
+        path: "/tmp/apme-fixture/item"
+    - name: L044 control 1
+      ansible.builtin.apt:
+        name: "fixture-package"
+        state: "present"
+    - name: L044 control 2
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1

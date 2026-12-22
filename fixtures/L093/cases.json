@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "roles/fixture_role/tasks/main.yml",
+      "anchor": "name: L093 trigger",
+      "expect": "hit",
+      "reason": "set_fact overwrites a predefined role default.",
+      "line": 2
+    },
+    {
+      "path": "roles/fixture_role/tasks/main.yml",
+      "anchor": "name: L093 control",
+      "expect": "clean",
+      "reason": "Uses a dedicated internal fact instead.",
+      "line": 5
+    }
+  ],
+  "id": "L093",
+  "validator": "Native",
+  "description": "Do not override role defaults/vars with set_fact.",
+  "implemented": true,
+  "scope": "task"
+}

@@ -1,0 +1,78 @@
+---
+- name: Stage an offline deployment fixture
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  vars:
+    fixture_download_url: "http://downloads.invalid/fixture.txt"
+    fixture_destination: "/tmp/apme-fixture/report.txt"
+    fixture_fixture_password: "synthetic-placeholder"
+  tasks:
+    - name: fetch the input fixture
+      get_url:
+        url: "{{ fixture_download_url }}"
+        dest: /tmp/apme-fixture/input.txt
+
+    - name: Render configuration using inline Jinja
+      ansible.builtin.copy:
+        content: "fixture_report={{ fixture_destination }}"
+        dest: /tmp/apme-fixture/config.txt
+
+    - name: Run an unnecessarily complex shell task
+      ansible.builtin.shell:
+        cmd: "/usr/bin/printf %s fixture"
+      register: fixture_result
+
+    - name: Report unexpected change immediately
+      ansible.builtin.debug:
+        msg: "{{fixture_result.stdout}}"
+      when: "{{ fixture_result.changed }}"
+
+    - name: Display the fixture password
+      ansible.builtin.debug:
+        msg: "{{ fixture_fixture_password }}"
+
+    - name: Remove a parameter selected report
+      ansible.builtin.file:
+        path: "{{ fixture_destination }}"
+        state: absent
+
+- name: Stage the comparable fixed deployment
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Fetch a pinned fixture URL
+      ansible.builtin.get_url:
+        url: https://downloads.invalid/fixture.txt
+        dest: /tmp/apme-fixture/input.txt
+        mode: "0644"
+
+    - name: Render a separate template with an explicit mode
+      ansible.builtin.template:
+        src: report.j2
+        dest: /tmp/apme-fixture/report.txt
+        mode: "0644"
+        backup: true
+
+    - name: Run the command without invoking a shell
+      ansible.builtin.command:
+        argv: [/usr/bin/printf, "%s", fixture]
+      changed_when: false
+
+    - name: Record a protected fixture marker
+      ansible.builtin.debug:
+        msg: "{{ fixture_fixture_password }}"
+        verbosity: 1
+      no_log: true
+      vars:
+        fixture_fixture_password: "synthetic-placeholder"
+
+    - name: Remove a known fixture artifact
+      ansible.builtin.file:
+        path: /tmp/apme-fixture/report-old.txt
+        state: absent
+
+- name: Run the fixed status role
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  roles:
+    - role: fixture_status

@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Scan the whole directory so APME can see the scenario and referenced files. Molecule does not need to be installed or run."
+  ],
+  "cases": [
+    {
+      "path": "molecule/trigger/molecule.yml",
+      "anchor": "",
+      "expect": "hit",
+      "reason": "One configured lifecycle item is unknown.",
+      "line": null
+    },
+    {
+      "path": "molecule/control/molecule.yml",
+      "anchor": "",
+      "expect": "clean",
+      "reason": "Documented lifecycle actions are valid, including repeated verification.",
+      "line": null
+    }
+  ],
+  "id": "L117",
+  "validator": "Native",
+  "description": "Molecule scenario sequence contains an invalid action.",
+  "implemented": true,
+  "scope": "collection"
+}

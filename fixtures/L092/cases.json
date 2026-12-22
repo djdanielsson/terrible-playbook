@@ -1,0 +1,32 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Display {{ item }}",
+      "expect": "hit",
+      "reason": "Default loop item is interpolated into the task name.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Display custom {{ item_color }}",
+      "expect": "hit",
+      "reason": "A custom loop variable is also restricted.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Display each fixture color",
+      "expect": "clean",
+      "reason": "Loop operation has a stable task name.",
+      "line": 18
+    }
+  ],
+  "id": "L092",
+  "validator": "Native",
+  "description": "Avoid loop variable references in task names.",
+  "implemented": true,
+  "scope": "task"
+}

@@ -1,0 +1,41 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Use ansible-core 2.19 or later."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M006 trigger 1",
+      "expect": "hit",
+      "reason": "Privilege escalation and blanket ignore_errors coexist.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M006 control 1",
+      "expect": "clean",
+      "reason": "No become timeout is possible in this task.",
+      "line": 12
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M006 control 2",
+      "expect": "clean",
+      "reason": "Task has no expectation that ignore_errors catches escalation timeout.",
+      "line": 18
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M006 control 3",
+      "expect": "clean",
+      "reason": "No escalation is enabled.",
+      "line": 24
+    }
+  ],
+  "id": "M006",
+  "validator": "OPA",
+  "description": "become with ignore_errors will not catch timeout in 2.19+.",
+  "implemented": true,
+  "scope": "task"
+}

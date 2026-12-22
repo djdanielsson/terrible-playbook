@@ -1,0 +1,29 @@
+---
+- name: Use run once at play level
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  run_once: true
+  tasks:
+    - name: Show once under play setting
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+
+- name: Use run once at task level
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Show once under task setting
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      run_once: true
+    - name: Show once flag disabled
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      run_once: false
+    - name: Show on every host
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1

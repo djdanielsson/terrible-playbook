@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Remove an entirely variable path",
+      "expect": "hit",
+      "reason": "The variable selects the path to delete.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Remove an artifact under a variable directory",
+      "expect": "hit",
+      "reason": "Only one path segment needs to be variable.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Remove an explicitly named fixture artifact",
+      "expect": "clean",
+      "reason": "The deletion path is fixed.",
+      "line": 14
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Ensure a variable directory exists",
+      "expect": "clean",
+      "reason": "A variable path alone does not make this a deletion.",
+      "line": 18
+    }
+  ],
+  "id": "R115",
+  "validator": "Native",
+  "description": "File deletion uses a parameterized path.",
+  "implemented": true,
+  "scope": "task"
+}

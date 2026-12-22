@@ -1,0 +1,32 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L049 trigger 1",
+      "expect": "hit",
+      "reason": "Custom loop variable lacks item prefix.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L049 control 1",
+      "expect": "clean",
+      "reason": "Explicit loop variable uses the preferred prefix.",
+      "line": 13
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L049 control 2",
+      "expect": "clean",
+      "reason": "Default item variable is in use.",
+      "line": 20
+    }
+  ],
+  "id": "L049",
+  "validator": "Native",
+  "description": "Loop variable should use prefix (e.g. item_).",
+  "implemented": true,
+  "scope": "task"
+}

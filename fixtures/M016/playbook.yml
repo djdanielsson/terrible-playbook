@@ -1,0 +1,24 @@
+---
+- name: Check M016 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: M016 trigger 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when:
+    - name: M016 trigger 2
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when: ''
+    - name: M016 control 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: M016 control 2
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when: fixture_enabled | default(false) | bool

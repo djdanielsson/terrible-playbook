@@ -1,0 +1,32 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Render {{ fixture_color }} configuration",
+      "expect": "hit",
+      "reason": "Literal text follows a Jinja expression in the name.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Configure {{ fixture_color }}",
+      "expect": "clean",
+      "reason": "Expression is at the end.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Configure a fixed color",
+      "expect": "clean",
+      "reason": "No Jinja.",
+      "line": 14
+    }
+  ],
+  "id": "L070",
+  "validator": "OPA",
+  "description": "Jinja in task names should only appear at the end of the name string.",
+  "implemented": true,
+  "scope": "task"
+}

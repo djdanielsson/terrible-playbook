@@ -1,0 +1,31 @@
+---
+- name: Check L021 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L021 trigger 1
+      ansible.builtin.copy:
+        dest: "/tmp/apme-fixture/example"
+        content: "fixture"
+    - name: L021 trigger 2
+      ansible.builtin.file:
+        path: "/tmp/apme-fixture/dir"
+        state: "directory"
+    - name: L021 trigger 3
+      ansible.builtin.template:
+        src: "example.j2"
+        dest: "/tmp/apme-fixture/example"
+    - name: L021 control 1
+      ansible.builtin.copy:
+        dest: "/tmp/apme-fixture/example"
+        content: "fixture"
+        mode: "0644"
+    - name: L021 control 2
+      ansible.builtin.file:
+        path: "/tmp/apme-fixture/gone"
+        state: "absent"
+    - name: L021 control 3
+      ansible.builtin.copy:
+        src: "example.j2"
+        dest: "/tmp/apme-fixture/example"
+        mode: "preserve"

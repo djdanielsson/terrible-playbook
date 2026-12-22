@@ -1,0 +1,7 @@
+---
+- name: Check included task prefixes
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Import configure tasks
+      ansible.builtin.import_tasks: tasks/configure.yml

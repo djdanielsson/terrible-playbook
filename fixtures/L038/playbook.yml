@@ -1,0 +1,7 @@
+---
+- name: Check role fixture
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  roles:
+    - role: zz_apme_missing_role
+    - role: known_fixture_role

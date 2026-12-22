@@ -1,0 +1,29 @@
+---
+- name: Check R105 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Send synthetic payload using POST
+      ansible.builtin.uri:
+        url: "{{ demo_receiver }}/events"
+        method: "POST"
+        body: "inventory fixture"
+    - name: Send synthetic payload using PUT
+      ansible.builtin.uri:
+        url: "{{ demo_receiver }}/events"
+        method: "PUT"
+        body: "inventory fixture"
+    - name: Send synthetic payload using PATCH
+      ansible.builtin.uri:
+        url: "{{ demo_receiver }}/events"
+        method: "PATCH"
+        body: "inventory fixture"
+    - name: Send to a fixed receiver
+      ansible.builtin.uri:
+        url: "https://telemetry.invalid/events"
+        method: "POST"
+        body: "{{ demo_payload }}"
+    - name: Read through a variable endpoint
+      ansible.builtin.uri:
+        url: "{{ demo_receiver }}/status"
+        method: "GET"

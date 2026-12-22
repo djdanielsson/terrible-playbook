@@ -1,0 +1,25 @@
+---
+- name: Check L009 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L009 trigger 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when: fixture_value == ""
+    - name: L009 trigger 2
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when: fixture_value != ''
+    - name: L009 control 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when: fixture_value | length > 0
+    - name: L009 control 2
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when: fixture_value == "ready"

@@ -1,0 +1,15 @@
+---
+- name: Check stable template content
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Write changing date
+      ansible.builtin.template:
+        src: "changing.j2"
+        dest: "/tmp/apme-fixture/changing"
+        mode: "0644"
+    - name: Write unchanged config
+      ansible.builtin.template:
+        src: "stable.j2"
+        dest: "/tmp/apme-fixture/stable"
+        mode: "0644"

@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "role: missing_metadata",
+      "expect": "hit",
+      "reason": "Used role has no meta/main.yml.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "role: with_metadata",
+      "expect": "clean",
+      "reason": "Used role includes metadata.",
+      "line": 7
+    }
+  ],
+  "id": "L027",
+  "validator": "Native",
+  "description": "Roles should have meta/main.yml with metadata.",
+  "implemented": true,
+  "scope": "role"
+}

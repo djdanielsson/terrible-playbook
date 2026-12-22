@@ -1,0 +1,21 @@
+---
+- name: Check M023 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: M023 trigger 1
+      ansible.builtin.debug:
+        msg: "{{ lookup('ansible.builtin.url', 'https://lookup.invalid/a', follow_redirects='yes') }}"
+        verbosity: 1
+    - name: M023 trigger 2
+      ansible.builtin.debug:
+        msg: "{{ lookup('ansible.builtin.url', 'https://lookup.invalid/b', follow_redirects='no') }}"
+        verbosity: 1
+    - name: M023 control 1
+      ansible.builtin.debug:
+        msg: "{{ lookup('ansible.builtin.url', 'https://lookup.invalid/c', follow_redirects=true) }}"
+        verbosity: 1
+    - name: M023 control 2
+      ansible.builtin.debug:
+        msg: "{{ lookup('ansible.builtin.url', 'https://lookup.invalid/d', follow_redirects=false) }}"
+        verbosity: 1

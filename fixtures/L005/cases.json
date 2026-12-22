@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L005 trigger",
+      "expect": "hit",
+      "reason": "Action uses a community collection.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L005 control",
+      "expect": "clean",
+      "reason": "A built-in action is not a community collection action.",
+      "line": 13
+    }
+  ],
+  "id": "L005",
+  "validator": "OPA",
+  "description": "Community collection module detected; use certified or validated collections.",
+  "implemented": true,
+  "scope": "task"
+}

@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L014 trigger",
+      "expect": "hit",
+      "reason": "Uses a task conditional as a change-triggered handler.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L014 control",
+      "expect": "clean",
+      "reason": "The conditional checks a status code rather than change state.",
+      "line": 11
+    }
+  ],
+  "id": "L014",
+  "validator": "OPA",
+  "description": "Use notify/handler instead of when: result.changed.",
+  "implemented": true,
+  "scope": "task"
+}

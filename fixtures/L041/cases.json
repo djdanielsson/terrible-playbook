@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "- ansible.builtin.debug:",
+      "expect": "hit",
+      "reason": "Playbook task action key appears before name.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Name precedes action",
+      "expect": "clean",
+      "reason": "Task follows canonical name-first order.",
+      "line": 10
+    }
+  ],
+  "id": "L041",
+  "validator": "Native",
+  "description": "Task keys should follow canonical order (e.g. name before module).",
+  "implemented": true,
+  "scope": "task"
+}

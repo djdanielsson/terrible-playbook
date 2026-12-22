@@ -1,0 +1,28 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Scan the whole directory so APME can see the scenario and referenced files. Molecule does not need to be installed or run.",
+    "Other config boundaries include malformed YAML, duplicate keys, and unknown configuration fields."
+  ],
+  "cases": [
+    {
+      "path": "molecule/trigger/molecule.yml",
+      "anchor": "",
+      "expect": "hit",
+      "reason": "Provisioner must be a mapping; scalar violates the selected schema.",
+      "line": null
+    },
+    {
+      "path": "molecule/control/molecule.yml",
+      "anchor": "",
+      "expect": "clean",
+      "reason": "Provisioner mapping has supported shape.",
+      "line": null
+    }
+  ],
+  "id": "L115",
+  "validator": "Native",
+  "description": "Molecule configuration does not match the supported profile.",
+  "implemented": true,
+  "scope": "collection"
+}

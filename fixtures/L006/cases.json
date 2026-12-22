@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L006 trigger 1",
+      "expect": "hit",
+      "reason": "A dedicated file module can create the directory.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L006 trigger 2",
+      "expect": "hit",
+      "reason": "A dedicated service module can start a service.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L006 control 1",
+      "expect": "clean",
+      "reason": "The dedicated module is used.",
+      "line": 14
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L006 control 2",
+      "expect": "clean",
+      "reason": "There is no system state to manage with a dedicated Ansible module.",
+      "line": 19
+    }
+  ],
+  "id": "L006",
+  "validator": "OPA",
+  "description": "Use dedicated module instead of command.",
+  "implemented": true,
+  "scope": "task"
+}

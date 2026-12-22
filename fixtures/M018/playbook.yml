@@ -1,0 +1,19 @@
+---
+- name: Use the removed Paramiko connection
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  connection: paramiko_ssh
+  tasks:
+    - name: Read Paramiko fixture
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+- name: Use the SSH connection
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  connection: ssh
+  tasks:
+    - name: Read SSH fixture
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1

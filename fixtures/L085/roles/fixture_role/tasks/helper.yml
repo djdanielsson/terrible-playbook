@@ -1,0 +1,4 @@
+---
+- name: Display helper label
+  ansible.builtin.debug:
+    msg: fixture

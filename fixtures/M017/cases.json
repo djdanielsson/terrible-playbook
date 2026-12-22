@@ -1,0 +1,34 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Deprecation target is core 2.23."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M017 trigger 1",
+      "expect": "hit",
+      "reason": "Action value is a mapping.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M017 control 1",
+      "expect": "clean",
+      "reason": "String action remains supported.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M017 control 2",
+      "expect": "clean",
+      "reason": "Direct module key is supported.",
+      "line": 12
+    }
+  ],
+  "id": "M017",
+  "validator": "OPA",
+  "description": "action: with a mapping value is deprecated; use string form or module key directly (2.23)",
+  "implemented": true,
+  "scope": "task"
+}

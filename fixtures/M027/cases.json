@@ -1,0 +1,41 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Deprecation target is core 2.23."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M027 trigger 1",
+      "expect": "hit",
+      "reason": "Inline key=value arguments are mixed with task args.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M027 control 1",
+      "expect": "clean",
+      "reason": "Inline-only use does not mix argument styles.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M027 control 2",
+      "expect": "clean",
+      "reason": "Structured module mapping does not mix arguments.",
+      "line": 12
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M027 control 3",
+      "expect": "clean",
+      "reason": "An equals sign in a command operand is not an inline module option.",
+      "line": 17
+    }
+  ],
+  "id": "M027",
+  "validator": "Native",
+  "description": "Mixing inline k=v arguments with args: mapping is deprecated (2.23)",
+  "implemented": true,
+  "scope": "task"
+}

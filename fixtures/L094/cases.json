@@ -1,0 +1,32 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "templates/changing.j2",
+      "anchor": "ansible_date_time.iso8601",
+      "expect": "hit",
+      "reason": "Dynamic timestamp makes identical deployments appear changed.",
+      "line": 1
+    },
+    {
+      "path": "templates/changing.j2",
+      "anchor": "now(utc=true)",
+      "expect": "hit",
+      "reason": "Rendering current time also makes content unstable.",
+      "line": 2
+    },
+    {
+      "path": "templates/stable.j2",
+      "anchor": "fixture_release_date",
+      "expect": "clean",
+      "reason": "A release date supplied as data stays stable across deployments.",
+      "line": 1
+    }
+  ],
+  "id": "L094",
+  "validator": "Native",
+  "description": "Do not put dynamic dates in templates; breaks change detection.",
+  "implemented": true,
+  "scope": "task"
+}

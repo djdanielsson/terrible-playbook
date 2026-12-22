@@ -1,0 +1,21 @@
+---
+- name: Check R113 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Install a variable package
+      ansible.builtin.apt:
+        name: "{{ demo_pkg }}"
+        state: "present"
+    - name: Install a mixed package list
+      ansible.builtin.dnf:
+        name: ["apme-fixed", "{{ demo_pkg }}"]
+        state: "present"
+    - name: Install fixed packages
+      ansible.builtin.dnf:
+        name: ["apme-fixed", "apme-static"]
+        state: "present"
+    - name: Remove a variable package
+      ansible.builtin.apt:
+        name: "{{ demo_pkg }}"
+        state: "absent"

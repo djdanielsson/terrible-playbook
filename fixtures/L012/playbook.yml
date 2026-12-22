@@ -1,0 +1,22 @@
+---
+- name: Check L012 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L012 trigger 1
+      ansible.builtin.apt:
+        name: "fixture-package"
+        state: "latest"
+    - name: L012 trigger 2
+      ansible.builtin.dnf:
+        name: ["fixture-package"]
+        state: "latest"
+    - name: L012 control 1
+      ansible.builtin.apt:
+        name: "fixture-package=1.0"
+        state: "present"
+    - name: L012 control 2
+      ansible.builtin.file:
+        path: "/tmp/apme-fixture/latest"
+        state: "touch"
+        mode: "0644"

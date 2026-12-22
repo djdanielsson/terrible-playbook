@@ -1,0 +1,17 @@
+---
+- name: Check L005 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L005 trigger
+      community.general.ini_file:
+        path: /tmp/apme-fixture/settings.ini
+        section: fixture
+        option: color
+        value: blue
+        mode: '0644'
+    - name: L005 control
+      ansible.builtin.copy:
+        dest: /tmp/apme-fixture/settings.ini
+        content: '[fixture]'
+        mode: '0644'

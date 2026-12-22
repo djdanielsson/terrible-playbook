@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Payloads are inert placeholder text, not real encrypted secrets. Do not decrypt or execute. Deprecation target is core 2.23."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "!vault-encrypted",
+      "expect": "hit",
+      "reason": "Deprecated legacy tag.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "!vault |",
+      "expect": "clean",
+      "reason": "Supported vault tag.",
+      "line": 9
+    }
+  ],
+  "id": "M020",
+  "validator": "Native",
+  "description": "Use !vault instead of deprecated !vault-encrypted tag (2.23)",
+  "implemented": true,
+  "scope": "task"
+}

@@ -1,0 +1,21 @@
+---
+- name: Check L010 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L010 trigger 1
+      ansible.builtin.command:
+        cmd: "/usr/bin/printf %s fixture"
+      changed_when: false
+      ignore_errors: true
+    - name: L010 control 1
+      ansible.builtin.command:
+        cmd: "/usr/bin/printf %s fixture"
+      changed_when: false
+      ignore_errors: false
+    - name: L010 control 2
+      ansible.builtin.command:
+        cmd: "/usr/bin/printf %s fixture"
+      changed_when: false
+      register: fixture_result
+      failed_when: fixture_result.rc not in [0, 2]

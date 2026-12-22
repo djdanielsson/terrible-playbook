@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "inventory.yml",
+      "anchor": "east-fixture:",
+      "expect": "hit",
+      "reason": "YAML inventory group name contains a hyphen.",
+      "line": 4
+    },
+    {
+      "path": "hosts.ini",
+      "anchor": "[west-fixture]",
+      "expect": "hit",
+      "reason": "INI group name also contains a hyphen.",
+      "line": 1
+    },
+    {
+      "path": "inventory.yml",
+      "anchor": "apme_fixture_hosts:",
+      "expect": "clean",
+      "reason": "Underscore in group name is valid.",
+      "line": 7
+    },
+    {
+      "path": "hosts.ini",
+      "anchor": "host-with-dashes",
+      "expect": "clean",
+      "reason": "Hyphens in host names are allowed and do not describe groups.",
+      "line": 2
+    }
+  ],
+  "id": "L111",
+  "validator": "Native",
+  "description": "Inventory group names should not contain hyphens.",
+  "implemented": true,
+  "scope": "inventory"
+}

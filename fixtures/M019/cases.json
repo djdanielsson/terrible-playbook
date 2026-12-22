@@ -1,0 +1,34 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Deprecation target is core 2.23. Ansible YAML parsing may report unsupported tags on some versions."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "!!omap",
+      "expect": "hit",
+      "reason": "Legacy ordered map tag.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "!!pairs",
+      "expect": "hit",
+      "reason": "Legacy pairs tag.",
+      "line": 9
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "fixture_mapping:",
+      "expect": "clean",
+      "reason": "Plain mapping preserves insertion order.",
+      "line": 12
+    }
+  ],
+  "id": "M019",
+  "validator": "Native",
+  "description": "!!omap and !!pairs YAML tags are deprecated; standard YAML mappings preserve order in Python 3.7+ (2.23)",
+  "implemented": true,
+  "scope": "task"
+}

@@ -1,0 +1,19 @@
+---
+- name: Select a third party strategy
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  strategy: mitogen_linear
+  tasks:
+    - name: Show third party case
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+- name: Select a maintained builtin strategy
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  strategy: ansible.builtin.linear
+  tasks:
+    - name: Show builtin case
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1

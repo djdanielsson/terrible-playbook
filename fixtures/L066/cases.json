@@ -1,0 +1,32 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Check role fixture",
+      "expect": "hit",
+      "reason": "Play contains both roles and tasks.",
+      "line": 2
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Roles only fixture",
+      "expect": "clean",
+      "reason": "Roles without tasks.",
+      "line": 13
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Named clean fixture play",
+      "expect": "clean",
+      "reason": "Tasks without roles.",
+      "line": 19
+    }
+  ],
+  "id": "L066",
+  "validator": "OPA",
+  "description": "Do not mix roles and tasks in the same play.",
+  "implemented": true,
+  "scope": "play"
+}

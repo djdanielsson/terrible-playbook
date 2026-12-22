@@ -1,0 +1,13 @@
+---
+- name: Check P003 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: P003 trigger
+      ansible.builtin.file:
+        path: "/tmp/apme-fixture/test"
+        state: "apme_fixture_bad_state"
+    - name: P003 control
+      ansible.builtin.file:
+        path: "/tmp/apme-fixture/test"
+        state: "directory"

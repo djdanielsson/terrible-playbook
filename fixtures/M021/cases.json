@@ -1,0 +1,41 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Deprecation target is core 2.23."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M021 trigger 1",
+      "expect": "hit",
+      "reason": "Explicit null args keyword.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M021 trigger 2",
+      "expect": "hit",
+      "reason": "Empty mapping provides no arguments.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M021 control 1",
+      "expect": "clean",
+      "reason": "Absent args key.",
+      "line": 16
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M021 control 2",
+      "expect": "clean",
+      "reason": "Nonempty args supplies a supported option.",
+      "line": 20
+    }
+  ],
+  "id": "M021",
+  "validator": "OPA",
+  "description": "Empty args: keyword on a task is deprecated; remove it (2.23)",
+  "implemented": true,
+  "scope": "task"
+}

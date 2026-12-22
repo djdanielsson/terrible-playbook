@@ -1,0 +1,24 @@
+---
+- name: Check M021 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: M021 trigger 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      args:
+    - name: M021 trigger 2
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      args: {}
+    - name: M021 control 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: M021 control 2
+      ansible.builtin.command: /usr/bin/printf fixture
+      args:
+        chdir: /tmp
+      changed_when: false

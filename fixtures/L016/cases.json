@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L016 trigger",
+      "expect": "hit",
+      "reason": "No time limit results in an interactive prompt.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L016 control",
+      "expect": "clean",
+      "reason": "A seconds value gives a finite pause.",
+      "line": 9
+    }
+  ],
+  "id": "L016",
+  "validator": "OPA",
+  "description": "pause without seconds/minutes prompts for input.",
+  "implemented": true,
+  "scope": "task"
+}

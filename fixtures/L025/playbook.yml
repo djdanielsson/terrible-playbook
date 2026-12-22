@@ -1,0 +1,21 @@
+---
+- name: lowercase play starts
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: lowercase task starts
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Uppercase task starts
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+- name: Named clean fixture play
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Show fixture label
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1

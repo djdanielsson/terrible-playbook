@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Import an RPM trust key from a variable",
+      "expect": "hit",
+      "reason": "The variable chooses the trust anchor.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Import an APT trust key with a variable ID",
+      "expect": "hit",
+      "reason": "The variable chooses the key ID.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Import an RPM trust key from a fixed source",
+      "expect": "clean",
+      "reason": "The source is literal.",
+      "line": 14
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Display the key location",
+      "expect": "clean",
+      "reason": "Displaying a value does not change trust configuration.",
+      "line": 18
+    }
+  ],
+  "id": "R109",
+  "validator": "Native",
+  "description": "Key or configuration change uses a parameterized value.",
+  "implemented": true,
+  "scope": "task"
+}

@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L009 trigger 1",
+      "expect": "hit",
+      "reason": "Equality against an empty string.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L009 trigger 2",
+      "expect": "hit",
+      "reason": "Inequality against an empty string.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L009 control 1",
+      "expect": "clean",
+      "reason": "Length check is explicit.",
+      "line": 16
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L009 control 2",
+      "expect": "clean",
+      "reason": "A comparison to a nonempty sentinel is allowed.",
+      "line": 21
+    }
+  ],
+  "id": "L009",
+  "validator": "OPA",
+  "description": "Avoid comparison to empty string in when.",
+  "implemented": true,
+  "scope": "task"
+}

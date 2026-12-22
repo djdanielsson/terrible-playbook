@@ -1,0 +1,22 @@
+---
+- name: Check R404 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Report the ordinary variable scope
+      ansible.builtin.debug:
+        msg: "{{ demo_color }}"
+        verbosity: 1
+      vars:
+        demo_color: blue
+    - name: Report without revealing the private variable
+      ansible.builtin.debug:
+        msg: "{{ demo_password }}"
+        verbosity: 1
+      vars:
+        demo_password: synthetic-marker
+      no_log: true
+    - name: Run without task variables
+      ansible.builtin.debug:
+        msg: "constant fixture"
+        verbosity: 1

@@ -1,0 +1,32 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L032 initial definition",
+      "expect": "clean",
+      "reason": "First definition is not a redefinition.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L032 repeated definition",
+      "expect": "hit",
+      "reason": "The same variable is assigned a different value again.",
+      "line": 9
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L032 guarded or distinct control",
+      "expect": "clean",
+      "reason": "A different variable name does not redefine the first.",
+      "line": 12
+    }
+  ],
+  "id": "L032",
+  "validator": "Native",
+  "description": "Variable redefinition may cause confusion.",
+  "implemented": true,
+  "scope": "task"
+}

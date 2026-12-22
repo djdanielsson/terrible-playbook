@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Removal target is core 2.23. Plugin is deliberately not installed for this static scan."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "strategy: mitogen_linear",
+      "expect": "hit",
+      "reason": "Third-party strategy selection is deprecated.",
+      "line": 5
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "strategy: ansible.builtin.linear",
+      "expect": "clean",
+      "reason": "Builtin strategy remains supported.",
+      "line": 14
+    }
+  ],
+  "id": "M025",
+  "validator": "OPA",
+  "description": "Third-party strategy plugins are deprecated; only ansible.builtin strategies are supported (2.23)",
+  "implemented": true,
+  "scope": "play"
+}

@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "For a separate parser-boundary run, replace indentation before the named task with a tab in a temporary copy. A syntax diagnostic may accompany the style diagnostic."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "embedded\ttab",
+      "expect": "hit",
+      "reason": "A source tab violates the literal no-tabs convention while the comment keeps YAML parseable.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Show fixture label",
+      "expect": "clean",
+      "reason": "Ordinary space-indented YAML is clean.",
+      "line": 6
+    }
+  ],
+  "id": "L040",
+  "validator": "Native",
+  "description": "YAML should not contain tabs; use spaces.",
+  "implemented": true,
+  "scope": "playbook"
+}

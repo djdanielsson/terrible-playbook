@@ -1,0 +1,24 @@
+---
+- name: Check M005 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Collect a synthetic command result
+      ansible.builtin.command:
+        cmd: "/usr/bin/printf %s fixture"
+      changed_when: false
+      register: fixture_result
+    - name: Render registered output in a template
+      ansible.builtin.debug:
+        msg: "{{ fixture_result.stdout }}"
+        verbosity: 1
+    - name: Render a local literal in a template
+      ansible.builtin.debug:
+        msg: "{{ fixture_literal }}"
+        verbosity: 1
+      vars:
+        fixture_literal: blue
+    - name: Render a string resembling the registered name
+      ansible.builtin.debug:
+        msg: "fixture_result.stdout"
+        verbosity: 1

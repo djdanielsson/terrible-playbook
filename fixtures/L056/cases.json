@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "The catalog does not name a default ignore pattern. Use a deployment policy with a vendor/** ignore-pattern advisory if available. An ingestion exclusion removes a file before it can receive a rule finding."
+  ],
+  "cases": [
+    {
+      "path": "vendor/roles/fixture_vendor/tasks/main.yml",
+      "anchor": "",
+      "expect": "hit",
+      "reason": "A vendor path should be identified when the scan's configured ignore policy matches vendor content.",
+      "line": null
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "",
+      "expect": "clean",
+      "reason": "The root playbook is outside the designated vendor directory.",
+      "line": null
+    }
+  ],
+  "id": "L056",
+  "validator": "Native",
+  "description": "Path may match ignore pattern.",
+  "implemented": true,
+  "scope": "playbook"
+}

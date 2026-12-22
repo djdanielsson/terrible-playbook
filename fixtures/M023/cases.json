@@ -1,0 +1,41 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "These lookup expressions are scan text only. Deprecation target is core 2.22."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M023 trigger 1",
+      "expect": "hit",
+      "reason": "Deprecated string yes value.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M023 trigger 2",
+      "expect": "hit",
+      "reason": "Deprecated string no value.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M023 control 1",
+      "expect": "clean",
+      "reason": "Boolean true replaces string yes.",
+      "line": 14
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M023 control 2",
+      "expect": "clean",
+      "reason": "Boolean false replaces string no.",
+      "line": 18
+    }
+  ],
+  "id": "M023",
+  "validator": "OPA",
+  "description": "follow_redirects: yes/no (string) is deprecated in url lookup; use true/false boolean (2.22)",
+  "implemented": true,
+  "scope": "task"
+}

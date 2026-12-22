@@ -1,0 +1,24 @@
+---
+- name: Check L059 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L059 trigger 1
+      ansible.builtin.file:
+        path: "/tmp/apme-fixture/example"
+        state: "link"
+    - name: L059 trigger 2
+      ansible.builtin.uri:
+        url: "https://receiver.invalid/"
+        method: "GET"
+        status_code: ["not-an-integer"]
+    - name: L059 control 1
+      ansible.builtin.file:
+        path: "/tmp/apme-fixture/example"
+        state: "link"
+        src: "/tmp/apme-fixture/source"
+    - name: L059 control 2
+      ansible.builtin.uri:
+        url: "https://receiver.invalid/"
+        method: "GET"
+        status_code: [200, 204]

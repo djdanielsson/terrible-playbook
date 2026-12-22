@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L110 trigger 1",
+      "expect": "hit",
+      "reason": "Debug can expose a sensitive-looking variable.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L110 trigger 2",
+      "expect": "hit",
+      "reason": "Debug var form explicitly leaves logging enabled.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L110 control 1",
+      "expect": "clean",
+      "reason": "Effective no_log suppresses output.",
+      "line": 15
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L110 control 2",
+      "expect": "clean",
+      "reason": "Ordinary non-sensitive variable is not a credential.",
+      "line": 20
+    }
+  ],
+  "id": "L110",
+  "validator": "Native",
+  "description": "Debug tasks should not log sensitive variables without no_log.",
+  "implemented": true,
+  "scope": "task"
+}

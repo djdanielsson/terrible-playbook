@@ -1,0 +1,19 @@
+---
+- name: Load deprecated YAML collection tags
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  vars:
+    fixture_ordered: !!omap
+      - first: blue
+      - second: green
+    fixture_pairs: !!pairs
+      - first: blue
+      - second: green
+    fixture_mapping:
+      first: blue
+      second: green
+  tasks:
+    - name: Show ordered values
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1

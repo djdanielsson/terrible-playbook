@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Embed routine configuration at play level",
+      "expect": "hit",
+      "reason": "Routine port config is set directly in vars.",
+      "line": 2
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Read routine configuration from inventory",
+      "expect": "clean",
+      "reason": "No configuration is embedded in play vars.",
+      "line": 13
+    }
+  ],
+  "id": "L086",
+  "validator": "Native",
+  "description": "Avoid playbook/play vars for routine config; use inventory vars.",
+  "implemented": true,
+  "scope": "play"
+}

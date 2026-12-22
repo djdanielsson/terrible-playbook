@@ -1,0 +1,28 @@
+---
+- name: Check L112 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L112 trigger 1
+      ansible.builtin.git:
+        repo: "https://git.invalid/repo.git"
+        dest: "/tmp/apme-fixture/git"
+    - name: L112 trigger 2
+      ansible.builtin.git:
+        repo: "https://git.invalid/repo.git"
+        dest: "/tmp/apme-fixture/git"
+        version: "HEAD"
+    - name: L112 trigger 3
+      community.general.hg:
+        repo: https://hg.invalid/repo
+        dest: /tmp/apme-fixture/hg
+    - name: L112 control 1
+      ansible.builtin.git:
+        repo: "https://git.invalid/repo.git"
+        dest: "/tmp/apme-fixture/git"
+        version: "v1.2.3"
+    - name: L112 control 2
+      ansible.builtin.git:
+        repo: "https://git.invalid/repo.git"
+        dest: "/tmp/apme-fixture/git"
+        version: "0123456789abcdef0123456789abcdef01234567"

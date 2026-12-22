@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: A001 trigger 1",
+      "expect": "hit",
+      "reason": "The numeric template ID is tied to one controller.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: A001 trigger 2",
+      "expect": "hit",
+      "reason": "Workflow templates also use environment-specific IDs.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: A001 control 1",
+      "expect": "clean",
+      "reason": "The named URL identifies the template by name and organization.",
+      "line": 14
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: A001 control 2",
+      "expect": "clean",
+      "reason": "A numeric inventory ID is not a template ID.",
+      "line": 18
+    }
+  ],
+  "id": "A001",
+  "validator": "Native",
+  "description": "Tasks should use named_url instead of hardcoded template IDs.",
+  "implemented": true,
+  "scope": "task"
+}

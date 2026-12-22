@@ -1,0 +1,20 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "The audit report is scoped to the entire playbook. Check report contents for the negative assertions. As a separate control, remove both remote transfers from a temporary copy and expect no source report."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "",
+      "expect": "hit",
+      "reason": "A playbook level audit report should include downloads.invalid/asset and repositories.invalid/example.git; it should omit the local archive path and the unrelated URL in debug output.",
+      "line": null
+    }
+  ],
+  "id": "R401",
+  "validator": "Native",
+  "description": "Report inbound transfer sources.",
+  "implemented": true,
+  "scope": "playbook"
+}

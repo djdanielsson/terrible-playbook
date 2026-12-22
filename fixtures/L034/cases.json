@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "group_vars/all.yml",
+      "anchor": "fixture_color:",
+      "expect": "hit",
+      "reason": "The same host gets a higher-precedence group or host value; the all-level value may be unused for the scanned host.",
+      "line": 2
+    },
+    {
+      "path": "group_vars/all.yml",
+      "anchor": "fixture_port:",
+      "expect": "clean",
+      "reason": "No higher-precedence group redefines this setting.",
+      "line": 3
+    }
+  ],
+  "id": "L034",
+  "validator": "Native",
+  "description": "Lower-precedence override may be unused.",
+  "implemented": true,
+  "scope": "inventory"
+}

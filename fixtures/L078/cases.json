@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L078 trigger 1",
+      "expect": "hit",
+      "reason": "Dictionary key is read by dot access.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L078 trigger 2",
+      "expect": "hit",
+      "reason": "Nested dictionary keys are also read by dot access.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L078 control 1",
+      "expect": "clean",
+      "reason": "Explicit bracket notation.",
+      "line": 14
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L078 control 2",
+      "expect": "clean",
+      "reason": "No dictionary key access.",
+      "line": 18
+    }
+  ],
+  "id": "L078",
+  "validator": "Native",
+  "description": "Use bracket notation for dict key access in Jinja.",
+  "implemented": true,
+  "scope": "task"
+}

@@ -1,0 +1,34 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Use a deployment with Gitleaks enabled. The credential-shaped value is fabricated and has never been issued. SEC:* represents the family of detectors installed by that deployment. These cases exercise an APME integration boundary, and the deployed provider-specific rules may require their own synthetic vectors."
+  ],
+  "cases": [
+    {
+      "path": "group_vars/all/fixture.yml",
+      "anchor": "fixture_generic_api_key:",
+      "expect": "hit",
+      "reason": "A synthetic high-entropy value sits in an API key assignment. The concrete SEC detector ID depends on the deployed ruleset.",
+      "line": 2
+    },
+    {
+      "path": "group_vars/all/fixture.yml",
+      "anchor": "fixture_placeholder_api_key:",
+      "expect": "clean",
+      "reason": "An obvious placeholder should not be classified as a credential.",
+      "line": 3
+    },
+    {
+      "path": "group_vars/all/fixture.yml",
+      "anchor": "fixture_content_digest:",
+      "expect": "clean",
+      "reason": "A full-length content digest is metadata, not an authentication token.",
+      "line": 4
+    }
+  ],
+  "id": "SEC:*",
+  "validator": "Gitleaks",
+  "description": "Secret/credential detection (delegated to Gitleaks binary).",
+  "implemented": true,
+  "scope": "task"
+}

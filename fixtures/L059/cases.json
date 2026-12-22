@@ -1,0 +1,41 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Use Ansible validator with the baseline core and argspec evaluation enabled. Argument validation should inspect the module without running the playbook."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L059 trigger 1",
+      "expect": "hit",
+      "reason": "A symlink needs src; the runtime argument relationship is unsatisfied.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L059 trigger 2",
+      "expect": "hit",
+      "reason": "The value cannot be coerced to the declared list element type.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L059 control 1",
+      "expect": "clean",
+      "reason": "Both required link fields are provided.",
+      "line": 15
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L059 control 2",
+      "expect": "clean",
+      "reason": "All values satisfy the declared integer element type.",
+      "line": 20
+    }
+  ],
+  "id": "L059",
+  "validator": "Ansible",
+  "description": "Argspec validation (mock/patch-based).",
+  "implemented": true,
+  "scope": "task"
+}

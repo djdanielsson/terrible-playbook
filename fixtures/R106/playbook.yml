@@ -1,0 +1,28 @@
+---
+- name: Check R106 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Download from an entirely variable URL
+      ansible.builtin.get_url:
+        url: "{{ demo_download_url }}"
+        dest: "/tmp/apme-fixture/dynamic.txt"
+        mode: "0644"
+    - name: Download from a templated URL path
+      ansible.builtin.get_url:
+        url: "https://releases.invalid/{{ demo_release }}/asset"
+        dest: "/tmp/apme-fixture/versioned.txt"
+        mode: "0644"
+    - name: Clone a variable repository
+      ansible.builtin.git:
+        repo: "{{ demo_repo }}"
+        dest: "/tmp/apme-fixture/repository"
+        version: "v1.0.0"
+    - name: Download to a variable destination
+      ansible.builtin.get_url:
+        url: "https://releases.invalid/asset"
+        dest: "{{ demo_destination }}"
+        mode: "0644"
+    - name: Read the status of a local fixture
+      ansible.builtin.stat:
+        path: "{{ demo_destination }}"

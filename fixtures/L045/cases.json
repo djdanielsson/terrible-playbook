@@ -1,0 +1,32 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Apply environment inline",
+      "expect": "hit",
+      "reason": "Task embeds a literal environment mapping.",
+      "line": 9
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Use no task environment",
+      "expect": "clean",
+      "reason": "No inline environment.",
+      "line": 15
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Use a variable-backed environment",
+      "expect": "clean",
+      "reason": "Configuration comes from a named variable instead of an inline mapping.",
+      "line": 19
+    }
+  ],
+  "id": "L045",
+  "validator": "Native",
+  "description": "Avoid inline environment in tasks.",
+  "implemented": true,
+  "scope": "task"
+}

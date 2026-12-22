@@ -1,0 +1,53 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L013 trigger 1",
+      "expect": "hit",
+      "reason": "No condition identifies changes.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L013 trigger 2",
+      "expect": "hit",
+      "reason": "Shell lacks a change guard.",
+      "line": 9
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L013 trigger 3",
+      "expect": "hit",
+      "reason": "Raw lacks a change guard.",
+      "line": 12
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L013 control 1",
+      "expect": "clean",
+      "reason": "Read-only command explicitly reports unchanged.",
+      "line": 14
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L013 control 2",
+      "expect": "clean",
+      "reason": "creates constrains execution.",
+      "line": 18
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L013 control 3",
+      "expect": "clean",
+      "reason": "removes constrains execution.",
+      "line": 22
+    }
+  ],
+  "id": "L013",
+  "validator": "OPA",
+  "description": "command/shell/raw need changed_when or creates/removes.",
+  "implemented": true,
+  "scope": "task"
+}

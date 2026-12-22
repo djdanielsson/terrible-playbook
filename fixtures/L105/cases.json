@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Check the two collection roots as independent targets if your APME deployment discovers only one collection per project. For missing-file diagnostics, associate the finding with the collection root even if it reports a nearby manifest."
+  ],
+  "cases": [
+    {
+      "path": "collections/ansible_collections/sample/trigger/galaxy.yml",
+      "anchor": "",
+      "expect": "hit",
+      "reason": "The repository key is absent from galaxy.yml.",
+      "line": null
+    },
+    {
+      "path": "collections/ansible_collections/sample/control/galaxy.yml",
+      "anchor": "",
+      "expect": "clean",
+      "reason": "Manifest includes a repository URL.",
+      "line": null
+    }
+  ],
+  "id": "L105",
+  "validator": "Native",
+  "description": "galaxy.yml should have a repository key.",
+  "implemented": true,
+  "scope": "collection"
+}

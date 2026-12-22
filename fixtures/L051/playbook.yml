@@ -1,0 +1,21 @@
+---
+- name: Check L051 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L051 trigger 1
+      ansible.builtin.debug:
+        msg: "{{fixture_color}}"
+        verbosity: 1
+    - name: L051 trigger 2
+      ansible.builtin.debug:
+        msg: "{{ fixture_color}}"
+        verbosity: 1
+    - name: L051 control 1
+      ansible.builtin.debug:
+        msg: "{{ fixture_color }}"
+        verbosity: 1
+    - name: L051 control 2
+      ansible.builtin.debug:
+        msg: "{literal fixture text}"
+        verbosity: 1

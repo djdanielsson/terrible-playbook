@@ -1,0 +1,13 @@
+---
+- name: Check M002 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: M002 trigger 1
+      ansible.builtin.apt_key:
+        id: "0123456789ABCDEF"
+        state: "absent"
+    - name: M002 control 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1

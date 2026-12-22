@@ -1,0 +1,32 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L010 trigger 1",
+      "expect": "hit",
+      "reason": "The task broadly ignores failures.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L010 control 1",
+      "expect": "clean",
+      "reason": "An explicitly false ignore flag retains error handling.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L010 control 2",
+      "expect": "clean",
+      "reason": "A specific failure rule preserves meaningful errors.",
+      "line": 16
+    }
+  ],
+  "id": "L010",
+  "validator": "OPA",
+  "description": "Use failed_when or register instead of ignore_errors.",
+  "implemented": true,
+  "scope": "task"
+}

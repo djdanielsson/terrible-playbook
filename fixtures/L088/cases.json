@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Check the two collection roots as independent targets if your APME deployment discovers only one collection per project. For missing-file diagnostics, associate the finding with the collection root even if it reports a nearby manifest."
+  ],
+  "cases": [
+    {
+      "path": "collections/ansible_collections/sample/trigger/galaxy.yml",
+      "anchor": "",
+      "expect": "hit",
+      "reason": "The configured README is absent.",
+      "line": null
+    },
+    {
+      "path": "collections/ansible_collections/sample/control/README.md",
+      "anchor": "",
+      "expect": "clean",
+      "reason": "Control includes a collection README.",
+      "line": null
+    }
+  ],
+  "id": "L088",
+  "validator": "Native",
+  "description": "Collection root should contain a README file.",
+  "implemented": true,
+  "scope": "collection"
+}

@@ -1,0 +1,9 @@
+---
+- name: Run offline Molecule fixture
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Show scenario fixture
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1

@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Config for {{ inventory_hostname }}",
+      "expect": "hit",
+      "reason": "Play name contains a Jinja expression.",
+      "line": 2
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Config for fixture hosts",
+      "expect": "clean",
+      "reason": "Play name is literal.",
+      "line": 10
+    }
+  ],
+  "id": "L065",
+  "validator": "OPA",
+  "description": "Play names should not contain Jinja expressions.",
+  "implemented": true,
+  "scope": "play"
+}

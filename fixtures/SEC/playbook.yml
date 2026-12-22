@@ -1,0 +1,9 @@
+---
+- name: Load a synthetic data fixture
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Display a harmless marker
+      ansible.builtin.debug:
+        msg: "secret scanner fixture"
+        verbosity: 1

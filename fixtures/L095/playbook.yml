@@ -1,0 +1,15 @@
+---
+- name: Supply an invalid task sequence
+  hosts: apme_fixture_hosts
+  tasks:
+    ansible.builtin.debug:
+      msg: fixture
+
+- name: Named clean fixture play
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Show fixture label
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1

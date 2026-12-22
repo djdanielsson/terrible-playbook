@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L011 trigger 1",
+      "expect": "hit",
+      "reason": "Always-true literal has no gating value.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L011 trigger 2",
+      "expect": "hit",
+      "reason": "Always-false literal disables the task unconditionally.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L011 control 1",
+      "expect": "clean",
+      "reason": "Uses a computed condition.",
+      "line": 16
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L011 control 2",
+      "expect": "clean",
+      "reason": "Compares application data rather than using a Boolean literal as the whole condition.",
+      "line": 21
+    }
+  ],
+  "id": "L011",
+  "validator": "OPA",
+  "description": "Avoid literal true/false in when.",
+  "implemented": true,
+  "scope": "task"
+}

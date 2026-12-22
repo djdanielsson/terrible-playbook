@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L091 trigger 1",
+      "expect": "hit",
+      "reason": "A bare variable can be a nonboolean value.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L091 trigger 2",
+      "expect": "hit",
+      "reason": "Condition lists can contain a bare variable too.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L091 control 1",
+      "expect": "clean",
+      "reason": "Boolean filter explicitly converts the value.",
+      "line": 18
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L091 control 2",
+      "expect": "clean",
+      "reason": "Comparison yields a boolean without a filter.",
+      "line": 23
+    }
+  ],
+  "id": "L091",
+  "validator": "Native",
+  "description": "Use | bool for bare variables in when conditions.",
+  "implemented": true,
+  "scope": "task"
+}

@@ -1,0 +1,13 @@
+---
+- name: Check precedence in overlapping groups
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Read the effective color
+      ansible.builtin.debug:
+        msg: "{{ fixture_color }}"
+        verbosity: 1
+    - name: Read the independent port
+      ansible.builtin.debug:
+        msg: "{{ fixture_port }}"
+        verbosity: 1

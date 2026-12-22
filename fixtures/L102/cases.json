@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L102 trigger 1",
+      "expect": "hit",
+      "reason": "Read-only magic variable is assigned.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L102 trigger 2",
+      "expect": "hit",
+      "reason": "Read-only host-variable mapping is assigned.",
+      "line": 9
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L102 control 1",
+      "expect": "clean",
+      "reason": "User variable is writable.",
+      "line": 12
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L102 control 2",
+      "expect": "clean",
+      "reason": "Read-only variables may be read.",
+      "line": 15
+    }
+  ],
+  "id": "L102",
+  "validator": "Native",
+  "description": "Do not set read-only Ansible variables.",
+  "implemented": true,
+  "scope": "playbook"
+}

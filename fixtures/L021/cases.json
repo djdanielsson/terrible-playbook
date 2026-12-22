@@ -1,0 +1,53 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L021 trigger 1",
+      "expect": "hit",
+      "reason": "New files can inherit an unsafe default.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L021 trigger 2",
+      "expect": "hit",
+      "reason": "New directory has no explicit mode.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L021 trigger 3",
+      "expect": "hit",
+      "reason": "Rendered file has no explicit mode.",
+      "line": 14
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L021 control 1",
+      "expect": "clean",
+      "reason": "Mode is specified explicitly.",
+      "line": 18
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L021 control 2",
+      "expect": "clean",
+      "reason": "No permission needs to be established for a path being deleted.",
+      "line": 23
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L021 control 3",
+      "expect": "clean",
+      "reason": "Preserve explicitly chooses the source mode.",
+      "line": 27
+    }
+  ],
+  "id": "L021",
+  "validator": "OPA",
+  "description": "Set mode explicitly for file/copy/template.",
+  "implemented": true,
+  "scope": "task"
+}

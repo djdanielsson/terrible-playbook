@@ -1,0 +1,32 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L036 trigger 1",
+      "expect": "hit",
+      "reason": "Unconditional include has no tag to scope it.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L036 control 1",
+      "expect": "clean",
+      "reason": "Conditional include is intentional.",
+      "line": 9
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L036 control 2",
+      "expect": "clean",
+      "reason": "Tag scopes the include.",
+      "line": 13
+    }
+  ],
+  "id": "L036",
+  "validator": "Native",
+  "description": "include_vars without when/tags.",
+  "implemented": true,
+  "scope": "task"
+}

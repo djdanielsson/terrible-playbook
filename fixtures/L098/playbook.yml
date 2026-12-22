@@ -1,0 +1,22 @@
+---
+- name: Named clean fixture play
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Show fixture label
+      ansible.builtin.debug:
+        msg: first
+        msg: second
+        verbosity: 1
+- name: Control play can reuse keys in different mappings
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Unique mapping first
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Unique mapping second
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1

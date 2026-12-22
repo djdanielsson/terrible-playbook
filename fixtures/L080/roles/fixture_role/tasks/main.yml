@@ -1,0 +1,7 @@
+---
+- name: L080 trigger
+  ansible.builtin.set_fact:
+    fixture_role_internal: "blue"
+- name: L080 control
+  ansible.builtin.set_fact:
+    _fixture_role_internal: "blue"

@@ -1,0 +1,30 @@
+---
+- name: Check L020 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L020 trigger 1
+      ansible.builtin.file:
+        path: /tmp/apme-fixture/item
+        state: touch
+        mode: 644
+    - name: L020 trigger 2
+      ansible.builtin.file:
+        path: /tmp/apme-fixture/item
+        state: touch
+        mode: 0644
+    - name: L020 trigger 3
+      ansible.builtin.file:
+        path: /tmp/apme-fixture/item
+        state: touch
+        mode: "644"
+    - name: L020 control 1
+      ansible.builtin.file:
+        path: /tmp/apme-fixture/item
+        state: touch
+        mode: "0644"
+    - name: L020 control 2
+      ansible.builtin.file:
+        path: /tmp/apme-fixture/item
+        state: touch
+        mode: "u=rw,g=r,o=r"

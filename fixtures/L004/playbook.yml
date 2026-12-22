@@ -1,0 +1,9 @@
+---
+- name: Check L004 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L004 trigger
+      ansible.builtin.include: tasks/example.yml
+    - name: L004 control
+      ansible.builtin.include_tasks: tasks/example.yml

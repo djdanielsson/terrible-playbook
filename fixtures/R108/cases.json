@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Enable escalation at play level",
+      "expect": "hit",
+      "reason": "The whole play enables privilege escalation.",
+      "line": 2
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Enable escalation at task level",
+      "expect": "hit",
+      "reason": "The individual task explicitly turns escalation on.",
+      "line": 17
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Explicitly disable task escalation",
+      "expect": "clean",
+      "reason": "A task with become false does not request escalation.",
+      "line": 22
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Explicitly disable play escalation",
+      "expect": "clean",
+      "reason": "An explicit false play setting is also a negative control.",
+      "line": 12
+    }
+  ],
+  "id": "R108",
+  "validator": "Native",
+  "description": "Task or play enables privilege escalation.",
+  "implemented": true,
+  "scope": "play"
+}

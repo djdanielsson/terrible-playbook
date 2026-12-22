@@ -1,0 +1,21 @@
+---
+- name: Check A002 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: A002 trigger 1
+      ansible.builtin.uri:
+        method: GET
+        url: "https://controller.invalid/api/v1/job_templates/"
+    - name: A002 trigger 2
+      ansible.hub.ah_collection:
+        namespace: fixture
+        name: example
+    - name: A002 control 1
+      ansible.builtin.uri:
+        method: GET
+        url: "https://controller.invalid/api/v2/job_templates/"
+    - name: A002 control 2
+      ansible.builtin.uri:
+        method: GET
+        url: "https://gateway.invalid/api/controller/v2/job_templates/"

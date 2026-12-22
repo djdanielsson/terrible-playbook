@@ -1,0 +1,31 @@
+---
+- name: Select Python two executable
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  vars:
+    ansible_python_interpreter: "/usr/bin/python2"
+  tasks:
+    - name: Show Python two fixture
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+- name: Select Python two point seven executable
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  vars:
+    ansible_python_interpreter: "/usr/bin/python2.7"
+  tasks:
+    - name: Show Python two seven fixture
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+- name: Select Python three executable
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  vars:
+    ansible_python_interpreter: "/usr/bin/python3"
+  tasks:
+    - name: Show Python three fixture
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1

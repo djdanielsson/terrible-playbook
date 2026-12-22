@@ -1,0 +1,15 @@
+---
+- name: Check L033 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L033 initial definition
+      ansible.builtin.set_fact:
+        fixture_color: "blue"
+    - name: L033 repeated definition
+      ansible.builtin.set_fact:
+        fixture_color: "green"
+    - name: L033 guarded or distinct control
+      ansible.builtin.set_fact:
+        fixture_color: "amber"
+      when: fixture_force | default(false) | bool

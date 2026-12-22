@@ -1,0 +1,32 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "msg: alternate",
+      "expect": "hit",
+      "reason": "The second occurrence reuses a task name inside the same play. Earlier occurrence may be reported as part of the same duplicate set.",
+      "line": 12
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Unique task label",
+      "expect": "clean",
+      "reason": "No other task in this play has this name.",
+      "line": 14
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Reuse a name in a different play",
+      "expect": "clean",
+      "reason": "Scope resets at each play; its independently reused task name is clean.",
+      "line": 18
+    }
+  ],
+  "id": "L097",
+  "validator": "Native",
+  "description": "Task names should be unique within a play.",
+  "implemented": true,
+  "scope": "playbook"
+}

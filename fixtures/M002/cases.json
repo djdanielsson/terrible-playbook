@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Select a core where apt_key exists and declares a deprecation. Removal is distinct from deprecation."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M002 trigger 1",
+      "expect": "hit",
+      "reason": "apt_key has deprecation metadata in modern core.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M002 control 1",
+      "expect": "clean",
+      "reason": "A maintained builtin does not carry deprecation metadata.",
+      "line": 10
+    }
+  ],
+  "id": "M002",
+  "validator": "Ansible",
+  "description": "Deprecated module \u2014 module has deprecation metadata.",
+  "implemented": true,
+  "scope": "task"
+}

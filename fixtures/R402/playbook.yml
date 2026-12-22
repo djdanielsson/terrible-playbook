@@ -1,0 +1,26 @@
+---
+- name: Report variables consumed by this play
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  vars:
+    demo_color: "blue"
+    demo_password: "synthetic-marker"
+  tasks:
+    - name: Use a defined variable
+      ansible.builtin.debug:
+        msg: "{{ demo_color }}"
+        verbosity: 1
+    - name: Use a private fixture value
+      ansible.builtin.debug:
+        msg: "{{ demo_password }}"
+        verbosity: 1
+      no_log: true
+
+- name: Use only a literal in a separate play
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Display a fixed color
+      ansible.builtin.debug:
+        msg: "blue"
+        verbosity: 1

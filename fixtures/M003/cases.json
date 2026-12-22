@@ -1,0 +1,41 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "These checks require the target core to expose redirect metadata for the names shown. An alias without a routing redirect may only emit M001."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M003 trigger 1",
+      "expect": "hit",
+      "reason": "On current core the yum compatibility route points to dnf.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M003 trigger 2",
+      "expect": "hit",
+      "reason": "On core versions with a systemd redirect, the canonical module is systemd_service.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M003 control 1",
+      "expect": "clean",
+      "reason": "Uses the canonical target directly.",
+      "line": 14
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M003 control 2",
+      "expect": "clean",
+      "reason": "Uses the canonical target directly.",
+      "line": 18
+    }
+  ],
+  "id": "M003",
+  "validator": "Ansible",
+  "description": "Module redirect \u2014 module name was redirected to a new FQCN.",
+  "implemented": true,
+  "scope": "task"
+}

@@ -1,0 +1,9 @@
+---
+namespace: sample
+name: trigger
+version: 0.9.0
+readme: README.md
+authors: [Fixture Author]
+description: Static APME fixture
+license: [MIT]
+repository: https://scm.invalid/sample/trigger

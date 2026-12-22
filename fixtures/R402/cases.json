@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "This is informational output. Inspect reported variable provenance and redaction as well as finding presence."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Report variables consumed by this play",
+      "expect": "hit",
+      "reason": "Audit should identify the visible variable used by this play. Sensitive data under no_log must stay redacted.",
+      "line": 2
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Use only a literal in a separate play",
+      "expect": "clean",
+      "reason": "This play does not consume the first play's variable and should not receive a cross-play variable report.",
+      "line": 19
+    }
+  ],
+  "id": "R402",
+  "validator": "Native",
+  "description": "Report variables used at end of sequence.",
+  "implemented": true,
+  "scope": "play"
+}

@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "- block:",
+      "expect": "hit",
+      "reason": "Outer block has no name despite having a named inner task.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Named block",
+      "expect": "clean",
+      "reason": "Outer block has a name.",
+      "line": 14
+    }
+  ],
+  "id": "L063",
+  "validator": "OPA",
+  "description": "Block should have a name.",
+  "implemented": true,
+  "scope": "block"
+}

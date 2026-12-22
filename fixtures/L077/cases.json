@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "role: no_argument_spec",
+      "expect": "hit",
+      "reason": "The role lacks meta/argument_specs.yml.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "role: with_argument_spec",
+      "expect": "clean",
+      "reason": "The role declares a valid main argument spec.",
+      "line": 7
+    }
+  ],
+  "id": "L077",
+  "validator": "Native",
+  "description": "Roles should have meta/argument_specs.yml for fail-fast parameter validation.",
+  "implemented": true,
+  "scope": "role"
+}

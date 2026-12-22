@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "roles/fixture_role/tasks/main.yml",
+      "anchor": "name: L085 trigger",
+      "expect": "hit",
+      "reason": "Role task file include uses an implicit relative path.",
+      "line": 2
+    },
+    {
+      "path": "roles/fixture_role/tasks/main.yml",
+      "anchor": "name: L085 control",
+      "expect": "clean",
+      "reason": "Role path is explicit.",
+      "line": 4
+    }
+  ],
+  "id": "L085",
+  "validator": "Native",
+  "description": "Use explicit role_path prefix in include paths within roles.",
+  "implemented": true,
+  "scope": "task"
+}

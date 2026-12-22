@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "role: bad_video_link",
+      "expect": "hit",
+      "reason": "Video URL is malformed and lacks scheme/host.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "role: good_video_link",
+      "expect": "clean",
+      "reason": "Video URL is an absolute HTTPS URL.",
+      "line": 7
+    }
+  ],
+  "id": "L055",
+  "validator": "Native",
+  "description": "Role meta video_links should be valid URLs.",
+  "implemented": true,
+  "scope": "role"
+}

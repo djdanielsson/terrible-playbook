@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Use run once at play level",
+      "expect": "hit",
+      "reason": "Play scope may skip work on other hosts.",
+      "line": 2
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Show once under task setting",
+      "expect": "hit",
+      "reason": "Task scope also limits execution to one host.",
+      "line": 16
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Show once flag disabled",
+      "expect": "clean",
+      "reason": "False does not limit execution.",
+      "line": 21
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Show on every host",
+      "expect": "clean",
+      "reason": "No run_once override.",
+      "line": 26
+    }
+  ],
+  "id": "L023",
+  "validator": "OPA",
+  "description": "Consider whether run_once is appropriate.",
+  "implemented": true,
+  "scope": "play"
+}

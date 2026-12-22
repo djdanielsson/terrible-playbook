@@ -1,0 +1,5 @@
+---
+- name: Read role fixture label
+  ansible.builtin.debug:
+    msg: fixture
+    verbosity: 1

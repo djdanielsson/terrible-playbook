@@ -1,0 +1,17 @@
+---
+- name: Check M028 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: M028 trigger 1
+      ansible.builtin.debug:
+        msg: "{{ lookup('ansible.builtin.first_found', files='one.yml,two.yml') }}"
+        verbosity: 1
+    - name: M028 trigger 2
+      ansible.builtin.debug:
+        msg: "{{ lookup('ansible.builtin.first_found', paths='templates:files', files=['one.yml']) }}"
+        verbosity: 1
+    - name: M028 control 1
+      ansible.builtin.debug:
+        msg: "{{ lookup('ansible.builtin.first_found', files=['one.yml', 'two.yml']) }}"
+        verbosity: 1

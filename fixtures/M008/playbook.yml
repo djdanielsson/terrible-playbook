@@ -1,0 +1,10 @@
+---
+- name: Check M008 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: M008 trigger
+      ansible.builtin.include: tasks/example.yml
+    - name: M008 control
+      ansible.builtin.include_tasks:
+        file: "tasks/example.yml"

@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "The unknown action may also trigger a parser or syntax-check diagnostic."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L037 trigger",
+      "expect": "hit",
+      "reason": "The action cannot resolve to any installed module.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L037 control",
+      "expect": "clean",
+      "reason": "Core debug module resolves.",
+      "line": 8
+    }
+  ],
+  "id": "L037",
+  "validator": "Ansible",
+  "description": "Module name could not be resolved by ansible-core.",
+  "implemented": true,
+  "scope": "task"
+}

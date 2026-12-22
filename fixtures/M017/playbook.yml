@@ -1,0 +1,15 @@
+---
+- name: Check M017 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: M017 trigger 1
+      action:
+        module: ansible.builtin.debug
+        msg: fixture
+    - name: M017 control 1
+      action: ansible.builtin.debug msg=fixture
+    - name: M017 control 2
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1

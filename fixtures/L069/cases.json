@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L069 trigger 1",
+      "expect": "hit",
+      "reason": "Iterating individual packages loses package transaction batching.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L069 trigger 2",
+      "expect": "hit",
+      "reason": "A custom loop variable does not change the package anti-pattern.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L069 control 1",
+      "expect": "clean",
+      "reason": "Package manager receives one list.",
+      "line": 18
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L069 control 2",
+      "expect": "clean",
+      "reason": "Nonpackage iteration is irrelevant.",
+      "line": 22
+    }
+  ],
+  "id": "L069",
+  "validator": "OPA",
+  "description": "Batch package names in a list instead of looping with item.",
+  "implemented": true,
+  "scope": "task"
+}

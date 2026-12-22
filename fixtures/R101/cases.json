@@ -1,0 +1,46 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Run a variable selected command",
+      "expect": "hit",
+      "reason": "The command itself comes from a variable.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Pass a variable to a fixed command",
+      "expect": "hit",
+      "reason": "The command string still incorporates a variable.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Pass a variable through argument vector",
+      "expect": "hit",
+      "reason": "An argument-vector form still executes a parameterized command.",
+      "line": 14
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Run a fixed command",
+      "expect": "clean",
+      "reason": "Neither the executable nor arguments are templated.",
+      "line": 18
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Display a variable",
+      "expect": "clean",
+      "reason": "Rendering a variable in debug does not execute it.",
+      "line": 22
+    }
+  ],
+  "id": "R101",
+  "validator": "Native",
+  "description": "Task executes a parameterized command.",
+  "implemented": true,
+  "scope": "task"
+}

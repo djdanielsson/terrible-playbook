@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L076 trigger 1",
+      "expect": "hit",
+      "reason": "Uses an injected flat fact.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L076 trigger 2",
+      "expect": "hit",
+      "reason": "Flat fact reference in a conditional.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L076 control 1",
+      "expect": "clean",
+      "reason": "Bracket notation accesses the facts dict.",
+      "line": 15
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L076 control 2",
+      "expect": "clean",
+      "reason": "Ansible magic variable is not an injected gathered fact.",
+      "line": 19
+    }
+  ],
+  "id": "L076",
+  "validator": "Native",
+  "description": "Use ansible_facts bracket notation instead of injected fact variables.",
+  "implemented": true,
+  "scope": "task"
+}

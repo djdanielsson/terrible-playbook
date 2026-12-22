@@ -1,0 +1,3 @@
+---
+scenario:
+  test_sequence: [syntax, misspelled_action, converge]

@@ -1,0 +1,24 @@
+---
+- name: Check L026 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L026 trigger 1
+      debug:
+        msg: fixture
+        verbosity: 1
+    - name: L026 trigger 2
+      copy:
+        content: fixture
+        dest: /tmp/apme-fixture/item
+        mode: '0644'
+    - name: L026 control 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: L026 control 2
+      community.general.ini_file:
+        path: /tmp/apme-fixture/settings.ini
+        section: x
+        option: y
+        value: z

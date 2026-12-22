@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Static Python source only. Core API deprecation is version-dependent."
+  ],
+  "cases": [
+    {
+      "path": "plugins/inventory/example_hit.py",
+      "anchor": "self._compose(\"fixture_color\", variables, disable_lookups=True)",
+      "expect": "hit",
+      "reason": "Call uses the removed disable_lookups parameter.",
+      "line": 10
+    },
+    {
+      "path": "plugins/inventory/example_clean.py",
+      "anchor": "self._compose(\"fixture_color\", variables)",
+      "expect": "clean",
+      "reason": "Call omits the removed parameter.",
+      "line": 10
+    }
+  ],
+  "id": "M040",
+  "validator": "Native",
+  "description": "Python inventory plugin calls _compose() with the removed disable_lookups keyword.",
+  "implemented": true,
+  "scope": "inventory"
+}

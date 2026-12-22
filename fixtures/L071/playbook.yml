@@ -1,0 +1,25 @@
+---
+- name: Check L071 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L071 trigger 1
+      ansible.builtin.copy:
+        dest: "/tmp/apme-fixture/target"
+        mode: "0644"
+        content: "fixture={{ fixture_color }}"
+    - name: L071 trigger 2
+      ansible.builtin.copy:
+        dest: "/tmp/apme-fixture/target"
+        mode: "0644"
+        content: "{% if fixture_enabled %}on{% endif %}"
+    - name: L071 control 1
+      ansible.builtin.copy:
+        dest: "/tmp/apme-fixture/target"
+        mode: "0644"
+        content: "fixture=blue"
+    - name: L071 control 2
+      ansible.builtin.template:
+        src: "fixture.j2"
+        dest: "/tmp/apme-fixture/config"
+        mode: "0644"

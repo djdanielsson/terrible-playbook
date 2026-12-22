@@ -1,0 +1,46 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L020 trigger 1",
+      "expect": "hit",
+      "reason": "Unquoted decimal mode is ambiguous.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L020 trigger 2",
+      "expect": "hit",
+      "reason": "Leading zero alone still leaves a YAML number.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L020 trigger 3",
+      "expect": "hit",
+      "reason": "Quoted numeric string lacks the preferred leading zero.",
+      "line": 16
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L020 control 1",
+      "expect": "clean",
+      "reason": "Leading-zero octal is quoted.",
+      "line": 21
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L020 control 2",
+      "expect": "clean",
+      "reason": "Symbolic mode is explicit and unambiguous.",
+      "line": 26
+    }
+  ],
+  "id": "L020",
+  "validator": "OPA",
+  "description": "mode should be string with leading zero.",
+  "implemented": true,
+  "scope": "task"
+}

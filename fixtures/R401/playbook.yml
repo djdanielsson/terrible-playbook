@@ -1,0 +1,24 @@
+---
+- name: Audit all inbound origins
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Fetch an asset
+      ansible.builtin.get_url:
+        url: "https://downloads.invalid/asset"
+        dest: "/tmp/apme-fixture/asset.txt"
+        mode: "0644"
+    - name: Check out a repository
+      ansible.builtin.git:
+        repo: "https://repositories.invalid/example.git"
+        dest: "/tmp/apme-fixture/repo"
+        version: "v1.0.0"
+    - name: Extract the local archive
+      ansible.builtin.unarchive:
+        src: "/tmp/apme-fixture/archive.tar.gz"
+        dest: "/tmp/apme-fixture/output"
+        remote_src: true
+    - name: Display an unrelated URL
+      ansible.builtin.debug:
+        msg: "https://unrelated.invalid/status"
+        verbosity: 1

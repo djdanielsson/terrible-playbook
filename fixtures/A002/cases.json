@@ -1,0 +1,41 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Automation Hub deprecations depend on the installed collection baseline. The URI cases stand independently."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: A002 trigger 1",
+      "expect": "hit",
+      "reason": "Legacy controller API version.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: A002 trigger 2",
+      "expect": "hit",
+      "reason": "The old Automation Hub namespace represents deprecated Hub content.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: A002 control 1",
+      "expect": "clean",
+      "reason": "Current standalone controller API version.",
+      "line": 14
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: A002 control 2",
+      "expect": "clean",
+      "reason": "Current gateway controller route.",
+      "line": 18
+    }
+  ],
+  "id": "A002",
+  "validator": "Native",
+  "description": "Tasks should not use deprecated AAP API endpoints or deprecated ansible.hub modules.",
+  "implemented": true,
+  "scope": "task"
+}

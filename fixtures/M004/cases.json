@@ -1,0 +1,41 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Use modern core with include tombstone metadata. The hipchat variant needs collection versions retaining tombstone metadata; an unknown action without a tombstone only demonstrates unresolved-module behavior. Syntax errors can coexist."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M004 trigger 1",
+      "expect": "hit",
+      "reason": "Removed include should produce a tombstone when current core supplies removal metadata.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M004 trigger 2",
+      "expect": "hit",
+      "reason": "An old action may carry redirect or tombstone metadata depending on installed community.general.",
+      "line": 8
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M004 control 1",
+      "expect": "clean",
+      "reason": "Maintained replacement is not removed.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M004 control 2",
+      "expect": "clean",
+      "reason": "Available module with no tombstone.",
+      "line": 14
+    }
+  ],
+  "id": "M004",
+  "validator": "Ansible",
+  "description": "Removed module \u2014 tombstoned module that raises AnsiblePluginRemovedError.",
+  "implemented": true,
+  "scope": "task"
+}

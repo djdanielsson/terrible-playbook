@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Ansible syntax check may stop at the missing role; compare the control in a temporary copy if needed."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "role: zz_apme_missing_role",
+      "expect": "hit",
+      "reason": "No role matches this name.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "role: known_fixture_role",
+      "expect": "clean",
+      "reason": "Referenced role has tasks in the local roles directory.",
+      "line": 7
+    }
+  ],
+  "id": "L038",
+  "validator": "Native",
+  "description": "Role could not be resolved.",
+  "implemented": true,
+  "scope": "role"
+}

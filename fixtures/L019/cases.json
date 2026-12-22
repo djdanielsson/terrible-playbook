@@ -1,0 +1,20 @@
+{
+  "playbook": "fixture.play",
+  "notes": [
+    "Scan the directory and try passing fixture.play directly if directory discovery ignores unknown extensions. In a temporary copy, rename the only playbook to fixture.yaml or fixture.yml and expect no extension diagnostic."
+  ],
+  "cases": [
+    {
+      "path": "fixture.play",
+      "anchor": "",
+      "expect": "hit",
+      "reason": "This otherwise valid playbook uses a non-YAML extension.",
+      "line": null
+    }
+  ],
+  "id": "L019",
+  "validator": "OPA",
+  "description": "Playbook should have .yml or .yaml extension.",
+  "implemented": true,
+  "scope": "playbook"
+}

@@ -1,0 +1,21 @@
+---
+- name: Check L078 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L078 trigger 1
+      ansible.builtin.debug:
+        msg: "{{ fixture_config.color }}"
+        verbosity: 1
+    - name: L078 trigger 2
+      ansible.builtin.debug:
+        msg: "{{ fixture_config.service.port }}"
+        verbosity: 1
+    - name: L078 control 1
+      ansible.builtin.debug:
+        msg: "{{ fixture_config['color'] }}"
+        verbosity: 1
+    - name: L078 control 2
+      ansible.builtin.debug:
+        msg: "{{ fixture_items | length }}"
+        verbosity: 1

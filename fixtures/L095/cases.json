@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "The entire file may fail schema validation. Remove the invalid first play in a temporary control copy to check the control independently."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "tasks:\n    ansible.builtin.debug:",
+      "expect": "hit",
+      "reason": "tasks is a mapping but must be a sequence.",
+      "line": 4
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Named clean fixture play",
+      "expect": "clean",
+      "reason": "Second play has correctly structured tasks.",
+      "line": 8
+    }
+  ],
+  "id": "L095",
+  "validator": "Native",
+  "description": "YAML file does not match expected schema structure.",
+  "implemented": true,
+  "scope": "playbook"
+}

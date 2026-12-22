@@ -1,0 +1,22 @@
+---
+- name: Check loop names
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Display {{ item }}
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      loop: [blue, green]
+    - name: Display custom {{ item_color }}
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      loop: [blue, green]
+      loop_control:
+        loop_var: item_color
+    - name: Display each fixture color
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      loop: [blue, green]

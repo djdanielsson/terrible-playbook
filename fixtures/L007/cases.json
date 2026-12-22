@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L007 trigger 1",
+      "expect": "hit",
+      "reason": "This command needs no shell parsing.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L007 trigger 2",
+      "expect": "hit",
+      "reason": "The quoted pipe is literal text, so no pipeline is needed.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L007 control 1",
+      "expect": "clean",
+      "reason": "An actual pipeline needs a shell.",
+      "line": 14
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L007 control 2",
+      "expect": "clean",
+      "reason": "Redirection requires a shell.",
+      "line": 20
+    }
+  ],
+  "id": "L007",
+  "validator": "OPA",
+  "description": "Prefer command when no shell features needed.",
+  "implemented": true,
+  "scope": "task"
+}

@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Download over cleartext HTTP",
+      "expect": "hit",
+      "reason": "HTTP does not authenticate or encrypt the remote transport.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Download over cleartext HTTP with a custom port",
+      "expect": "hit",
+      "reason": "A TLS-like port does not change the HTTP scheme.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Download over HTTPS",
+      "expect": "clean",
+      "reason": "The transfer uses HTTPS.",
+      "line": 16
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Display a cleartext URL",
+      "expect": "clean",
+      "reason": "A URL inside a debug message does not download anything.",
+      "line": 21
+    }
+  ],
+  "id": "R104",
+  "validator": "Native",
+  "description": "Download from an unauthorized source.",
+  "implemented": true,
+  "scope": "task"
+}

@@ -1,0 +1,22 @@
+---
+- name: Check L006 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L006 trigger 1
+      ansible.builtin.command:
+        cmd: "/usr/bin/mkdir -p /tmp/apme-fixture"
+      changed_when: false
+    - name: L006 trigger 2
+      ansible.builtin.command:
+        cmd: "systemctl start apme-fixture"
+      changed_when: false
+    - name: L006 control 1
+      ansible.builtin.file:
+        path: "/tmp/apme-fixture"
+        state: "directory"
+        mode: "0755"
+    - name: L006 control 2
+      ansible.builtin.command:
+        cmd: "/usr/bin/printf %s fixture"
+      changed_when: false

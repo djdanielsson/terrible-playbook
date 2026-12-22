@@ -1,0 +1,41 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Removal is documented for 2.24. Check migration notice with your supported target."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M014 trigger 1",
+      "expect": "hit",
+      "reason": "Injected fact variable is deprecated.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M014 trigger 2",
+      "expect": "hit",
+      "reason": "Injected fact is used in a conditional.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M014 control 1",
+      "expect": "clean",
+      "reason": "Uses explicit facts lookup.",
+      "line": 15
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M014 control 2",
+      "expect": "clean",
+      "reason": "Magic variable is distinct from gathered facts.",
+      "line": 19
+    }
+  ],
+  "id": "M014",
+  "validator": "Native",
+  "description": "Use ansible_facts[\"name\"] instead of injected ansible_* fact variables (removed in 2.24)",
+  "implemented": true,
+  "scope": "task"
+}

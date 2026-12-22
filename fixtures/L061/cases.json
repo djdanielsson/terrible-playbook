@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L061 trigger 1",
+      "expect": "hit",
+      "reason": "Unquoted yes is a YAML legacy boolean.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L061 trigger 2",
+      "expect": "hit",
+      "reason": "Mixed-case false is noncanonical.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L061 control 1",
+      "expect": "clean",
+      "reason": "Canonical boolean.",
+      "line": 16
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L061 control 2",
+      "expect": "clean",
+      "reason": "Quoted message yes is a string, not a boolean.",
+      "line": 21
+    }
+  ],
+  "id": "L061",
+  "validator": "OPA",
+  "description": "Use true/false for booleans, not yes/no/True/False.",
+  "implemented": true,
+  "scope": "task"
+}

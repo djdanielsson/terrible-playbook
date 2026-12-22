@@ -1,0 +1,25 @@
+---
+- name: Check L011 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L011 trigger 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when: true
+    - name: L011 trigger 2
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when: false
+    - name: L011 control 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when: fixture_enabled | bool
+    - name: L011 control 2
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when: fixture_status == 'false'

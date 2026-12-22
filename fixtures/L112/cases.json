@@ -1,0 +1,46 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L112 trigger 1",
+      "expect": "hit",
+      "reason": "GIT uses implicit latest checkout.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L112 trigger 2",
+      "expect": "hit",
+      "reason": "HEAD selects a moving target.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L112 trigger 3",
+      "expect": "hit",
+      "reason": "Mercurial has no explicit revision or version.",
+      "line": 15
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L112 control 1",
+      "expect": "clean",
+      "reason": "Version selects an explicit tag.",
+      "line": 19
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L112 control 2",
+      "expect": "clean",
+      "reason": "Full revision explicitly selects the object.",
+      "line": 24
+    }
+  ],
+  "id": "L112",
+  "validator": "Native",
+  "description": "Git and Mercurial tasks should select an explicit version.",
+  "implemented": true,
+  "scope": "task"
+}

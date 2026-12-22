@@ -1,0 +1,35 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "R404 is disabled by default in the public rule documentation; enable it when the deployment exposes it. The last control checks report contents rather than forbidding audit output entirely.",
+    "With R404 disabled, every anchor should be clean. With it enabled, the constant control may report inherited variables, but must omit both sibling tasks' local variables."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Report the ordinary variable scope",
+      "expect": "hit",
+      "reason": "The audit entry should include demo_color and its origin without exposing the scalar value.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Report without revealing the private variable",
+      "expect": "hit",
+      "reason": "Any emitted audit entry must redact sensitive names and values, preserving no_log.",
+      "line": 12
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Run without task variables",
+      "expect": "hit",
+      "reason": "No task-local variables should appear; a report may still include inherited or built-in variables.",
+      "line": 19
+    }
+  ],
+  "id": "R404",
+  "validator": "Native",
+  "description": "Expose variable_set for the task.",
+  "implemented": true,
+  "scope": "task"
+}

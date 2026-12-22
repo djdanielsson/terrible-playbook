@@ -1,0 +1,32 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L101 trigger 1",
+      "expect": "hit",
+      "reason": "Variable name is reserved by Ansible.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L101 trigger 2",
+      "expect": "hit",
+      "reason": "Ansible reserves the groups variable.",
+      "line": 9
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L101 control 1",
+      "expect": "clean",
+      "reason": "Namespaced variable does not collide.",
+      "line": 12
+    }
+  ],
+  "id": "L101",
+  "validator": "Native",
+  "description": "Variable names must not collide with Ansible reserved names.",
+  "implemented": true,
+  "scope": "playbook"
+}

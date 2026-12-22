@@ -1,0 +1,14 @@
+---
+- name: Check L032 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L032 initial definition
+      ansible.builtin.set_fact:
+        fixture_color: "blue"
+    - name: L032 repeated definition
+      ansible.builtin.set_fact:
+        fixture_color: "green"
+    - name: L032 guarded or distinct control
+      ansible.builtin.set_fact:
+        fixture_size: 2

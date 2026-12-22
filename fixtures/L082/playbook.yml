@@ -1,0 +1,20 @@
+---
+- name: Check L082 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L082 trigger 1
+      ansible.builtin.template:
+        src: "fixture.conf"
+        dest: "/tmp/apme-fixture/config"
+        mode: "0644"
+    - name: L082 control 1
+      ansible.builtin.template:
+        src: "fixture.conf.j2"
+        dest: "/tmp/apme-fixture/config"
+        mode: "0644"
+    - name: L082 control 2
+      ansible.builtin.copy:
+        dest: "/tmp/apme-fixture/target"
+        mode: "0644"
+        src: "fixture.conf"

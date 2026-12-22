@@ -1,0 +1,34 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Removal target is core 2.23. In a clean run use stdout_callback = default and omit tree."
+  ],
+  "cases": [
+    {
+      "path": "ansible.cfg",
+      "anchor": "stdout_callback = oneline",
+      "expect": "hit",
+      "reason": "Removed callback choice.",
+      "line": 2
+    },
+    {
+      "path": "ansible.cfg",
+      "anchor": "callbacks_enabled = tree",
+      "expect": "hit",
+      "reason": "Removed callback in enabled callbacks.",
+      "line": 3
+    },
+    {
+      "path": "ansible.cfg",
+      "anchor": "result_format = yaml",
+      "expect": "clean",
+      "reason": "Supported output formatting setting is not a removed callback.",
+      "line": 4
+    }
+  ],
+  "id": "M022",
+  "validator": "Native",
+  "description": "tree and oneline callback plugins are removed in 2.23; choose an alternative",
+  "implemented": true,
+  "scope": "task"
+}

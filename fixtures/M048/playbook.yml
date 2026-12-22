@@ -1,0 +1,23 @@
+---
+- name: Check M048 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: M048 trigger 1
+      ansible.legacy.copy:
+        content: fixture
+        dest: /tmp/apme-fixture/legacy
+    - name: M048 trigger 2
+      community.general.systemd:
+        name: apme-fixture
+        state: started
+    - name: M048 control 1
+      ansible.builtin.copy:
+        content: "fixture"
+        dest: "/tmp/apme-fixture/output"
+    - name: M048 control 2
+      community.general.ini_file:
+        path: /tmp/apme-fixture/config
+        section: fixture
+        option: color
+        value: blue

@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Scan the whole directory so APME can see the scenario and referenced files. Molecule does not need to be installed or run."
+  ],
+  "cases": [
+    {
+      "path": "molecule/trigger/converge.yml",
+      "anchor": "",
+      "expect": "hit",
+      "reason": "Scenario playbook has a mapping for tasks, but Ansible expects a list.",
+      "line": null
+    },
+    {
+      "path": "molecule/control/converge.yml",
+      "anchor": "",
+      "expect": "clean",
+      "reason": "Referenced control playbook has valid play structure.",
+      "line": null
+    }
+  ],
+  "id": "L119",
+  "validator": "Native",
+  "description": "Molecule scenario playbook has invalid YAML or play structure.",
+  "implemented": true,
+  "scope": "collection"
+}

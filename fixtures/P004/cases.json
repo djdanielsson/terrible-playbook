@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Legacy policy entry is marked unimplemented in the catalog. Expect no P-rule ID on the pinned revision; a hit encodes the intended policy. Ansible validator may report the corresponding modern lint ID."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: P004 trigger",
+      "expect": "hit",
+      "reason": "Variable lacks any visible definition.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: P004 control",
+      "expect": "clean",
+      "reason": "Variable is defined in task scope.",
+      "line": 10
+    }
+  ],
+  "id": "P004",
+  "validator": "Ansible",
+  "description": "Validate variables (Ansible required).",
+  "implemented": false,
+  "scope": "task"
+}

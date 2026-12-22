@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Removal target is core 2.21."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "connection: paramiko_ssh",
+      "expect": "hit",
+      "reason": "Deprecated connection plugin.",
+      "line": 5
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "connection: ssh",
+      "expect": "clean",
+      "reason": "Supported SSH plugin.",
+      "line": 14
+    }
+  ],
+  "id": "M018",
+  "validator": "OPA",
+  "description": "paramiko_ssh connection plugin is deprecated; use ssh connection instead (removed in 2.21)",
+  "implemented": true,
+  "scope": "task"
+}

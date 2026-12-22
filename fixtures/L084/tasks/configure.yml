@@ -1,0 +1,7 @@
+---
+- name: Display without prefix
+  ansible.builtin.debug:
+    msg: fixture
+- name: "configure | Display with prefix"
+  ansible.builtin.debug:
+    msg: fixture

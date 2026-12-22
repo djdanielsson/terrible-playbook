@@ -1,0 +1,1171 @@
+[
+  {
+    "id": "A001",
+    "validator": "Native",
+    "description": "Tasks should use named_url instead of hardcoded template IDs.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "A002",
+    "validator": "Native",
+    "description": "Tasks should not use deprecated AAP API endpoints or deprecated ansible.hub modules.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L003",
+    "validator": "OPA",
+    "description": "Each play should have a name.",
+    "implemented": true,
+    "scope": "play"
+  },
+  {
+    "id": "L004",
+    "validator": "OPA",
+    "description": "Do not use deprecated modules.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L005",
+    "validator": "OPA",
+    "description": "Community collection module detected; use certified or validated collections.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L006",
+    "validator": "OPA",
+    "description": "Use dedicated module instead of command.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L007",
+    "validator": "OPA",
+    "description": "Prefer command when no shell features needed.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L008",
+    "validator": "OPA",
+    "description": "Use delegate_to: localhost instead of local_action.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L009",
+    "validator": "OPA",
+    "description": "Avoid comparison to empty string in when.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L010",
+    "validator": "OPA",
+    "description": "Use failed_when or register instead of ignore_errors.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L011",
+    "validator": "OPA",
+    "description": "Avoid literal true/false in when.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L012",
+    "validator": "OPA",
+    "description": "Avoid state=latest; pin package versions.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L013",
+    "validator": "OPA",
+    "description": "command/shell/raw need changed_when or creates/removes.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L014",
+    "validator": "OPA",
+    "description": "Use notify/handler instead of when: result.changed.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L015",
+    "validator": "OPA",
+    "description": "Avoid Jinja in when; use variables.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L016",
+    "validator": "OPA",
+    "description": "pause without seconds/minutes prompts for input.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L017",
+    "validator": "OPA",
+    "description": "Avoid relative path in src.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L018",
+    "validator": "OPA",
+    "description": "become_user should have corresponding become.",
+    "implemented": true,
+    "scope": "play"
+  },
+  {
+    "id": "L019",
+    "validator": "OPA",
+    "description": "Playbook should have .yml or .yaml extension.",
+    "implemented": true,
+    "scope": "playbook"
+  },
+  {
+    "id": "L020",
+    "validator": "OPA",
+    "description": "mode should be string with leading zero.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L021",
+    "validator": "OPA",
+    "description": "Set mode explicitly for file/copy/template.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L022",
+    "validator": "OPA",
+    "description": "Shell with pipe should set set -o pipefail.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L023",
+    "validator": "OPA",
+    "description": "Consider whether run_once is appropriate.",
+    "implemented": true,
+    "scope": "play"
+  },
+  {
+    "id": "L024",
+    "validator": "OPA",
+    "description": "Task should have a name.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L025",
+    "validator": "OPA",
+    "description": "Task/play name should start with uppercase.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L026",
+    "validator": "Native",
+    "description": "Tasks should use FQCN for modules.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L027",
+    "validator": "Native",
+    "description": "Roles should have meta/main.yml with metadata.",
+    "implemented": true,
+    "scope": "role"
+  },
+  {
+    "id": "L031",
+    "validator": "Native",
+    "description": "File permission may be insecure.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L032",
+    "validator": "Native",
+    "description": "Variable redefinition may cause confusion.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L033",
+    "validator": "Native",
+    "description": "Overriding vars without conditions.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L034",
+    "validator": "Native",
+    "description": "Lower-precedence override may be unused.",
+    "implemented": true,
+    "scope": "inventory"
+  },
+  {
+    "id": "L035",
+    "validator": "Native",
+    "description": "set_fact with random in args.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L036",
+    "validator": "Native",
+    "description": "include_vars without when/tags.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L037",
+    "validator": "Ansible",
+    "description": "Module name could not be resolved by ansible-core.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L038",
+    "validator": "Native",
+    "description": "Role could not be resolved.",
+    "implemented": true,
+    "scope": "role"
+  },
+  {
+    "id": "L039",
+    "validator": "Native",
+    "description": "Variable use may be undefined.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L040",
+    "validator": "Native",
+    "description": "YAML should not contain tabs; use spaces.",
+    "implemented": true,
+    "scope": "playbook"
+  },
+  {
+    "id": "L041",
+    "validator": "Native",
+    "description": "Task keys should follow canonical order (e.g. name before module).",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L042",
+    "validator": "Native",
+    "description": "Play/block has high task count.",
+    "implemented": true,
+    "scope": "play"
+  },
+  {
+    "id": "L043",
+    "validator": "Native",
+    "description": "Bare variable in with_* loop directive; use {{ var }}.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L044",
+    "validator": "Native",
+    "description": "Set state explicitly where it matters.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L045",
+    "validator": "Native",
+    "description": "Avoid inline environment in tasks.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L046",
+    "validator": "Native",
+    "description": "Avoid raw/command/shell without args key.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L047",
+    "validator": "Native",
+    "description": "Set no_log for password-like parameters.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L048",
+    "validator": "Native",
+    "description": "copy with remote_src should set owner.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L049",
+    "validator": "Native",
+    "description": "Loop variable should use prefix (e.g. item_).",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L050",
+    "validator": "Native",
+    "description": "Variable names: lowercase, underscores.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L051",
+    "validator": "Native",
+    "description": "Jinja spacing: {{ var }} not {{var}}.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L052",
+    "validator": "Native",
+    "description": "Galaxy version in meta should be semantic.",
+    "implemented": true,
+    "scope": "role"
+  },
+  {
+    "id": "L053",
+    "validator": "Native",
+    "description": "Role meta should have valid structure.",
+    "implemented": true,
+    "scope": "role"
+  },
+  {
+    "id": "L054",
+    "validator": "Native",
+    "description": "Role meta galaxy_info should include galaxy_tags.",
+    "implemented": true,
+    "scope": "role"
+  },
+  {
+    "id": "L055",
+    "validator": "Native",
+    "description": "Role meta video_links should be valid URLs.",
+    "implemented": true,
+    "scope": "role"
+  },
+  {
+    "id": "L056",
+    "validator": "Native",
+    "description": "Path may match ignore pattern.",
+    "implemented": true,
+    "scope": "playbook"
+  },
+  {
+    "id": "L057",
+    "validator": "Ansible",
+    "description": "Syntax check via ansible-playbook --syntax-check.",
+    "implemented": true,
+    "scope": "playbook"
+  },
+  {
+    "id": "L058",
+    "validator": "Ansible",
+    "description": "Argspec validation (docstring-based).",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L059",
+    "validator": "Ansible",
+    "description": "Argspec validation (mock/patch-based).",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L060",
+    "validator": "Native",
+    "description": "Line too long (exceeds 160 characters).",
+    "implemented": true,
+    "scope": "playbook"
+  },
+  {
+    "id": "L061",
+    "validator": "OPA",
+    "description": "Use true/false for booleans, not yes/no/True/False.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L062",
+    "validator": "OPA",
+    "description": "Use YAML-style module arguments, not key=value one-liners.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L063",
+    "validator": "OPA",
+    "description": "Block should have a name.",
+    "implemented": true,
+    "scope": "block"
+  },
+  {
+    "id": "L064",
+    "validator": "OPA",
+    "description": "Avoid meta end_play; prefer meta end_host.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L065",
+    "validator": "OPA",
+    "description": "Play names should not contain Jinja expressions.",
+    "implemented": true,
+    "scope": "play"
+  },
+  {
+    "id": "L066",
+    "validator": "OPA",
+    "description": "Do not mix roles and tasks in the same play.",
+    "implemented": true,
+    "scope": "play"
+  },
+  {
+    "id": "L067",
+    "validator": "OPA",
+    "description": "Set verbosity on debug tasks to avoid noisy production output.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L068",
+    "validator": "OPA",
+    "description": "Avoid lineinfile; prefer template, ini_file, or blockinfile.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L069",
+    "validator": "OPA",
+    "description": "Batch package names in a list instead of looping with item.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L070",
+    "validator": "OPA",
+    "description": "Jinja in task names should only appear at the end of the name string.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L071",
+    "validator": "OPA",
+    "description": "Consider using template instead of copy with Jinja content.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L072",
+    "validator": "OPA",
+    "description": "Consider setting backup true on template/copy tasks.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L073",
+    "validator": "Native",
+    "description": "YAML should use 2-space indentation.",
+    "implemented": true,
+    "scope": "playbook"
+  },
+  {
+    "id": "L074",
+    "validator": "Native",
+    "description": "Role names should not contain dashes.",
+    "implemented": true,
+    "scope": "role"
+  },
+  {
+    "id": "L076",
+    "validator": "Native",
+    "description": "Use ansible_facts bracket notation instead of injected fact variables.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L077",
+    "validator": "Native",
+    "description": "Roles should have meta/argument_specs.yml for fail-fast parameter validation.",
+    "implemented": true,
+    "scope": "role"
+  },
+  {
+    "id": "L078",
+    "validator": "Native",
+    "description": "Use bracket notation for dict key access in Jinja.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L079",
+    "validator": "Native",
+    "description": "Role defaults/vars should be prefixed with the role name.",
+    "implemented": true,
+    "scope": "role"
+  },
+  {
+    "id": "L080",
+    "validator": "Native",
+    "description": "Internal role variables should be prefixed with _ (underscore).",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L081",
+    "validator": "Native",
+    "description": "Do not number roles or playbooks.",
+    "implemented": true,
+    "scope": "playbook"
+  },
+  {
+    "id": "L082",
+    "validator": "Native",
+    "description": "Template source files should use .j2 extension.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L083",
+    "validator": "Native",
+    "description": "Do not hardcode host group names in roles.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L084",
+    "validator": "Native",
+    "description": "Task names in included sub-task files should use a prefix.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L085",
+    "validator": "Native",
+    "description": "Use explicit role_path prefix in include paths within roles.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L086",
+    "validator": "Native",
+    "description": "Avoid playbook/play vars for routine config; use inventory vars.",
+    "implemented": true,
+    "scope": "play"
+  },
+  {
+    "id": "L087",
+    "validator": "Native",
+    "description": "Collection root should have a LICENSE or COPYING file.",
+    "implemented": true,
+    "scope": "collection"
+  },
+  {
+    "id": "L088",
+    "validator": "Native",
+    "description": "Collection root should contain a README file.",
+    "implemented": true,
+    "scope": "collection"
+  },
+  {
+    "id": "L089",
+    "validator": "Native",
+    "description": "Plugin Python files should include type hints.",
+    "implemented": true,
+    "scope": "collection"
+  },
+  {
+    "id": "L090",
+    "validator": "Native",
+    "description": "Plugin entry files should be small; move helpers to module_utils.",
+    "implemented": true,
+    "scope": "collection"
+  },
+  {
+    "id": "L091",
+    "validator": "Native",
+    "description": "Use | bool for bare variables in when conditions.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L092",
+    "validator": "Native",
+    "description": "Avoid loop variable references in task names.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L093",
+    "validator": "Native",
+    "description": "Do not override role defaults/vars with set_fact.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L094",
+    "validator": "Native",
+    "description": "Do not put dynamic dates in templates; breaks change detection.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L095",
+    "validator": "Native",
+    "description": "YAML file does not match expected schema structure.",
+    "implemented": true,
+    "scope": "playbook"
+  },
+  {
+    "id": "L096",
+    "validator": "Native",
+    "description": "meta/runtime.yml should declare requires_ansible.",
+    "implemented": true,
+    "scope": "collection"
+  },
+  {
+    "id": "L097",
+    "validator": "Native",
+    "description": "Task names should be unique within a play.",
+    "implemented": true,
+    "scope": "playbook"
+  },
+  {
+    "id": "L098",
+    "validator": "Native",
+    "description": "YAML files should not have duplicate mapping keys.",
+    "implemented": true,
+    "scope": "playbook"
+  },
+  {
+    "id": "L099",
+    "validator": "Native",
+    "description": "Prefer double quotes for YAML string values.",
+    "implemented": true,
+    "scope": "playbook"
+  },
+  {
+    "id": "L100",
+    "validator": "Native",
+    "description": "Variable names must not be Python or Ansible keywords.",
+    "implemented": true,
+    "scope": "playbook"
+  },
+  {
+    "id": "L101",
+    "validator": "Native",
+    "description": "Variable names must not collide with Ansible reserved names.",
+    "implemented": true,
+    "scope": "playbook"
+  },
+  {
+    "id": "L102",
+    "validator": "Native",
+    "description": "Do not set read-only Ansible variables.",
+    "implemented": true,
+    "scope": "playbook"
+  },
+  {
+    "id": "L103",
+    "validator": "Native",
+    "description": "Collection should have a CHANGELOG file.",
+    "implemented": true,
+    "scope": "collection"
+  },
+  {
+    "id": "L104",
+    "validator": "Native",
+    "description": "Collection should have meta/runtime.yml.",
+    "implemented": true,
+    "scope": "collection"
+  },
+  {
+    "id": "L105",
+    "validator": "Native",
+    "description": "galaxy.yml should have a repository key.",
+    "implemented": true,
+    "scope": "collection"
+  },
+  {
+    "id": "L106",
+    "validator": "OPA",
+    "description": "set_fact with loop and when is a scaling anti-pattern.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L110",
+    "validator": "Native",
+    "description": "Debug tasks should not log sensitive variables without no_log.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L111",
+    "validator": "Native",
+    "description": "Inventory group names should not contain hyphens.",
+    "implemented": true,
+    "scope": "inventory"
+  },
+  {
+    "id": "L112",
+    "validator": "Native",
+    "description": "Git and Mercurial tasks should select an explicit version.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "L113",
+    "validator": "Native",
+    "description": "Role names should use lowercase letters, digits, and underscores.",
+    "implemented": true,
+    "scope": "role"
+  },
+  {
+    "id": "L114",
+    "validator": "Native",
+    "description": "Collection version must be valid semantic version 1.0.0 or newer.",
+    "implemented": true,
+    "scope": "collection"
+  },
+  {
+    "id": "L115",
+    "validator": "Native",
+    "description": "Molecule configuration does not match the supported profile.",
+    "implemented": true,
+    "scope": "collection"
+  },
+  {
+    "id": "L116",
+    "validator": "Native",
+    "description": "Molecule file reference is unavailable in the scan.",
+    "implemented": true,
+    "scope": "collection"
+  },
+  {
+    "id": "L117",
+    "validator": "Native",
+    "description": "Molecule scenario sequence contains an invalid action.",
+    "implemented": true,
+    "scope": "collection"
+  },
+  {
+    "id": "L118",
+    "validator": "Native",
+    "description": "Molecule validation needs additional context.",
+    "implemented": true,
+    "scope": "collection"
+  },
+  {
+    "id": "L119",
+    "validator": "Native",
+    "description": "Molecule scenario playbook has invalid YAML or play structure.",
+    "implemented": true,
+    "scope": "collection"
+  },
+  {
+    "id": "M001",
+    "validator": "Ansible",
+    "description": "FQCN resolution \u2014 module resolved to a different canonical name.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M002",
+    "validator": "Ansible",
+    "description": "Deprecated module \u2014 module has deprecation metadata.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M003",
+    "validator": "Ansible",
+    "description": "Module redirect \u2014 module name was redirected to a new FQCN.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M004",
+    "validator": "Ansible",
+    "description": "Removed module \u2014 tombstoned module that raises AnsiblePluginRemovedError.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M005",
+    "validator": "Native",
+    "description": "Registered variable used in Jinja template may be untrusted in 2.19+.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M006",
+    "validator": "OPA",
+    "description": "become with ignore_errors will not catch timeout in 2.19+.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M008",
+    "validator": "OPA",
+    "description": "Bare include is removed in 2.19+; use include_tasks or import_tasks.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M009",
+    "validator": "OPA",
+    "description": "with_* loops are deprecated; use loop instead.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M010",
+    "validator": "Native",
+    "description": "ansible_python_interpreter set to Python 2; dropped in 2.18+.",
+    "implemented": true,
+    "scope": "play"
+  },
+  {
+    "id": "M011",
+    "validator": "OPA",
+    "description": "Network module may require collection upgrade for 2.19+ compatibility.",
+    "implemented": true,
+    "scope": "collection"
+  },
+  {
+    "id": "M014",
+    "validator": "Native",
+    "description": "Use ansible_facts[\"name\"] instead of injected ansible_* fact variables (removed in 2.24)",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M015",
+    "validator": "Native",
+    "description": "Use ansible_play_batch instead of deprecated play_hosts variable (removed in 2.23)",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M016",
+    "validator": "OPA",
+    "description": "Empty when: conditional is deprecated; remove it or add an explicit condition (2.23)",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M017",
+    "validator": "OPA",
+    "description": "action: with a mapping value is deprecated; use string form or module key directly (2.23)",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M018",
+    "validator": "OPA",
+    "description": "paramiko_ssh connection plugin is deprecated; use ssh connection instead (removed in 2.21)",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M019",
+    "validator": "Native",
+    "description": "!!omap and !!pairs YAML tags are deprecated; standard YAML mappings preserve order in Python 3.7+ (2.23)",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M020",
+    "validator": "Native",
+    "description": "Use !vault instead of deprecated !vault-encrypted tag (2.23)",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M021",
+    "validator": "OPA",
+    "description": "Empty args: keyword on a task is deprecated; remove it (2.23)",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M022",
+    "validator": "Native",
+    "description": "tree and oneline callback plugins are removed in 2.23; choose an alternative",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M023",
+    "validator": "OPA",
+    "description": "follow_redirects: yes/no (string) is deprecated in url lookup; use true/false boolean (2.22)",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M024",
+    "validator": "OPA",
+    "description": "include_vars ignore_files must be a list, not a string (2.24)",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M025",
+    "validator": "OPA",
+    "description": "Third-party strategy plugins are deprecated; only ansible.builtin strategies are supported (2.23)",
+    "implemented": true,
+    "scope": "play"
+  },
+  {
+    "id": "M026",
+    "validator": "Native",
+    "description": "Inventory variable names must be valid Python identifiers (enforced in 2.23)",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M027",
+    "validator": "Native",
+    "description": "Mixing inline k=v arguments with args: mapping is deprecated (2.23)",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M028",
+    "validator": "OPA",
+    "description": "first_found lookup auto-splitting paths on delimiters is deprecated (2.23)",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M029",
+    "validator": "Native",
+    "description": "Inventory scripts must include _meta.hostvars in JSON output (enforced in 2.23)",
+    "implemented": true,
+    "scope": "playbook"
+  },
+  {
+    "id": "M030",
+    "validator": "Native",
+    "description": "Conditional expressions that fail Jinja2 parsing will error in 2.23 instead of being silently ignored",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M031",
+    "validator": "Native",
+    "description": "Register sensitive-looking string values with register_secret for output masking (ansible-core 2.22+).",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "M040",
+    "validator": "Native",
+    "description": "Python inventory plugin calls _compose() with the removed disable_lookups keyword.",
+    "implemented": true,
+    "scope": "inventory"
+  },
+  {
+    "id": "M047",
+    "validator": "Native",
+    "description": "Inventory plugin disable_lookups argument has no effect (removed in 2.23)",
+    "implemented": true,
+    "scope": "inventory"
+  },
+  {
+    "id": "M048",
+    "validator": "Ansible",
+    "description": "Prefer ansible.builtin when a non-builtin FQCN has a builtin equivalent.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "P001",
+    "validator": "Ansible",
+    "description": "Validate module name (Ansible required).",
+    "implemented": false,
+    "scope": "task"
+  },
+  {
+    "id": "P002",
+    "validator": "Ansible",
+    "description": "Validate module argument keys (Ansible required).",
+    "implemented": false,
+    "scope": "task"
+  },
+  {
+    "id": "P003",
+    "validator": "Ansible",
+    "description": "Validate module argument values (Ansible required).",
+    "implemented": false,
+    "scope": "task"
+  },
+  {
+    "id": "P004",
+    "validator": "Ansible",
+    "description": "Validate variables (Ansible required).",
+    "implemented": false,
+    "scope": "task"
+  },
+  {
+    "id": "R101",
+    "validator": "Native",
+    "description": "Task executes a parameterized command.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "R103",
+    "validator": "Native",
+    "description": "Task executes content downloaded by a preceding task.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "R104",
+    "validator": "Native",
+    "description": "Download from an unauthorized source.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "R105",
+    "validator": "Native",
+    "description": "Outbound transfer to a parameterized destination.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "R106",
+    "validator": "Native",
+    "description": "Inbound transfer from a parameterized source.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "R107",
+    "validator": "Native",
+    "description": "Package installation with an insecure option.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "R108",
+    "validator": "Native",
+    "description": "Task or play enables privilege escalation.",
+    "implemented": true,
+    "scope": "play"
+  },
+  {
+    "id": "R109",
+    "validator": "Native",
+    "description": "Key or configuration change uses a parameterized value.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "R111",
+    "validator": "Native",
+    "description": "Role import uses a parameterized role name.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "R112",
+    "validator": "Native",
+    "description": "Taskfile import uses a parameterized path.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "R113",
+    "validator": "Native",
+    "description": "Package installation uses a parameterized package name.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "R114",
+    "validator": "Native",
+    "description": "File operation uses a parameterized path or source.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "R115",
+    "validator": "Native",
+    "description": "File deletion uses a parameterized path.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "R117",
+    "validator": "Native",
+    "description": "Role is from Galaxy/external source.",
+    "implemented": true,
+    "scope": "role"
+  },
+  {
+    "id": "R118",
+    "validator": "OPA",
+    "description": "Task downloads from an external source (inbound transfer).",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "R401",
+    "validator": "Native",
+    "description": "Report inbound transfer sources.",
+    "implemented": true,
+    "scope": "playbook"
+  },
+  {
+    "id": "R402",
+    "validator": "Native",
+    "description": "Report variables used at end of sequence.",
+    "implemented": true,
+    "scope": "play"
+  },
+  {
+    "id": "R404",
+    "validator": "Native",
+    "description": "Expose variable_set for the task.",
+    "implemented": true,
+    "scope": "task"
+  },
+  {
+    "id": "R501",
+    "validator": "Native",
+    "description": "Suggest collection/role dependency.",
+    "implemented": false,
+    "scope": "collection"
+  },
+  {
+    "id": "SEC:*",
+    "validator": "Gitleaks",
+    "description": "Secret/credential detection (delegated to Gitleaks binary).",
+    "implemented": true,
+    "scope": "task"
+  }
+]

@@ -1,0 +1,15 @@
+---
+- name: Check P004 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: P004 trigger
+      ansible.builtin.debug:
+        msg: "{{ fixture_no_definition }}"
+        verbosity: 1
+    - name: P004 control
+      ansible.builtin.debug:
+        msg: "{{ fixture_defined }}"
+        verbosity: 1
+      vars:
+        fixture_defined: blue

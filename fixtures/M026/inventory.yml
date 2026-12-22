@@ -1,0 +1,7 @@
+---
+apme_fixture_hosts:
+  hosts:
+    fixture_host:
+      fixture-color: blue
+      9fixture: blue
+      fixture_color2: blue

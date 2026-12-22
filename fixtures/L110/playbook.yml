@@ -1,0 +1,23 @@
+---
+- name: Check L110 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L110 trigger 1
+      ansible.builtin.debug:
+        msg: "{{ fixture_password }}"
+        verbosity: 1
+    - name: L110 trigger 2
+      ansible.builtin.debug:
+        var: "fixture_api_token"
+        verbosity: 1
+      no_log: false
+    - name: L110 control 1
+      ansible.builtin.debug:
+        msg: "{{ fixture_password }}"
+        verbosity: 1
+      no_log: true
+    - name: L110 control 2
+      ansible.builtin.debug:
+        msg: "{{ fixture_color }}"
+        verbosity: 1

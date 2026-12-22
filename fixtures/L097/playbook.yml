@@ -1,0 +1,25 @@
+---
+- name: Check names within one play
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Shared configure label
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Shared configure label
+      ansible.builtin.debug:
+        msg: alternate
+        verbosity: 1
+    - name: Unique task label
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+- name: Reuse a name in a different play
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Shared configure label
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1

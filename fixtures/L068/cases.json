@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L068 trigger 1",
+      "expect": "hit",
+      "reason": "Uses lineinfile for configuration.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L068 trigger 2",
+      "expect": "hit",
+      "reason": "A removal also uses lineinfile.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L068 control 1",
+      "expect": "clean",
+      "reason": "Structured block module is preferred.",
+      "line": 16
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L068 control 2",
+      "expect": "clean",
+      "reason": "A template manages the entire configuration.",
+      "line": 21
+    }
+  ],
+  "id": "L068",
+  "validator": "OPA",
+  "description": "Avoid lineinfile; prefer template, ini_file, or blockinfile.",
+  "implemented": true,
+  "scope": "task"
+}

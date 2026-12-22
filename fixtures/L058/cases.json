@@ -1,0 +1,41 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Ansible validator and installed core module docs are required. L059 may also report some argument errors."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L058 trigger 1",
+      "expect": "hit",
+      "reason": "Option is absent from the documented copy argspec.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L058 trigger 2",
+      "expect": "hit",
+      "reason": "Value is outside the documented state choices.",
+      "line": 12
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L058 control 1",
+      "expect": "clean",
+      "reason": "Copy uses supported options.",
+      "line": 16
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L058 control 2",
+      "expect": "clean",
+      "reason": "The state is valid.",
+      "line": 21
+    }
+  ],
+  "id": "L058",
+  "validator": "Ansible",
+  "description": "Argspec validation (docstring-based).",
+  "implemented": true,
+  "scope": "task"
+}

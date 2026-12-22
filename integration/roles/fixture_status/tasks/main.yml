@@ -1,0 +1,5 @@
+---
+- name: Display the fixture status
+  ansible.builtin.debug:
+    msg: "fixture only"
+    verbosity: 1
