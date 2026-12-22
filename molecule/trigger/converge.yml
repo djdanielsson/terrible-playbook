@@ -1,0 +1,6 @@
+---
+- name: Malformed fixture play
+  hosts: apme_fixture_hosts
+  tasks:
+    ansible.builtin.debug:
+      msg: fixture
