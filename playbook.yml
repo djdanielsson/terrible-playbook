@@ -1,0 +1,31 @@
+---
+- name: Check R107 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Install without signature checks
+      ansible.builtin.dnf:
+        name: "apme-fixture-package"
+        state: "present"
+        disable_gpg_check: true
+    - name: Install without TLS certificate checks
+      ansible.builtin.dnf:
+        name: "https://packages.invalid/fixture.rpm"
+        state: "present"
+        validate_certs: false
+    - name: Allow an explicit package downgrade
+      ansible.builtin.apt:
+        name: "apme-fixture-package=1.0"
+        state: "present"
+        allow_downgrade: true
+    - name: Preserve all package checks
+      ansible.builtin.dnf:
+        name: "apme-fixture-package"
+        state: "present"
+        disable_gpg_check: false
+        validate_certs: true
+        allow_downgrade: false
+    - name: Use module security defaults
+      ansible.builtin.dnf:
+        name: "apme-fixture-package"
+        state: "present"

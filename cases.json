@@ -1,0 +1,46 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Install without signature checks",
+      "expect": "hit",
+      "reason": "Signature checks are explicitly disabled.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Install without TLS certificate checks",
+      "expect": "hit",
+      "reason": "Certificate verification is explicitly disabled for the remote RPM.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Allow an explicit package downgrade",
+      "expect": "hit",
+      "reason": "The documented intent treats permission to downgrade as insecure.",
+      "line": 16
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Preserve all package checks",
+      "expect": "clean",
+      "reason": "Explicit secure polarities should not be confused with insecure settings.",
+      "line": 21
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Use module security defaults",
+      "expect": "clean",
+      "reason": "No insecure option is set.",
+      "line": 28
+    }
+  ],
+  "id": "R107",
+  "validator": "Native",
+  "description": "Package installation with an insecure option.",
+  "implemented": true,
+  "scope": "task"
+}
