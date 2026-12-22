@@ -4,7 +4,7 @@
   gather_facts: false
   tasks:
     - name: Request an undeclared collection dependency
-      community.general.ini_file:
+      ini_file:
         path: /tmp/apme-fixture/example.ini
         section: fixture
         option: label
@@ -15,4 +15,4 @@
         msg: "fixture"
         verbosity: 1
     - name: Use an action with no plausible match
-      zz_apme_fixture.zz_missing.zz_unknown_action: {}
+      zz_apme_fixture_unknown_action: {}
