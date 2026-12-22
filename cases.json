@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "role: fixture_bad",
+      "expect": "hit",
+      "reason": "Defaults omit role prefix and so may collide.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "role: fixture_good",
+      "expect": "clean",
+      "reason": "Defaults use the owning role's name.",
+      "line": 7
+    }
+  ],
+  "id": "L079",
+  "validator": "Native",
+  "description": "Role defaults/vars should be prefixed with the role name.",
+  "implemented": true,
+  "scope": "role"
+}
