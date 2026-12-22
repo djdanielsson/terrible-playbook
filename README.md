@@ -29,6 +29,14 @@ python tools/assess.py integration/ --ansible-version 2.20 --output /tmp/apme-fi
 
 Run the assessment tool using the Python environment with the pinned APME client installed. Pass `--address` for a local port forward and `--collection namespace.name:version` for a versioned collection prerequisite. Output directories must be empty or new. The tool captures the assessment gate before approving fixes. In-memory formatting can still precede assessment. Use task names and returned source context when formatting shifts a line number. The tool skips dependency-health validators and scans the supplied content without applying any patch.
 
+## Compare locations
+
+```bash
+python tools/compare.py fixtures/ /tmp/apme-fixtures-isolated > /tmp/apme-fixtures-triage.json
+```
+
+For a combined scan, pass its JSON file in place of the report directory. The comparison is a triage aid. It matches the target rule and source, then uses original node text or a source line where formatting did not run. Findings with ambiguous attribution need review. Some checks report an aggregate payload or require a separate control run, as noted in their README. Version-specific prerequisites and incomplete validator coverage can also explain a candidate miss.
+
 ## Interpret findings
 
 - Each hit is a hypothesis based on rule intent. A clean control applies only to the documented ID at the named location. Other rules can legitimately report the same task.
