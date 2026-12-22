@@ -1,0 +1,25 @@
+---
+- name: Check R101 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Run a variable selected command
+      ansible.builtin.command:
+        cmd: "{{ demo_command }}"
+      changed_when: false
+    - name: Pass a variable to a fixed command
+      ansible.builtin.command:
+        cmd: "/usr/bin/printf %s {{ demo_value }}"
+      changed_when: false
+    - name: Pass a variable through argument vector
+      ansible.builtin.command:
+        argv: ["/usr/bin/printf", "%s", "{{ demo_value }}"]
+      changed_when: false
+    - name: Run a fixed command
+      ansible.builtin.command:
+        cmd: "/usr/bin/printf %s fixture"
+      changed_when: false
+    - name: Display a variable
+      ansible.builtin.debug:
+        msg: "{{ demo_value }}"
+        verbosity: 1
