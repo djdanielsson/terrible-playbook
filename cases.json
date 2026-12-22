@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L017 trigger",
+      "expect": "hit",
+      "reason": "An explicit parent-relative source relies on external layout.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L017 control",
+      "expect": "clean",
+      "reason": "An absolute source has no parent-relative component.",
+      "line": 11
+    }
+  ],
+  "id": "L017",
+  "validator": "OPA",
+  "description": "Avoid relative path in src.",
+  "implemented": true,
+  "scope": "task"
+}

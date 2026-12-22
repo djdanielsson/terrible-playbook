@@ -1,0 +1,15 @@
+---
+- name: Check L017 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L017 trigger
+      ansible.builtin.copy:
+        src: ../files/sample.txt
+        dest: /tmp/apme-fixture/sample.txt
+        mode: '0644'
+    - name: L017 control
+      ansible.builtin.copy:
+        src: /tmp/apme-fixture/input.txt
+        dest: /tmp/apme-fixture/sample.txt
+        mode: '0644'
