@@ -1,0 +1,21 @@
+---
+- name: Check A001 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: A001 trigger 1
+      ansible.builtin.uri:
+        method: GET
+        url: "https://controller.invalid/api/v2/job_templates/42/"
+    - name: A001 trigger 2
+      ansible.builtin.uri:
+        method: GET
+        url: "https://controller.invalid/api/v2/workflow_job_templates/478/"
+    - name: A001 control 1
+      ansible.builtin.uri:
+        method: GET
+        url: "https://controller.invalid/api/v2/job_templates/Deploy++Default/"
+    - name: A001 control 2
+      ansible.builtin.uri:
+        method: GET
+        url: "https://controller.invalid/api/v2/inventories/42/"
