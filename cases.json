@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: lowercase play starts",
+      "expect": "hit",
+      "reason": "Play name starts lowercase.",
+      "line": 2
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: lowercase task starts",
+      "expect": "hit",
+      "reason": "Task name starts lowercase.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Uppercase task starts",
+      "expect": "clean",
+      "reason": "Uppercase task name.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Named clean fixture play",
+      "expect": "clean",
+      "reason": "Uppercase play name.",
+      "line": 14
+    }
+  ],
+  "id": "L025",
+  "validator": "OPA",
+  "description": "Task/play name should start with uppercase.",
+  "implemented": true,
+  "scope": "task"
+}
