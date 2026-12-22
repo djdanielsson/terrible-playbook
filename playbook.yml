@@ -1,0 +1,28 @@
+---
+- name: Check L072 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L072 trigger 1
+      ansible.builtin.copy:
+        dest: "/tmp/apme-fixture/target"
+        mode: "0644"
+        content: "fixture"
+    - name: L072 trigger 2
+      ansible.builtin.template:
+        src: "fixture.j2"
+        dest: "/tmp/apme-fixture/config"
+        mode: "0644"
+        backup: false
+    - name: L072 control 1
+      ansible.builtin.copy:
+        dest: "/tmp/apme-fixture/target"
+        mode: "0644"
+        content: "fixture"
+        backup: true
+    - name: L072 control 2
+      ansible.builtin.template:
+        src: "fixture.j2"
+        dest: "/tmp/apme-fixture/config"
+        mode: "0644"
+        backup: true

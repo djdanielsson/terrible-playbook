@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L072 trigger 1",
+      "expect": "hit",
+      "reason": "Copy lacks backup.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L072 trigger 2",
+      "expect": "hit",
+      "reason": "Explicitly disables backup on a template.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L072 control 1",
+      "expect": "clean",
+      "reason": "Backup is explicitly enabled on copy.",
+      "line": 17
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L072 control 2",
+      "expect": "clean",
+      "reason": "Backup is explicitly enabled on template.",
+      "line": 23
+    }
+  ],
+  "id": "L072",
+  "validator": "OPA",
+  "description": "Consider setting backup true on template/copy tasks.",
+  "implemented": true,
+  "scope": "task"
+}
