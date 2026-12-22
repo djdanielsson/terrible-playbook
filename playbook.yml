@@ -1,0 +1,23 @@
+---
+- name: Check environment placement
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  vars:
+    fixture_environment:
+      FIXTURE_COLOR: blue
+  tasks:
+    - name: Apply environment inline
+      ansible.builtin.command:
+        cmd: "/usr/bin/printenv FIXTURE_COLOR"
+      changed_when: false
+      environment:
+        FIXTURE_COLOR: blue
+    - name: Use no task environment
+      ansible.builtin.command:
+        cmd: "/usr/bin/printf %s blue"
+      changed_when: false
+    - name: Use a variable-backed environment
+      ansible.builtin.command:
+        cmd: "/usr/bin/printenv FIXTURE_COLOR"
+      changed_when: false
+      environment: "{{ fixture_environment }}"
