@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L106 trigger 1",
+      "expect": "hit",
+      "reason": "Computes facts in a per-item conditional loop.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L106 control 1",
+      "expect": "clean",
+      "reason": "Processes the list in one action with a filter.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L106 control 2",
+      "expect": "clean",
+      "reason": "Conditional without a loop avoids the combined anti-pattern.",
+      "line": 14
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L106 control 3",
+      "expect": "clean",
+      "reason": "A different action is outside set_fact-specific guidance.",
+      "line": 18
+    }
+  ],
+  "id": "L106",
+  "validator": "OPA",
+  "description": "set_fact with loop and when is a scaling anti-pattern.",
+  "implemented": true,
+  "scope": "task"
+}

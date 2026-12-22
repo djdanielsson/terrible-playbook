@@ -1,0 +1,23 @@
+---
+- name: Check L106 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L106 trigger 1
+      ansible.builtin.set_fact:
+        fixture_count: "{{ item }}"
+      loop: [1, 2]
+      when: item > 0
+    - name: L106 control 1
+      ansible.builtin.set_fact:
+        fixture_count: "{{ fixture_items | select('gt', 0) | list }}"
+    - name: L106 control 2
+      ansible.builtin.set_fact:
+        fixture_count: 1
+      when: fixture_enabled | bool
+    - name: L106 control 3
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      loop: [1, 2]
+      when: item > 0
