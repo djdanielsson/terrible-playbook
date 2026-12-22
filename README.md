@@ -1,27 +1,26 @@
-# terrible-playbook
+# L005
 
-A deliberately terrible Ansible playbook designed to trigger every possible
-[APME](https://github.com/ansible/apme) validation rule. This repo exists
-for demo and testing purposes — **do not use this as a reference for writing
-Ansible content.**
+Community collection module detected; use certified or validated collections.
 
-## What's wrong with it?
+Validator: **OPA**. Scope: **task**.
+Primary playbook: [playbook.yml](playbook.yml).
 
-Everything. This playbook violates ~50 lint, modernization, risk, policy,
-and secrets-detection rules simultaneously, including:
+These are static fixtures for APME. Do not execute them with Ansible.
+The expectations follow the documented intent. Incidental findings from other rules are allowed.
+A clean case means this rule should not report the indicated case.
 
-- Short module names instead of FQCN
-- `shell` where `command` suffices, `command` where a module exists
-- Missing `changed_when`, `mode`, `name`, `no_log`
-- Hardcoded secrets (API keys, passwords, private keys)
-- Deprecated bare `include`, `with_items`, Python 2 interpreter
-- Parameterized command execution, downloads from untrusted sources
-- Argspec violations on `community.general` modules
-- Tabs in YAML, bad Jinja spacing, implicit state
-- A role with no `meta/main.yml`
+## Expected results
 
-## Usage
+| Expect | Source | Anchor | Rationale |
+| --- | --- | --- | --- |
+| **hit** | [`playbook.yml:6`](playbook.yml#L6) | name: L005 trigger | Action uses a community collection. |
+| **clean** | [`playbook.yml:13`](playbook.yml#L13) | name: L005 control | A built-in action is not a community collection action. |
+
+## Scan
 
 ```bash
-apme scan /path/to/terrible-playbook
+apme check --json -vv --skip-dep-scan .
 ```
+
+For initial findings, use the assessment view or the assessment tool on branch `apme/fixtures/all`.
+The CLI can format and apply automatic fixes in memory before returning its final findings. Inspect the initial findings, the proposed diff, and the validator diagnostics before interpreting an empty final report.
