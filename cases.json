@@ -1,0 +1,34 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Deprecation target is core 2.23. Lookup expressions are never run."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M028 trigger 1",
+      "expect": "hit",
+      "reason": "Comma-separated string needs the deprecated splitting behavior.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M028 trigger 2",
+      "expect": "hit",
+      "reason": "Colon-separated path list relies on splitting.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M028 control 1",
+      "expect": "clean",
+      "reason": "List supplies each filename directly.",
+      "line": 14
+    }
+  ],
+  "id": "M028",
+  "validator": "OPA",
+  "description": "first_found lookup auto-splitting paths on delimiters is deprecated (2.23)",
+  "implemented": true,
+  "scope": "task"
+}
