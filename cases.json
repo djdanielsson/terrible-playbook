@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "roles/fixture_role/tasks/main.yml",
+      "anchor": "name: L080 trigger",
+      "expect": "hit",
+      "reason": "Internal role variable is assigned without underscore prefix.",
+      "line": 2
+    },
+    {
+      "path": "roles/fixture_role/tasks/main.yml",
+      "anchor": "name: L080 control",
+      "expect": "clean",
+      "reason": "Private role variable is underscore prefixed.",
+      "line": 5
+    }
+  ],
+  "id": "L080",
+  "validator": "Native",
+  "description": "Internal role variables should be prefixed with _ (underscore).",
+  "implemented": true,
+  "scope": "task"
+}
