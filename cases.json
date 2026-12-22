@@ -1,0 +1,32 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L048 trigger 1",
+      "expect": "hit",
+      "reason": "Remote source copy omits owner.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L048 control 1",
+      "expect": "clean",
+      "reason": "Remote source with explicit owner.",
+      "line": 12
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L048 control 2",
+      "expect": "clean",
+      "reason": "A controller-local copy is outside the remote_src guidance.",
+      "line": 19
+    }
+  ],
+  "id": "L048",
+  "validator": "Native",
+  "description": "copy with remote_src should set owner.",
+  "implemented": true,
+  "scope": "task"
+}

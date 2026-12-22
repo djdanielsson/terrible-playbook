@@ -1,0 +1,24 @@
+---
+- name: Check L048 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L048 trigger 1
+      ansible.builtin.copy:
+        src: "/tmp/apme-fixture/input"
+        dest: "/tmp/apme-fixture/output"
+        remote_src: true
+        mode: "preserve"
+    - name: L048 control 1
+      ansible.builtin.copy:
+        src: "/tmp/apme-fixture/input"
+        dest: "/tmp/apme-fixture/output"
+        remote_src: true
+        owner: "fixture"
+        mode: "preserve"
+    - name: L048 control 2
+      ansible.builtin.copy:
+        src: "input"
+        dest: "/tmp/apme-fixture/output"
+        remote_src: false
+        mode: "0644"
