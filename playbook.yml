@@ -1,0 +1,26 @@
+---
+- name: Check L047 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L047 trigger 1
+      ansible.builtin.user:
+        name: "apme_fixture_user"
+        password: "{{ fixture_user_password }}"
+        state: "present"
+    - name: L047 trigger 2
+      ansible.builtin.uri:
+        url: "https://api.invalid/"
+        url_username: "fixture"
+        url_password: "{{ fixture_api_password }}"
+      no_log: false
+    - name: L047 control 1
+      ansible.builtin.user:
+        name: "apme_fixture_user"
+        password: "{{ fixture_user_password }}"
+        state: "present"
+      no_log: true
+    - name: L047 control 2
+      ansible.builtin.user:
+        name: "apme_fixture_user"
+        state: "present"

@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L047 trigger 1",
+      "expect": "hit",
+      "reason": "Password-like parameter has no log protection.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L047 trigger 2",
+      "expect": "hit",
+      "reason": "Explicit false does not protect password output.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L047 control 1",
+      "expect": "clean",
+      "reason": "Explicit true masks task output.",
+      "line": 17
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L047 control 2",
+      "expect": "clean",
+      "reason": "No password-like input.",
+      "line": 23
+    }
+  ],
+  "id": "L047",
+  "validator": "Native",
+  "description": "Set no_log for password-like parameters.",
+  "implemented": true,
+  "scope": "task"
+}
