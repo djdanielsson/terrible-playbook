@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Rename playbook.yml to 01_playbook.yml in a temporary copy to exercise the independent playbook filename case."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "role: 01_fixture",
+      "expect": "hit",
+      "reason": "A numeric prefix orders the role name.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Named clean fixture play",
+      "expect": "clean",
+      "reason": "Unnumbered playbook path is conventional.",
+      "line": 7
+    }
+  ],
+  "id": "L081",
+  "validator": "Native",
+  "description": "Do not number roles or playbooks.",
+  "implemented": true,
+  "scope": "playbook"
+}

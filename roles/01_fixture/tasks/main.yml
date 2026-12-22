@@ -1,0 +1,5 @@
+---
+- name: Role fixture action
+  ansible.builtin.debug:
+    msg: fixture
+    verbosity: 1
