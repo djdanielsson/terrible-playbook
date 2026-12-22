@@ -1,0 +1,11 @@
+---
+- name: Check L016 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L016 trigger
+      ansible.builtin.pause:
+        prompt: Fixture prompt
+    - name: L016 control
+      ansible.builtin.pause:
+        seconds: 2
