@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "- hosts:",
+      "expect": "hit",
+      "reason": "First play omits name.",
+      "line": 2
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Named clean fixture play",
+      "expect": "clean",
+      "reason": "Second play is named.",
+      "line": 10
+    }
+  ],
+  "id": "L003",
+  "validator": "OPA",
+  "description": "Each play should have a name.",
+  "implemented": true,
+  "scope": "play"
+}
