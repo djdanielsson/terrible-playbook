@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Import a task file selected by a variable",
+      "expect": "hit",
+      "reason": "Import uses a templated task file path.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Include a task file selected by a variable",
+      "expect": "hit",
+      "reason": "Dynamic include also loads a task file from a parameterized path.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Import a fixed task file with variables",
+      "expect": "clean",
+      "reason": "Variable input does not change the import path.",
+      "line": 13
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Include a fixed task file",
+      "expect": "clean",
+      "reason": "The dynamic include mechanism has a literal target.",
+      "line": 17
+    }
+  ],
+  "id": "R112",
+  "validator": "Native",
+  "description": "Taskfile import uses a parameterized path.",
+  "implemented": true,
+  "scope": "task"
+}

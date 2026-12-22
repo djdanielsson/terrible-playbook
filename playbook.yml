@@ -1,0 +1,19 @@
+---
+- name: Check R112 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Import a task file selected by a variable
+      ansible.builtin.import_tasks: "{{ demo_task_file }}"
+      vars:
+        demo_task_file: tasks/example.yml
+    - name: Include a task file selected by a variable
+      ansible.builtin.include_tasks:
+        file: "tasks/{{ demo_task_name }}.yml"
+    - name: Import a fixed task file with variables
+      ansible.builtin.import_tasks: tasks/example.yml
+      vars:
+        demo_input: "{{ demo_value }}"
+    - name: Include a fixed task file
+      ansible.builtin.include_tasks:
+        file: "tasks/example.yml"
