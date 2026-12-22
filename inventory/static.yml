@@ -1,0 +1,4 @@
+---
+disable_lookups:
+  hosts:
+    fixture_host:

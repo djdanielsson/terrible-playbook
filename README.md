@@ -11,14 +11,16 @@ A clean case means this rule should not report the indicated case.
 
 ## Setup and interpretation
 
-- Static Python source only. Core API deprecation is version-dependent.
+- Target ansible-core >=2.23. The M040 fixture covers Python plugin calls separately.
 
 ## Expected results
 
 | Expect | Source | Anchor | Rationale |
 | --- | --- | --- | --- |
-| **hit** | [`plugins/inventory/example_hit.py:10`](plugins/inventory/example_hit.py#L10) | self._set_composite_vars({}, variables, 'fixture_host', disable_lookups=False) | No-op inventory plugin option is set explicitly. |
-| **clean** | [`plugins/inventory/example_clean.py:10`](plugins/inventory/example_clean.py#L10) | self._set_composite_vars({}, variables, 'fixture_host') | No obsolete option is supplied. |
+| **hit** | [`inventory/legacy_true.yml:3`](inventory/legacy_true.yml#L3) | disable_lookups: true | Deprecated top-level constructed inventory option even when true. |
+| **hit** | [`inventory/legacy_false.yml:3`](inventory/legacy_false.yml#L3) | disable_lookups: false | Deprecated option even when false. |
+| **clean** | [`inventory/current.yml:3`](inventory/current.yml#L3) | compose: | Constructed inventory omits the obsolete setting. |
+| **clean** | [`inventory/static.yml:2`](inventory/static.yml#L2) | disable_lookups: | Static inventory uses the same spelling as a group name, not a plugin option. |
 
 ## Scan
 
