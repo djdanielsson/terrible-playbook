@@ -9,7 +9,7 @@ Use APME for static assessment. **Do not execute the fixture playbooks, roles, o
 | Validation goal | Input |
 | --- | --- |
 | One rule with a small, isolated snapshot | Branch `apme/fixtures/rule/<id>` using lowercase, for example `apme/fixtures/rule/l007`. Use `sec` for the SEC:* family. |
-| Every fixture in one scan | `fixtures/`. Each rule retains its own subtree so inventory names and role support files remain identifiable. |
+| Every fixture in one scan | `fixtures/`. Its [combined playbook](fixtures/playbook.yml) imports the conventional entrypoints. Each rule retains its own subtree so inventory names and role support files remain identifiable. |
 | Interactions within a single playbook and role | [integration/](integration/README.md) |
 | Review the intended cases, setup and locations | Per rule README files linked in the catalog table below. The corresponding `cases.json` records the same expectations in machine-readable form. |
 
@@ -28,6 +28,8 @@ python tools/assess.py integration/ --ansible-version 2.20 --output /tmp/apme-fi
 ```
 
 Run the assessment tool using the Python environment with the pinned APME client installed. Pass `--address` for a local port forward and `--collection namespace.name:version` for a versioned collection prerequisite. Output directories must be empty or new. The tool captures the assessment gate before approving fixes. In-memory formatting can still precede assessment. Use task names and returned source context when formatting shifts a line number. The tool skips dependency-health validators and scans the supplied content without applying any patch.
+
+The combined playbook imports 162 primary playbooks. L019, L095, L098, M019 and M020 remain in the uploaded tree as standalone source probes for unusual extensions, malformed structure, duplicate keys, or unusual YAML tags. Run those individually to separate their parsing behavior from the combined entrypoint. A full combined upload can still limit validation because it includes project Python, unavailable collections, and intentionally unresolved actions.
 
 ## Compare locations
 
