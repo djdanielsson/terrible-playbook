@@ -1,0 +1,22 @@
+---
+- name: Check R115 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Remove an entirely variable path
+      ansible.builtin.file:
+        path: "{{ demo_path }}"
+        state: "absent"
+    - name: Remove an artifact under a variable directory
+      ansible.builtin.file:
+        path: "{{ demo_dir }}/test-artifact"
+        state: "absent"
+    - name: Remove an explicitly named fixture artifact
+      ansible.builtin.file:
+        path: "/tmp/apme-fixture/test-artifact"
+        state: "absent"
+    - name: Ensure a variable directory exists
+      ansible.builtin.file:
+        path: "{{ demo_dir }}"
+        state: "directory"
+        mode: "0755"
