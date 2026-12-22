@@ -1,0 +1,9 @@
+---
+- name: L083 trigger
+  ansible.builtin.debug:
+    msg: "{{ groups['apme_fixture_hosts'] | length }}"
+    verbosity: 1
+- name: L083 control
+  ansible.builtin.debug:
+    msg: "{{ groups[fixture_role_target_group] | length }}"
+    verbosity: 1

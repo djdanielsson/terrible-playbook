@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "roles/fixture_role/tasks/main.yml",
+      "anchor": "name: L083 trigger",
+      "expect": "hit",
+      "reason": "Role is tied to a hardcoded inventory group.",
+      "line": 2
+    },
+    {
+      "path": "roles/fixture_role/tasks/main.yml",
+      "anchor": "name: L083 control",
+      "expect": "clean",
+      "reason": "Caller supplies the inventory group through a role setting.",
+      "line": 6
+    }
+  ],
+  "id": "L083",
+  "validator": "Native",
+  "description": "Do not hardcode host group names in roles.",
+  "implemented": true,
+  "scope": "task"
+}
