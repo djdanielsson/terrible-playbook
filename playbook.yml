@@ -1,0 +1,26 @@
+---
+- name: Check L069 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L069 trigger 1
+      ansible.builtin.apt:
+        name: "{{ item }}"
+        state: "present"
+      loop: [fixture-one, fixture-two]
+    - name: L069 trigger 2
+      ansible.builtin.dnf:
+        name: "{{ item_package }}"
+        state: "present"
+      loop: [fixture-one, fixture-two]
+      loop_control:
+        loop_var: item_package
+    - name: L069 control 1
+      ansible.builtin.apt:
+        name: ["fixture-one", "fixture-two"]
+        state: "present"
+    - name: L069 control 2
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      loop: [fixture-one, fixture-two]
