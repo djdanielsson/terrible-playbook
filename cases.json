@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "The catalog does not state a cutoff. The examples intentionally bracket it without assuming a validator threshold."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Oversized fixture play",
+      "expect": "hit",
+      "reason": "A single play contains 120 tasks and is a high task-count candidate.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Short fixture play",
+      "expect": "clean",
+      "reason": "One task cannot be a high task count.",
+      "line": 2
+    }
+  ],
+  "id": "L042",
+  "validator": "Native",
+  "description": "Play/block has high task count.",
+  "implemented": true,
+  "scope": "play"
+}

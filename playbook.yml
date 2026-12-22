@@ -1,0 +1,494 @@
+---
+- name: Short fixture play
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Single task
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+
+- name: Oversized fixture play
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Independent fixture task 001
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 002
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 003
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 004
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 005
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 006
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 007
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 008
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 009
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 010
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 011
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 012
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 013
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 014
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 015
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 016
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 017
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 018
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 019
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 020
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 021
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 022
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 023
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 024
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 025
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 026
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 027
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 028
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 029
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 030
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 031
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 032
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 033
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 034
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 035
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 036
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 037
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 038
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 039
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 040
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 041
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 042
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 043
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 044
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 045
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 046
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 047
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 048
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 049
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 050
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 051
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 052
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 053
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 054
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 055
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 056
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 057
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 058
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 059
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 060
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 061
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 062
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 063
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 064
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 065
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 066
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 067
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 068
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 069
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 070
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 071
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 072
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 073
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 074
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 075
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 076
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 077
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 078
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 079
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 080
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 081
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 082
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 083
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 084
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 085
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 086
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 087
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 088
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 089
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 090
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 091
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 092
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 093
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 094
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 095
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 096
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 097
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 098
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 099
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 100
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 101
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 102
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 103
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 104
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 105
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 106
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 107
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 108
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 109
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 110
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 111
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 112
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 113
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 114
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 115
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 116
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 117
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 118
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 119
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+    - name: Independent fixture task 120
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
