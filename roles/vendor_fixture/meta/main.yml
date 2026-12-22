@@ -1,0 +1,9 @@
+---
+galaxy_info:
+  role_name: vendor_fixture
+  author: Fixture Author
+  description: Offline stand-in for an external role
+  license: MIT
+  min_ansible_version: "2.18"
+  galaxy_tags: [fixture]
+dependencies: []

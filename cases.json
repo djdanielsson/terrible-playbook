@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Both roles are local fixture stubs so the scan never needs to download a role. The distinction is the simulated provenance."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "role: vendor_fixture",
+      "expect": "hit",
+      "reason": "The role has Galaxy provenance metadata and represents an external dependency.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "role: fixture_role",
+      "expect": "clean",
+      "reason": "The role is local and lacks Galaxy provenance metadata.",
+      "line": 7
+    }
+  ],
+  "id": "R117",
+  "validator": "Native",
+  "description": "Role is from Galaxy/external source.",
+  "implemented": true,
+  "scope": "role"
+}

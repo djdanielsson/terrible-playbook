@@ -1,0 +1,7 @@
+---
+- name: Audit role origins
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  roles:
+    - role: vendor_fixture
+    - role: fixture_role
