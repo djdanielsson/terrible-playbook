@@ -1,0 +1,46 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Download from an entirely variable URL",
+      "expect": "hit",
+      "reason": "The incoming source is selected by a variable.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Download from a templated URL path",
+      "expect": "hit",
+      "reason": "Pinning a hostname still leaves the incoming artifact variable.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Clone a variable repository",
+      "expect": "hit",
+      "reason": "Repository checkout is an inbound transfer.",
+      "line": 16
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Download to a variable destination",
+      "expect": "clean",
+      "reason": "Destination templating leaves the inbound source fixed.",
+      "line": 21
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Read the status of a local fixture",
+      "expect": "clean",
+      "reason": "A local file check is not a transfer.",
+      "line": 26
+    }
+  ],
+  "id": "R106",
+  "validator": "Native",
+  "description": "Inbound transfer from a parameterized source.",
+  "implemented": true,
+  "scope": "task"
+}
