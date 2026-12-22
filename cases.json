@@ -1,0 +1,34 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Enforcement target is core 2.23. Inventory scripts are scanned as source text and must never be executed by this suite."
+  ],
+  "cases": [
+    {
+      "path": "inventory_missing_meta.py",
+      "anchor": "print(",
+      "expect": "hit",
+      "reason": "Example inventory JSON is missing _meta.hostvars.",
+      "line": 3
+    },
+    {
+      "path": "inventory_missing_hostvars.py",
+      "anchor": "print(",
+      "expect": "hit",
+      "reason": "An empty _meta is also missing hostvars.",
+      "line": 3
+    },
+    {
+      "path": "inventory_with_hostvars.py",
+      "anchor": "print(",
+      "expect": "clean",
+      "reason": "Required _meta.hostvars mapping is present.",
+      "line": 3
+    }
+  ],
+  "id": "M029",
+  "validator": "Native",
+  "description": "Inventory scripts must include _meta.hostvars in JSON output (enforced in 2.23)",
+  "implemented": true,
+  "scope": "playbook"
+}
