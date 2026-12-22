@@ -1,0 +1,23 @@
+---
+- name: Check L007 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L007 trigger 1
+      ansible.builtin.shell:
+        cmd: "/usr/bin/printf %s fixture"
+      changed_when: false
+    - name: L007 trigger 2
+      ansible.builtin.shell:
+        cmd: "/usr/bin/printf '%s' 'a | b'"
+      changed_when: false
+    - name: L007 control 1
+      ansible.builtin.shell:
+        cmd: "set -o pipefail\nprintf '%s' fixture | wc -c"
+      changed_when: false
+      args:
+        executable: /bin/bash
+    - name: L007 control 2
+      ansible.builtin.shell:
+        cmd: "printf '%s' fixture > /tmp/apme-fixture-output"
+      changed_when: false

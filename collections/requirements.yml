@@ -1,7 +1,0 @@
----
-collections:
-  - name: ansible.platform
-    type: git
-    source: https://github.com/ansible/ansible.platform.git
-    version: devel
-...
