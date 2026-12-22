@@ -1,0 +1,25 @@
+---
+- name: Check L013 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L013 trigger 1
+      ansible.builtin.command:
+        cmd: "/usr/bin/printf %s fixture"
+    - name: L013 trigger 2
+      ansible.builtin.shell:
+        cmd: "/usr/bin/printf %s fixture"
+    - name: L013 trigger 3
+      ansible.builtin.raw: /usr/bin/printf %s fixture
+    - name: L013 control 1
+      ansible.builtin.command:
+        cmd: "/usr/bin/printf %s fixture"
+      changed_when: false
+    - name: L013 control 2
+      ansible.builtin.command:
+        cmd: "/usr/bin/touch /tmp/apme-fixture-sentinel"
+        creates: "/tmp/apme-fixture-sentinel"
+    - name: L013 control 3
+      ansible.builtin.shell:
+        cmd: "printf %s fixture"
+        removes: "/tmp/apme-fixture-input"
