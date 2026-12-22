@@ -1,0 +1,28 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Scan the whole directory so APME can see the scenario and referenced files. Molecule does not need to be installed or run.",
+    "Unassessed driver schema, unavailable shared files and non-Ansible verifier context are additional advisory paths."
+  ],
+  "cases": [
+    {
+      "path": "molecule/trigger/molecule.yml",
+      "anchor": "",
+      "expect": "hit",
+      "reason": "Unmapped variable with no fallback prevents static resolution.",
+      "line": null
+    },
+    {
+      "path": "molecule/control/molecule.yml",
+      "anchor": "",
+      "expect": "clean",
+      "reason": "Explicit fallback resolves to the supplied converge file.",
+      "line": null
+    }
+  ],
+  "id": "L118",
+  "validator": "Native",
+  "description": "Molecule validation needs additional context.",
+  "implemented": true,
+  "scope": "collection"
+}
