@@ -1,0 +1,32 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Dynamically include a selected role",
+      "expect": "hit",
+      "reason": "A variable selects the role to load.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Statically import a selected role",
+      "expect": "hit",
+      "reason": "Even a statically resolvable template chooses a role via a variable.",
+      "line": 9
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Load a fixed role with a variable input",
+      "expect": "clean",
+      "reason": "The role name is fixed despite passing variable data.",
+      "line": 14
+    }
+  ],
+  "id": "R111",
+  "validator": "Native",
+  "description": "Role import uses a parameterized role name.",
+  "implemented": true,
+  "scope": "task"
+}

@@ -1,0 +1,18 @@
+---
+- name: Check R111 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Dynamically include a selected role
+      ansible.builtin.include_role:
+        name: "{{ demo_role }}"
+    - name: Statically import a selected role
+      ansible.builtin.import_role:
+        name: "{{ demo_role }}"
+      vars:
+        demo_role: fixture_role
+    - name: Load a fixed role with a variable input
+      ansible.builtin.include_role:
+        name: "fixture_role"
+      vars:
+        demo_role_input: "{{ demo_value }}"
