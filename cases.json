@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L026 trigger 1",
+      "expect": "hit",
+      "reason": "Builtin given by short name.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L026 trigger 2",
+      "expect": "hit",
+      "reason": "Another short module key.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L026 control 1",
+      "expect": "clean",
+      "reason": "Fully qualified builtin action.",
+      "line": 15
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L026 control 2",
+      "expect": "clean",
+      "reason": "Fully qualified collection action.",
+      "line": 19
+    }
+  ],
+  "id": "L026",
+  "validator": "Native",
+  "description": "Tasks should use FQCN for modules.",
+  "implemented": true,
+  "scope": "task"
+}
