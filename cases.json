@@ -1,0 +1,41 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Collection redirects depend on installed metadata. The legacy namespace probe assumes there is no local copy override."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M048 trigger 1",
+      "expect": "hit",
+      "reason": "A non-builtin qualified name duplicates the builtin copy action.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M048 trigger 2",
+      "expect": "hit",
+      "reason": "A nonbuiltin spelling should resolve to a builtin equivalent where collection routing exists.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M048 control 1",
+      "expect": "clean",
+      "reason": "Already uses builtin spelling.",
+      "line": 14
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M048 control 2",
+      "expect": "clean",
+      "reason": "Collection module has no interchangeable builtin equivalent.",
+      "line": 18
+    }
+  ],
+  "id": "M048",
+  "validator": "Ansible",
+  "description": "Prefer ansible.builtin when a non-builtin FQCN has a builtin equivalent.",
+  "implemented": true,
+  "scope": "task"
+}
