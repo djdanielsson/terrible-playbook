@@ -1,0 +1,11 @@
+---
+- name: Check L035 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L035 trigger
+      ansible.builtin.set_fact:
+        fixture_selection: "{{ ['blue', 'red'] | random }}"
+    - name: L035 control
+      ansible.builtin.set_fact:
+        fixture_selection: "blue"

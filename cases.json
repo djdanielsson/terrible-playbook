@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L035 trigger",
+      "expect": "hit",
+      "reason": "random makes the fact nondeterministic.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L035 control",
+      "expect": "clean",
+      "reason": "The value is stable.",
+      "line": 9
+    }
+  ],
+  "id": "L035",
+  "validator": "Native",
+  "description": "set_fact with random in args.",
+  "implemented": true,
+  "scope": "task"
+}
