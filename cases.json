@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L043 trigger 1",
+      "expect": "hit",
+      "reason": "A variable is passed as a bare string to a legacy loop.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L043 trigger 2",
+      "expect": "hit",
+      "reason": "Another with_* directive uses a bare variable.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L043 control 1",
+      "expect": "clean",
+      "reason": "Jinja expresses the variable reference explicitly.",
+      "line": 16
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L043 control 2",
+      "expect": "clean",
+      "reason": "Literal list is not a bare variable.",
+      "line": 21
+    }
+  ],
+  "id": "L043",
+  "validator": "Native",
+  "description": "Bare variable in with_* loop directive; use {{ var }}.",
+  "implemented": true,
+  "scope": "task"
+}

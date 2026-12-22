@@ -1,0 +1,25 @@
+---
+- name: Check L043 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L043 trigger 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      with_items: fixture_items
+    - name: L043 trigger 2
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      with_list: fixture_items
+    - name: L043 control 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      with_items: "{{ fixture_items }}"
+    - name: L043 control 2
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      with_items: [blue, green]
