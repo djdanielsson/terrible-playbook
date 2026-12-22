@@ -1,0 +1,14 @@
+---
+- name: Check M031 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: M031 trigger 1
+      ansible.builtin.set_fact:
+        fixture_api_token: "synthetic-fixture-marker"
+    - name: M031 control 1
+      ansible.builtin.set_fact:
+        fixture_color: "blue"
+    - name: M031 control 2
+      ansible.builtin.register_secret:
+        secret: "{{ fixture_api_token }}"
