@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Modern cores may fail syntax check on the removed action."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M008 trigger",
+      "expect": "hit",
+      "reason": "Bare include uses the removed action.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M008 control",
+      "expect": "clean",
+      "reason": "Explicit include_tasks is supported.",
+      "line": 8
+    }
+  ],
+  "id": "M008",
+  "validator": "OPA",
+  "description": "Bare include is removed in 2.19+; use include_tasks or import_tasks.",
+  "implemented": true,
+  "scope": "task"
+}
