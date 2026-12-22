@@ -1,7 +1,7 @@
 {
   "playbook": "playbook.yml",
   "notes": [
-    "AAP 2.5 introduced gateway paths. Legacy paths/modules are documented as removed in AAP 2.7. Module comparison requires versions of ansible.hub and ansible.platform that provide the relevant metadata."
+    "AAP 2.5 introduced gateway paths. Legacy paths and modules are documented as removed in AAP 2.7. The legacy module cases need ansible.hub available. For another clean control on a deployment with ansible.platform installed, replace ansible.hub.ah_token with ansible.platform.token and expect no A002 on the replacement."
   ],
   "cases": [
     {
@@ -64,7 +64,7 @@
       "path": "playbook.yml",
       "anchor": "name: A002 control 3",
       "expect": "clean",
-      "reason": "Uses the replacement platform module.",
+      "reason": "Gateway controller token API replaces legacy endpoints.",
       "line": 37
     },
     {
@@ -72,7 +72,7 @@
       "anchor": "name: A002 control 4",
       "expect": "clean",
       "reason": "Unrelated builtin action is clean.",
-      "line": 40
+      "line": 41
     }
   ],
   "id": "A002",
