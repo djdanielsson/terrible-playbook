@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "role: MixedCaseRole",
+      "expect": "hit",
+      "reason": "Uppercase letters violate the allowed role naming set.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "role: fixture_role_2",
+      "expect": "clean",
+      "reason": "Lowercase, underscores and nonleading digits are allowed.",
+      "line": 7
+    }
+  ],
+  "id": "L113",
+  "validator": "Native",
+  "description": "Role names should use lowercase letters, digits, and underscores.",
+  "implemented": true,
+  "scope": "role"
+}
