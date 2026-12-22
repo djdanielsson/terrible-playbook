@@ -1,0 +1,6 @@
+---
+all:
+  children:
+    apme_fixture_hosts:
+      hosts:
+        fixture_host:
