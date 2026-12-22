@@ -1,0 +1,23 @@
+---
+- name: Check L022 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L022 trigger 1
+      ansible.builtin.shell:
+        cmd: "printf '%s' fixture | wc -c"
+      changed_when: false
+    - name: L022 trigger 2
+      ansible.builtin.shell:
+        cmd: "printf '%s' fixture | wc -c | cat"
+      changed_when: false
+    - name: L022 control 1
+      ansible.builtin.shell:
+        cmd: "set -o pipefail\nprintf '%s' fixture | wc -c"
+      changed_when: false
+      args:
+        executable: /bin/bash
+    - name: L022 control 2
+      ansible.builtin.shell:
+        cmd: "printf '%s' 'a | b'"
+      changed_when: false

@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L022 trigger 1",
+      "expect": "hit",
+      "reason": "The last command can hide failure of an upstream pipe stage.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L022 trigger 2",
+      "expect": "hit",
+      "reason": "Additional stages do not eliminate the failure masking.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L022 control 1",
+      "expect": "clean",
+      "reason": "A Bash pipeline enables pipefail.",
+      "line": 14
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L022 control 2",
+      "expect": "clean",
+      "reason": "Quoted pipe is data rather than a pipeline.",
+      "line": 20
+    }
+  ],
+  "id": "L022",
+  "validator": "OPA",
+  "description": "Shell with pipe should set set -o pipefail.",
+  "implemented": true,
+  "scope": "task"
+}
