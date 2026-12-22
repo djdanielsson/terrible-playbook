@@ -1,36 +1,78 @@
 {
   "playbook": "playbook.yml",
   "notes": [
-    "Automation Hub deprecations depend on the installed collection baseline. The URI cases stand independently."
+    "AAP 2.5 introduced gateway paths. Legacy paths/modules are documented as removed in AAP 2.7. Module comparison requires versions of ansible.hub and ansible.platform that provide the relevant metadata."
   ],
   "cases": [
     {
       "path": "playbook.yml",
       "anchor": "name: A002 trigger 1",
       "expect": "hit",
-      "reason": "Legacy controller API version.",
+      "reason": "Legacy controller job templates route is deprecated.",
       "line": 6
     },
     {
       "path": "playbook.yml",
       "anchor": "name: A002 trigger 2",
       "expect": "hit",
-      "reason": "The old Automation Hub namespace represents deprecated Hub content.",
+      "reason": "Legacy controller inventory route is deprecated.",
       "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: A002 trigger 3",
+      "expect": "hit",
+      "reason": "Legacy Hub collections route is deprecated.",
+      "line": 14
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: A002 trigger 4",
+      "expect": "hit",
+      "reason": "Legacy Hub namespaces route is deprecated.",
+      "line": 18
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: A002 trigger 5",
+      "expect": "hit",
+      "reason": "Deprecated token module should be replaced with ansible.platform.token.",
+      "line": 22
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: A002 trigger 6",
+      "expect": "hit",
+      "reason": "Deprecated user module should be replaced with ansible.platform.user.",
+      "line": 25
     },
     {
       "path": "playbook.yml",
       "anchor": "name: A002 control 1",
       "expect": "clean",
-      "reason": "Current standalone controller API version.",
-      "line": 14
+      "reason": "Controller route through AAP gateway.",
+      "line": 29
     },
     {
       "path": "playbook.yml",
       "anchor": "name: A002 control 2",
       "expect": "clean",
-      "reason": "Current gateway controller route.",
-      "line": 18
+      "reason": "Hub route through AAP gateway.",
+      "line": 33
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: A002 control 3",
+      "expect": "clean",
+      "reason": "Uses the replacement platform module.",
+      "line": 37
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: A002 control 4",
+      "expect": "clean",
+      "reason": "Unrelated builtin action is clean.",
+      "line": 40
     }
   ],
   "id": "A002",

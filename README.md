@@ -11,16 +11,22 @@ A clean case means this rule should not report the indicated case.
 
 ## Setup and interpretation
 
-- Automation Hub deprecations depend on the installed collection baseline. The URI cases stand independently.
+- AAP 2.5 introduced gateway paths. Legacy paths/modules are documented as removed in AAP 2.7. Module comparison requires versions of ansible.hub and ansible.platform that provide the relevant metadata.
 
 ## Expected results
 
 | Expect | Source | Anchor | Rationale |
 | --- | --- | --- | --- |
-| **hit** | [`playbook.yml:6`](playbook.yml#L6) | name: A002 trigger 1 | Legacy controller API version. |
-| **hit** | [`playbook.yml:10`](playbook.yml#L10) | name: A002 trigger 2 | The old Automation Hub namespace represents deprecated Hub content. |
-| **clean** | [`playbook.yml:14`](playbook.yml#L14) | name: A002 control 1 | Current standalone controller API version. |
-| **clean** | [`playbook.yml:18`](playbook.yml#L18) | name: A002 control 2 | Current gateway controller route. |
+| **hit** | [`playbook.yml:6`](playbook.yml#L6) | name: A002 trigger 1 | Legacy controller job templates route is deprecated. |
+| **hit** | [`playbook.yml:10`](playbook.yml#L10) | name: A002 trigger 2 | Legacy controller inventory route is deprecated. |
+| **hit** | [`playbook.yml:14`](playbook.yml#L14) | name: A002 trigger 3 | Legacy Hub collections route is deprecated. |
+| **hit** | [`playbook.yml:18`](playbook.yml#L18) | name: A002 trigger 4 | Legacy Hub namespaces route is deprecated. |
+| **hit** | [`playbook.yml:22`](playbook.yml#L22) | name: A002 trigger 5 | Deprecated token module should be replaced with ansible.platform.token. |
+| **hit** | [`playbook.yml:25`](playbook.yml#L25) | name: A002 trigger 6 | Deprecated user module should be replaced with ansible.platform.user. |
+| **clean** | [`playbook.yml:29`](playbook.yml#L29) | name: A002 control 1 | Controller route through AAP gateway. |
+| **clean** | [`playbook.yml:33`](playbook.yml#L33) | name: A002 control 2 | Hub route through AAP gateway. |
+| **clean** | [`playbook.yml:37`](playbook.yml#L37) | name: A002 control 3 | Uses the replacement platform module. |
+| **clean** | [`playbook.yml:40`](playbook.yml#L40) | name: A002 control 4 | Unrelated builtin action is clean. |
 
 ## Scan
 

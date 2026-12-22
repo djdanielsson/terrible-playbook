@@ -6,16 +6,38 @@
     - name: A002 trigger 1
       ansible.builtin.uri:
         method: GET
-        url: "https://controller.invalid/api/v1/job_templates/"
+        url: "https://controller.invalid/api/v2/job_templates/"
     - name: A002 trigger 2
-      ansible.hub.ah_collection:
-        namespace: fixture
-        name: example
+      ansible.builtin.uri:
+        method: GET
+        url: "https://controller.invalid/api/v2/inventories/"
+    - name: A002 trigger 3
+      ansible.builtin.uri:
+        method: GET
+        url: "https://hub.invalid/api/v2/collections/"
+    - name: A002 trigger 4
+      ansible.builtin.uri:
+        method: GET
+        url: "https://hub.invalid/api/v2/namespaces/"
+    - name: A002 trigger 5
+      ansible.hub.ah_token:
+        state: present
+    - name: A002 trigger 6
+      ansible.hub.ah_user:
+        username: apme_fixture
+        state: present
     - name: A002 control 1
       ansible.builtin.uri:
         method: GET
-        url: "https://controller.invalid/api/v2/job_templates/"
+        url: "https://gateway.invalid/api/controller/v2/job_templates/"
     - name: A002 control 2
       ansible.builtin.uri:
         method: GET
-        url: "https://gateway.invalid/api/controller/v2/job_templates/"
+        url: "https://gateway.invalid/api/hub/v2/namespaces/"
+    - name: A002 control 3
+      ansible.platform.token:
+        state: present
+    - name: A002 control 4
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
