@@ -1,0 +1,15 @@
+---
+- name: Check L067 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L067 trigger 1
+      ansible.builtin.debug:
+        msg: fixture
+    - name: L067 trigger 2
+      ansible.builtin.debug:
+        var: fixture_color
+    - name: L067 control 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1

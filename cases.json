@@ -1,0 +1,32 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L067 trigger 1",
+      "expect": "hit",
+      "reason": "Default verbosity can be noisy.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L067 trigger 2",
+      "expect": "hit",
+      "reason": "The var form also defaults to normal output.",
+      "line": 9
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L067 control 1",
+      "expect": "clean",
+      "reason": "Explicit verbosity restricts debug output.",
+      "line": 12
+    }
+  ],
+  "id": "L067",
+  "validator": "OPA",
+  "description": "Set verbosity on debug tasks to avoid noisy production output.",
+  "implemented": true,
+  "scope": "task"
+}
