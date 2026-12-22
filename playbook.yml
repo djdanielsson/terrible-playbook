@@ -1,5 +1,5 @@
 ---
-- name: Root fixture play
+- name: Named clean fixture play
   hosts: apme_fixture_hosts
   gather_facts: false
   tasks:
