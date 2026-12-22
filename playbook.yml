@@ -1,0 +1,16 @@
+---
+- name: Check L036 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L036 trigger 1
+      ansible.builtin.include_vars:
+        file: "vars/options.yml"
+    - name: L036 control 1
+      ansible.builtin.include_vars:
+        file: "vars/options.yml"
+      when: fixture_load_options | default(false) | bool
+    - name: L036 control 2
+      ansible.builtin.include_vars:
+        file: "vars/options.yml"
+      tags: [fixture_options]
