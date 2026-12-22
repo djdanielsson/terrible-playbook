@@ -1,0 +1,14 @@
+---
+- name: Check L101 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L101 trigger 1
+      ansible.builtin.set_fact:
+        inventory_hostname: "blue"
+    - name: L101 trigger 2
+      ansible.builtin.set_fact:
+        groups: "blue"
+    - name: L101 control 1
+      ansible.builtin.set_fact:
+        fixture_inventory_hostname: "blue"
