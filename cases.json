@@ -1,0 +1,34 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Planned rule. Expect no R501 output from the pinned baseline; hit expectations describe the intended future behavior. Test with a collection index that knows community.general and a scan environment where it is not installed. Other unresolved-module diagnostics are incidental."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Request an undeclared collection dependency",
+      "expect": "hit",
+      "reason": "If the module is unresolved and the catalog identifies its collection, an advisory should suggest community.general.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Use an available builtin module",
+      "expect": "clean",
+      "reason": "The builtin action requires no collection suggestion.",
+      "line": 13
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Use an action with no plausible match",
+      "expect": "clean",
+      "reason": "An unresolved action alone is insufficient for a collection recommendation when the index has no match.",
+      "line": 17
+    }
+  ],
+  "id": "R501",
+  "validator": "Native",
+  "description": "Suggest collection/role dependency.",
+  "implemented": false,
+  "scope": "collection"
+}
