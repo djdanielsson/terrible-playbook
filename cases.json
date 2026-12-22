@@ -1,0 +1,46 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Download a remote asset",
+      "expect": "hit",
+      "reason": "External download is reportable even when HTTPS is used.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Download a potentially remote asset",
+      "expect": "hit",
+      "reason": "A templated source could point outside the managed environment.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Clone an external repository",
+      "expect": "hit",
+      "reason": "Git transfers content in from an external origin.",
+      "line": 16
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Extract a local archive",
+      "expect": "clean",
+      "reason": "The archive path is local to the target host.",
+      "line": 21
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Copy a local fixture",
+      "expect": "clean",
+      "reason": "No data comes from an external source.",
+      "line": 26
+    }
+  ],
+  "id": "R118",
+  "validator": "OPA",
+  "description": "Task downloads from an external source (inbound transfer).",
+  "implemented": true,
+  "scope": "task"
+}

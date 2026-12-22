@@ -1,0 +1,31 @@
+---
+- name: Check R118 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Download a remote asset
+      ansible.builtin.get_url:
+        url: "https://downloads.invalid/asset"
+        dest: "/tmp/apme-fixture/remote.txt"
+        mode: "0644"
+    - name: Download a potentially remote asset
+      ansible.builtin.get_url:
+        url: "{{ demo_download_url }}"
+        dest: "/tmp/apme-fixture/unknown.txt"
+        mode: "0644"
+    - name: Clone an external repository
+      ansible.builtin.git:
+        repo: "https://repositories.invalid/example.git"
+        dest: "/tmp/apme-fixture/repo"
+        version: "v1.0.0"
+    - name: Extract a local archive
+      ansible.builtin.unarchive:
+        src: "/tmp/apme-fixture/archive.tar.gz"
+        dest: "/tmp/apme-fixture/output"
+        remote_src: true
+    - name: Copy a local fixture
+      ansible.builtin.copy:
+        src: "/tmp/apme-fixture/input"
+        dest: "/tmp/apme-fixture/output"
+        remote_src: true
+        mode: "0644"
