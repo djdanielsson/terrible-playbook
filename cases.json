@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Duplicate YAML keys are intentional. For a control-only scan, remove the invalid first play in a temporary copy."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "msg: second",
+      "expect": "hit",
+      "reason": "Same mapping contains two msg keys.",
+      "line": 9
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Control play can reuse keys in different mappings",
+      "expect": "clean",
+      "reason": "The same key in different mappings is allowed.",
+      "line": 11
+    }
+  ],
+  "id": "L098",
+  "validator": "Native",
+  "description": "YAML files should not have duplicate mapping keys.",
+  "implemented": true,
+  "scope": "playbook"
+}
