@@ -1,0 +1,25 @@
+---
+- name: Check L031 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L031 trigger 1
+      ansible.builtin.file:
+        path: /tmp/apme-fixture/item
+        state: touch
+        mode: "0777"
+    - name: L031 trigger 2
+      ansible.builtin.file:
+        path: /tmp/apme-fixture/item
+        state: touch
+        mode: "0666"
+    - name: L031 control 1
+      ansible.builtin.file:
+        path: /tmp/apme-fixture/item
+        state: touch
+        mode: "0600"
+    - name: L031 control 2
+      ansible.builtin.file:
+        path: /tmp/apme-fixture/item
+        state: touch
+        mode: "0755"

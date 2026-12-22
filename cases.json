@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L031 trigger 1",
+      "expect": "hit",
+      "reason": "Allows all users to write and execute.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L031 trigger 2",
+      "expect": "hit",
+      "reason": "World-writable nonexecutable file is also unsafe.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L031 control 1",
+      "expect": "clean",
+      "reason": "Restricts read and write to owner.",
+      "line": 16
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L031 control 2",
+      "expect": "clean",
+      "reason": "Standard executable mode excludes group/other writes.",
+      "line": 21
+    }
+  ],
+  "id": "L031",
+  "validator": "Native",
+  "description": "File permission may be insecure.",
+  "implemented": true,
+  "scope": "task"
+}
