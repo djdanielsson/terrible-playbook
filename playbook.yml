@@ -1,0 +1,21 @@
+---
+- name: Check M027 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: M027 trigger 1
+      ansible.builtin.copy: content=fixture dest=/tmp/apme-fixture/sample
+      args:
+        mode: '0644'
+    - name: M027 control 1
+      ansible.builtin.copy: content=fixture dest=/tmp/apme-fixture/sample mode=0644
+    - name: M027 control 2
+      ansible.builtin.copy:
+        content: "fixture"
+        dest: "/tmp/apme-fixture/sample"
+        mode: "0644"
+    - name: M027 control 3
+      ansible.builtin.command: /usr/bin/printf 'x=y'
+      args:
+        chdir: /tmp
+      changed_when: false
