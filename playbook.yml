@@ -1,0 +1,17 @@
+---
+- name: Check M004 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: M004 trigger 1
+      ansible.builtin.include: tasks/example.yml
+    - name: M004 trigger 2
+      ansible.builtin.hipchat:
+        msg: fixture
+    - name: M004 control 1
+      ansible.builtin.include_tasks:
+        file: "tasks/example.yml"
+    - name: M004 control 2
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
