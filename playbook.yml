@@ -1,0 +1,7 @@
+---
+- name: Check role fixture
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  roles:
+    - role: no_argument_spec
+    - role: with_argument_spec
