@@ -1,0 +1,32 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L100 trigger 1",
+      "expect": "hit",
+      "reason": "Python keyword.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L100 trigger 2",
+      "expect": "hit",
+      "reason": "Ansible task keyword used as a variable.",
+      "line": 9
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L100 control 1",
+      "expect": "clean",
+      "reason": "Identifier only contains a keyword as a suffix.",
+      "line": 12
+    }
+  ],
+  "id": "L100",
+  "validator": "Native",
+  "description": "Variable names must not be Python or Ansible keywords.",
+  "implemented": true,
+  "scope": "playbook"
+}

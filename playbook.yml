@@ -1,0 +1,14 @@
+---
+- name: Check L100 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L100 trigger 1
+      ansible.builtin.set_fact:
+        class: "blue"
+    - name: L100 trigger 2
+      ansible.builtin.set_fact:
+        when: "blue"
+    - name: L100 control 1
+      ansible.builtin.set_fact:
+        fixture_class: "blue"
