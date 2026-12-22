@@ -1,0 +1,32 @@
+---
+- name: Select a become user without escalation
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  become_user: nobody
+  tasks:
+    - name: Display first fixture value
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+
+- name: Select a user with escalation
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  become: true
+  become_user: nobody
+  tasks:
+    - name: Display second fixture value
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+
+- name: Disable escalation while selecting a user
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  become: false
+  become_user: nobody
+  tasks:
+    - name: Display third fixture value
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1

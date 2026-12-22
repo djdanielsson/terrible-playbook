@@ -1,0 +1,32 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Select a become user without escalation",
+      "expect": "hit",
+      "reason": "A become_user alone does not activate escalation.",
+      "line": 2
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Disable escalation while selecting a user",
+      "expect": "hit",
+      "reason": "An explicit false also leaves the become user ineffective.",
+      "line": 23
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Select a user with escalation",
+      "expect": "clean",
+      "reason": "Escalation is explicitly enabled.",
+      "line": 12
+    }
+  ],
+  "id": "L018",
+  "validator": "OPA",
+  "description": "become_user should have corresponding become.",
+  "implemented": true,
+  "scope": "play"
+}
