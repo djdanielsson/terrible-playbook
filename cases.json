@@ -1,0 +1,32 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L033 initial definition",
+      "expect": "clean",
+      "reason": "First definition is not a redefinition.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L033 repeated definition",
+      "expect": "hit",
+      "reason": "Existing value is overwritten without a condition.",
+      "line": 9
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L033 guarded or distinct control",
+      "expect": "clean",
+      "reason": "The override is gated by an explicit condition.",
+      "line": 12
+    }
+  ],
+  "id": "L033",
+  "validator": "Native",
+  "description": "Overriding vars without conditions.",
+  "implemented": true,
+  "scope": "task"
+}
