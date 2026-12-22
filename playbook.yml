@@ -1,0 +1,25 @@
+---
+- name: Check L068 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L068 trigger 1
+      ansible.builtin.lineinfile:
+        path: "/tmp/apme-fixture/config"
+        line: "fixture=true"
+        state: "present"
+    - name: L068 trigger 2
+      ansible.builtin.lineinfile:
+        path: "/tmp/apme-fixture/config"
+        regexp: "^fixture="
+        state: "absent"
+    - name: L068 control 1
+      ansible.builtin.blockinfile:
+        path: "/tmp/apme-fixture/config"
+        block: "fixture=true"
+        state: "present"
+    - name: L068 control 2
+      ansible.builtin.template:
+        src: "fixture.j2"
+        dest: "/tmp/apme-fixture/config"
+        mode: "0644"
