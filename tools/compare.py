@@ -17,7 +17,7 @@ def normalized_path(path):
     return unquote(path).replace("\\", "/").removeprefix("./")
 
 
-def classify(case, findings, formatted):
+def classify(case, findings, formatted, sibling_anchors):
     file_findings = [v for v in findings if not v.get("file") or (
         normalized_path(v["file"]) == case["path"] or
         normalized_path(v["file"]).endswith("/" + case["path"])
@@ -32,12 +32,15 @@ def classify(case, findings, formatted):
             definite.append(v)
             continue
         original = v.get("original_yaml", "")
-        if case["anchor"] in original:
-            definite.append(v)
-        elif not formatted and case.get("line") in {
+        if not formatted and case.get("line") in {
             v.get("line"), v.get("node_line_start"), v.get("line_range", {}).get("start")
         }:
             definite.append(v)
+        elif case["anchor"] in original:
+            if any(anchor in original for anchor in sibling_anchors):
+                ambiguous.append(v)
+            else:
+                definite.append(v)
         elif not original and (formatted or not (v.get("line") or v.get("line_range"))):
             ambiguous.append(v)
     if definite:
@@ -87,7 +90,11 @@ def main():
             elif spec["id"] == "R404" and "R404" not in report.get("rules_enabled", []):
                 status, evidence = "requires explicit enablement", []
             else:
-                status, evidence = classify(case, applicable, formatted)
+                sibling_anchors = [
+                    sibling["anchor"] for sibling in spec["cases"]
+                    if sibling is not case and sibling["path"] == case["path"] and sibling["anchor"]
+                ]
+                status, evidence = classify(case, applicable, formatted, sibling_anchors)
             summary[status] += 1
             rows.append({
                 "rule": spec["id"],

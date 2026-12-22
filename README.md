@@ -4,6 +4,8 @@ This suite extends terrible-playbook with one isolated fixture branch per catalo
 
 Use APME for static assessment. **Do not execute the fixture playbooks, roles, or inventory scripts.** These fixtures deliberately contain unsafe configuration, unresolved actions, and invalid Ansible input. Hostnames and data are synthetic.
 
+See the [validation run](VALIDATION.md) for the observed baseline and examples to investigate.
+
 ## Scan the fixtures
 
 | Validation goal | Input |
