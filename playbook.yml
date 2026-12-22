@@ -1,0 +1,13 @@
+---
+- name: Named clean fixture play
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      name: Name follows action
+    - name: Name precedes action
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
