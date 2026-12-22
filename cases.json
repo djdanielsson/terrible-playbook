@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L044 trigger 1",
+      "expect": "hit",
+      "reason": "Package state is implicit.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L044 trigger 2",
+      "expect": "hit",
+      "reason": "Desired file state is implicit.",
+      "line": 9
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L044 control 1",
+      "expect": "clean",
+      "reason": "Explicit package state.",
+      "line": 12
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L044 control 2",
+      "expect": "clean",
+      "reason": "Debug does not have resource state.",
+      "line": 16
+    }
+  ],
+  "id": "L044",
+  "validator": "Native",
+  "description": "Set state explicitly where it matters.",
+  "implemented": true,
+  "scope": "task"
+}
