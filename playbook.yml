@@ -1,0 +1,22 @@
+---
+- name: Check M014 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: M014 trigger 1
+      ansible.builtin.debug:
+        msg: "{{ ansible_distribution }}"
+        verbosity: 1
+    - name: M014 trigger 2
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when: ansible_os_family == 'Debian'
+    - name: M014 control 1
+      ansible.builtin.debug:
+        msg: "{{ ansible_facts['distribution'] }}"
+        verbosity: 1
+    - name: M014 control 2
+      ansible.builtin.debug:
+        msg: "{{ ansible_play_batch }}"
+        verbosity: 1
