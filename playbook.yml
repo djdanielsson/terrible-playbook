@@ -1,0 +1,16 @@
+---
+- name: Check M024 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: M024 trigger 1
+      ansible.builtin.include_vars:
+        dir: "vars"
+        ignore_files: "private.yml"
+    - name: M024 control 1
+      ansible.builtin.include_vars:
+        dir: "vars"
+        ignore_files: ["private.yml"]
+    - name: M024 control 2
+      ansible.builtin.include_vars:
+        dir: "vars"

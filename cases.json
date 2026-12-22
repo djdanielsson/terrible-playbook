@@ -1,0 +1,34 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Deprecation target is core 2.24."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M024 trigger 1",
+      "expect": "hit",
+      "reason": "A single string is deprecated; use a list.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M024 control 1",
+      "expect": "clean",
+      "reason": "One-element list uses the desired type.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M024 control 2",
+      "expect": "clean",
+      "reason": "Default behavior has no ignore_files string.",
+      "line": 14
+    }
+  ],
+  "id": "M024",
+  "validator": "OPA",
+  "description": "include_vars ignore_files must be a list, not a string (2.24)",
+  "implemented": true,
+  "scope": "task"
+}
