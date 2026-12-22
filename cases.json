@@ -1,0 +1,46 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Copy from a variable source",
+      "expect": "hit",
+      "reason": "The variable selects the source file.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Copy to a variable destination",
+      "expect": "hit",
+      "reason": "The variable selects the target file.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Create a variable directory",
+      "expect": "hit",
+      "reason": "File operation targets a variable path.",
+      "line": 16
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Deploy a variable template",
+      "expect": "hit",
+      "reason": "The template filename is variable.",
+      "line": 21
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Copy variable content to a fixed path",
+      "expect": "clean",
+      "reason": "The data is variable but all paths are fixed.",
+      "line": 26
+    }
+  ],
+  "id": "R114",
+  "validator": "Native",
+  "description": "File operation uses a parameterized path or source.",
+  "implemented": true,
+  "scope": "task"
+}

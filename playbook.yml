@@ -1,0 +1,30 @@
+---
+- name: Check R114 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Copy from a variable source
+      ansible.builtin.copy:
+        src: "{{ demo_source }}"
+        dest: "/tmp/apme-fixture/output"
+        mode: "0644"
+    - name: Copy to a variable destination
+      ansible.builtin.copy:
+        content: "fixture"
+        dest: "{{ demo_path }}"
+        mode: "0644"
+    - name: Create a variable directory
+      ansible.builtin.file:
+        path: "{{ demo_path }}"
+        state: "directory"
+        mode: "0755"
+    - name: Deploy a variable template
+      ansible.builtin.template:
+        src: "{{ demo_template }}"
+        dest: "/tmp/apme-fixture/config"
+        mode: "0644"
+    - name: Copy variable content to a fixed path
+      ansible.builtin.copy:
+        content: "{{ demo_value }}"
+        dest: "/tmp/apme-fixture/output"
+        mode: "0644"
