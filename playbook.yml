@@ -1,0 +1,17 @@
+---
+- name: Config for {{ inventory_hostname }}
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Show dynamic case
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+- name: Config for fixture hosts
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Show literal case
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
