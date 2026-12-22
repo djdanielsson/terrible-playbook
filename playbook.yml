@@ -1,0 +1,24 @@
+---
+- name: Check L039 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L039 trigger 1
+      ansible.builtin.debug:
+        msg: "{{ fixture_never_defined }}"
+        verbosity: 1
+    - name: L039 trigger 2
+      ansible.builtin.debug:
+        msg: "{{ fixture_assigned_later }}"
+        verbosity: 1
+    - name: L039 control 1
+      ansible.builtin.set_fact:
+        fixture_assigned_later: "later"
+    - name: L039 control 2
+      ansible.builtin.debug:
+        msg: "{{ fixture_assigned_later }}"
+        verbosity: 1
+    - name: L039 control 3
+      ansible.builtin.debug:
+        msg: "{{ fixture_optional | default('blue') }}"
+        verbosity: 1

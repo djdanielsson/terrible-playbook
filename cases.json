@@ -1,0 +1,46 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L039 trigger 1",
+      "expect": "hit",
+      "reason": "No visible definition exists.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L039 trigger 2",
+      "expect": "hit",
+      "reason": "A later assignment cannot initialize this earlier use.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L039 control 1",
+      "expect": "clean",
+      "reason": "This task creates a fact without reading it.",
+      "line": 14
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L039 control 2",
+      "expect": "clean",
+      "reason": "The fact is defined by a preceding task.",
+      "line": 17
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L039 control 3",
+      "expect": "clean",
+      "reason": "An undefined optional value has an explicit fallback.",
+      "line": 21
+    }
+  ],
+  "id": "L039",
+  "validator": "Native",
+  "description": "Variable use may be undefined.",
+  "implemented": true,
+  "scope": "task"
+}
