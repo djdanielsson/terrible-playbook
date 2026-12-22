@@ -1,0 +1,17 @@
+---
+- name: Check L050 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L050 trigger 1
+      ansible.builtin.set_fact:
+        FixtureColor: "blue"
+    - name: L050 trigger 2
+      ansible.builtin.set_fact:
+        FIXTURE_COLOR: "green"
+    - name: L050 control 1
+      ansible.builtin.set_fact:
+        fixture_color: "blue"
+    - name: L050 control 2
+      ansible.builtin.set_fact:
+        fixture_color2: "blue"
