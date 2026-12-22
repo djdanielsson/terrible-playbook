@@ -1,0 +1,25 @@
+---
+- name: Check L058 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L058 trigger 1
+      ansible.builtin.copy:
+        dest: "/tmp/apme-fixture/target"
+        mode: "0644"
+        content: "fixture"
+        apme_unknown_option: true
+    - name: L058 trigger 2
+      ansible.builtin.file:
+        path: "/tmp/apme-fixture/demo"
+        state: "apme_invalid_state"
+    - name: L058 control 1
+      ansible.builtin.copy:
+        dest: "/tmp/apme-fixture/target"
+        mode: "0644"
+        content: "fixture"
+    - name: L058 control 2
+      ansible.builtin.file:
+        path: "/tmp/apme-fixture/demo"
+        state: "directory"
+        mode: "0755"
