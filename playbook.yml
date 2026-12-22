@@ -1,0 +1,20 @@
+---
+- name: Embed routine configuration at play level
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  vars:
+    fixture_port: 9090
+  tasks:
+    - name: Read embedded port
+      ansible.builtin.debug:
+        msg: "{{ fixture_port }}"
+        verbosity: 1
+
+- name: Read routine configuration from inventory
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Read inventory port
+      ansible.builtin.debug:
+        msg: "{{ fixture_inventory_port }}"
+        verbosity: 1

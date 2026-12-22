@@ -1,0 +1,6 @@
+---
+apme_fixture_hosts:
+  hosts:
+    fixture_host:
+  vars:
+    fixture_inventory_port: 9090
