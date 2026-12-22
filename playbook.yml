@@ -1,0 +1,27 @@
+---
+- name: Check L091 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L091 trigger 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when: fixture_enabled
+    - name: L091 trigger 2
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when:
+        - fixture_enabled
+        - fixture_color == 'blue'
+    - name: L091 control 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when: fixture_enabled | bool
+    - name: L091 control 2
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when: fixture_color == 'blue'
