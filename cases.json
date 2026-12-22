@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "role: without_tags",
+      "expect": "hit",
+      "reason": "galaxy_info exists but omits galaxy_tags.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "role: with_tags",
+      "expect": "clean",
+      "reason": "galaxy_tags is present and contains a valid tag.",
+      "line": 7
+    }
+  ],
+  "id": "L054",
+  "validator": "Native",
+  "description": "Role meta galaxy_info should include galaxy_tags.",
+  "implemented": true,
+  "scope": "role"
+}
