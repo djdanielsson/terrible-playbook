@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "column count 161",
+      "expect": "hit",
+      "reason": "The line is 161 characters, above 160.",
+      "line": 12
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "column count 200",
+      "expect": "hit",
+      "reason": "The line is 200 characters, above 160.",
+      "line": 13
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "column count 159",
+      "expect": "clean",
+      "reason": "The line is 159 characters, within the documented 160 limit.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "column count 160",
+      "expect": "clean",
+      "reason": "The line is 160 characters, within the documented 160 limit.",
+      "line": 11
+    }
+  ],
+  "id": "L060",
+  "validator": "Native",
+  "description": "Line too long (exceeds 160 characters).",
+  "implemented": true,
+  "scope": "playbook"
+}
