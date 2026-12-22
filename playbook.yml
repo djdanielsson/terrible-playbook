@@ -1,0 +1,16 @@
+---
+- name: Compare vault tags without decrypting data
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  vars:
+    fixture_legacy: !vault-encrypted |
+      $ANSIBLE_VAULT;1.1;AES256
+      30303030
+    fixture_current: !vault |
+      $ANSIBLE_VAULT;1.1;AES256
+      30303030
+  tasks:
+    - name: Show fixture
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
