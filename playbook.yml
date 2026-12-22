@@ -1,0 +1,24 @@
+---
+- name: Check R104 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Download over cleartext HTTP
+      ansible.builtin.get_url:
+        url: "http://downloads.invalid/asset"
+        dest: "/tmp/apme-fixture/clear.txt"
+        mode: "0644"
+    - name: Download over cleartext HTTP with a custom port
+      ansible.builtin.get_url:
+        url: "http://downloads.invalid:8443/asset"
+        dest: "/tmp/apme-fixture/port.txt"
+        mode: "0644"
+    - name: Download over HTTPS
+      ansible.builtin.get_url:
+        url: "https://downloads.invalid/asset"
+        dest: "/tmp/apme-fixture/tls.txt"
+        mode: "0644"
+    - name: Display a cleartext URL
+      ansible.builtin.debug:
+        msg: "http://downloads.invalid/asset"
+        verbosity: 1
