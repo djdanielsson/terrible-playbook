@@ -11,15 +11,17 @@ A clean case means this rule should not report the indicated case.
 
 ## Setup and interpretation
 
-- Target core 2.22 or newer for register_secret. Exact current module args must be checked against that release's docs. No values are real credentials.
+- Requires target ansible-core >=2.22. Only synthetic marker values and reserved .invalid endpoints are used.
 
 ## Expected results
 
 | Expect | Source | Anchor | Rationale |
 | --- | --- | --- | --- |
-| **hit** | [`playbook.yml:6`](playbook.yml#L6) | name: M031 trigger 1 | A sensitive-looking string is stored without registering it for masking. |
-| **clean** | [`playbook.yml:9`](playbook.yml#L9) | name: M031 control 1 | Ordinary string need not be masked. |
-| **clean** | [`playbook.yml:12`](playbook.yml#L12) | name: M031 control 2 | Explicit secret registration expresses masking intent, when the selected core supports the action. |
+| **hit** | [`playbook.yml:6`](playbook.yml#L6) | name: M031 trigger 1 | no_log masks this task result but does not register the assigned sensitive string. |
+| **hit** | [`playbook.yml:10`](playbook.yml#L10) | name: M031 trigger 2 | The extracted token is assigned without registering it for masking. |
+| **clean** | [`playbook.yml:17`](playbook.yml#L17) | name: M031 control 1 | Explicit filter registers the assigned token for masking. |
+| **clean** | [`playbook.yml:21`](playbook.yml#L21) | name: M031 control 2 | The dictionary-form register masks the extracted token. |
+| **clean** | [`playbook.yml:28`](playbook.yml#L28) | name: M031 control 3 | An ordinary variable name does not suggest a secret. |
 
 ## Scan
 

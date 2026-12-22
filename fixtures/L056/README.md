@@ -11,14 +11,15 @@ A clean case means this rule should not report the indicated case.
 
 ## Setup and interpretation
 
-- The catalog does not name a default ignore pattern. Use a deployment policy with a vendor/** ignore-pattern advisory if available. An ingestion exclusion removes a file before it can receive a rule finding.
+- If the client excludes either directory from ingestion, the subject file is unavailable and cannot produce a rule finding. The combined assessment tool uploads the captured files explicitly. The additional playbook-shaped files are path inputs rather than independent primary entry points.
 
 ## Expected results
 
 | Expect | Source | Anchor | Rationale |
 | --- | --- | --- | --- |
-| **hit** | [`vendor/roles/fixture_vendor/tasks/main.yml`](vendor/roles/fixture_vendor/tasks/main.yml) | File or project scope | A vendor path should be identified when the scan's configured ignore policy matches vendor content. |
-| **clean** | [`playbook.yml`](playbook.yml) | File or project scope | The root playbook is outside the designated vendor directory. |
+| **hit** | [`__pycache__/playbook.yml`](__pycache__/playbook.yml) | File or project scope | A shipped playbook under __pycache__ matches a documented ignored path. |
+| **hit** | [`.ansible/playbook.yml`](.ansible/playbook.yml) | File or project scope | A shipped playbook under .ansible matches a documented ignored path. |
+| **clean** | [`playbook.yml`](playbook.yml) | File or project scope | The root file is outside the documented ignore patterns. |
 
 ## Scan
 

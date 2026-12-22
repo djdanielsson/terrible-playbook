@@ -1,21 +1,28 @@
 {
   "playbook": "playbook.yml",
   "notes": [
-    "The catalog does not name a default ignore pattern. Use a deployment policy with a vendor/** ignore-pattern advisory if available. An ingestion exclusion removes a file before it can receive a rule finding."
+    "If the client excludes either directory from ingestion, the subject file is unavailable and cannot produce a rule finding. The combined assessment tool uploads the captured files explicitly. The additional playbook-shaped files are path inputs rather than independent primary entry points."
   ],
   "cases": [
     {
-      "path": "vendor/roles/fixture_vendor/tasks/main.yml",
+      "path": "__pycache__/playbook.yml",
       "anchor": "",
       "expect": "hit",
-      "reason": "A vendor path should be identified when the scan's configured ignore policy matches vendor content.",
+      "reason": "A shipped playbook under __pycache__ matches a documented ignored path.",
+      "line": null
+    },
+    {
+      "path": ".ansible/playbook.yml",
+      "anchor": "",
+      "expect": "hit",
+      "reason": "A shipped playbook under .ansible matches a documented ignored path.",
       "line": null
     },
     {
       "path": "playbook.yml",
       "anchor": "",
       "expect": "clean",
-      "reason": "The root playbook is outside the designated vendor directory.",
+      "reason": "The root file is outside the documented ignore patterns.",
       "line": null
     }
   ],

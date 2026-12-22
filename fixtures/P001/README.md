@@ -13,7 +13,7 @@ A clean case means this rule should not report the indicated case.
 
 ## Setup and interpretation
 
-- Legacy policy entry is marked unimplemented in the catalog. Expect no P-rule ID on the pinned revision; a hit encodes the intended policy. Ansible validator may report the corresponding modern lint ID.
+- Legacy policy entry is marked unimplemented. Expect no P001 on the current baseline. The Ansible validator may emit L037 or L057.
 
 ## Expected results
 

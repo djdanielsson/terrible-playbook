@@ -5,10 +5,26 @@
   tasks:
     - name: M031 trigger 1
       ansible.builtin.set_fact:
-        fixture_api_token: "synthetic-fixture-marker"
+        fixture_api_token: "{{ fixture_raw_token }}"
+      no_log: true
+    - name: M031 trigger 2
+      ansible.builtin.uri:
+        url: "https://api.invalid/token"
+        return_content: true
+      register:
+        fixture_api_token: _task.result.json.token
+      no_log: true
     - name: M031 control 1
       ansible.builtin.set_fact:
-        fixture_color: "blue"
+        fixture_api_token: "{{ fixture_raw_token | ansible.builtin.register_secret }}"
+      no_log: true
     - name: M031 control 2
-      ansible.builtin.register_secret:
-        secret: "{{ fixture_api_token }}"
+      ansible.builtin.uri:
+        url: "https://api.invalid/token"
+        return_content: true
+      register:
+        fixture_api_token: _task.result.json.token | ansible.builtin.register_secret
+      no_log: true
+    - name: M031 control 3
+      ansible.builtin.set_fact:
+        fixture_color: "blue"

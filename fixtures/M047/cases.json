@@ -1,22 +1,36 @@
 {
   "playbook": "playbook.yml",
   "notes": [
-    "Static Python source only. Core API deprecation is version-dependent."
+    "Target ansible-core >=2.23. The M040 fixture covers Python plugin calls separately."
   ],
   "cases": [
     {
-      "path": "plugins/inventory/example_hit.py",
-      "anchor": "self._set_composite_vars({}, variables, 'fixture_host', disable_lookups=False)",
+      "path": "inventory/legacy_true.yml",
+      "anchor": "disable_lookups: true",
       "expect": "hit",
-      "reason": "No-op inventory plugin option is set explicitly.",
-      "line": 10
+      "reason": "Deprecated top-level constructed inventory option even when true.",
+      "line": 3
     },
     {
-      "path": "plugins/inventory/example_clean.py",
-      "anchor": "self._set_composite_vars({}, variables, 'fixture_host')",
+      "path": "inventory/legacy_false.yml",
+      "anchor": "disable_lookups: false",
+      "expect": "hit",
+      "reason": "Deprecated option even when false.",
+      "line": 3
+    },
+    {
+      "path": "inventory/current.yml",
+      "anchor": "compose:",
       "expect": "clean",
-      "reason": "No obsolete option is supplied.",
-      "line": 10
+      "reason": "Constructed inventory omits the obsolete setting.",
+      "line": 3
+    },
+    {
+      "path": "inventory/static.yml",
+      "anchor": "disable_lookups:",
+      "expect": "clean",
+      "reason": "Static inventory uses the same spelling as a group name, not a plugin option.",
+      "line": 2
     }
   ],
   "id": "M047",

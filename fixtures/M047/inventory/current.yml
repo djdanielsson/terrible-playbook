@@ -1,0 +1,4 @@
+---
+plugin: ansible.builtin.constructed
+compose:
+  fixture_color: inventory_hostname

@@ -1,4 +1,0 @@
----
-- name: Display vendor fixture
-  ansible.builtin.debug:
-    msg: fixture

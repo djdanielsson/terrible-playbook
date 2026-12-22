@@ -1,0 +1,5 @@
+---
+plugin: ansible.builtin.constructed
+disable_lookups: true
+compose:
+  fixture_color: '"blue"'

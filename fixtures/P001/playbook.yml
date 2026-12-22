@@ -4,7 +4,7 @@
   gather_facts: false
   tasks:
     - name: P001 trigger
-      zz_apme_fixture.zz_missing.zz_action: {}
+      zz_apme_fixture_missing_module: {}
     - name: P001 control
       ansible.builtin.debug:
         msg: fixture

@@ -11,14 +11,14 @@ A clean case means this rule should not report the indicated case.
 
 ## Setup and interpretation
 
-- The unknown action may also trigger a parser or syntax-check diagnostic.
+- The unknown action may also trigger a parser or syntax-check diagnostic. A bare name avoids requiring a nonexistent Galaxy collection just to exercise module resolution.
 
 ## Expected results
 
 | Expect | Source | Anchor | Rationale |
 | --- | --- | --- | --- |
-| **hit** | [`playbook.yml:6`](playbook.yml#L6) | name: L037 trigger | The action cannot resolve to any installed module. |
-| **clean** | [`playbook.yml:8`](playbook.yml#L8) | name: L037 control | Core debug module resolves. |
+| **hit** | [`playbook.yml:6`](playbook.yml#L6) | name: L037 trigger | The unqualified action cannot resolve to any installed module. |
+| **clean** | [`playbook.yml:8`](playbook.yml#L8) | name: L037 control | Core debug resolves. |
 
 ## Scan
 
