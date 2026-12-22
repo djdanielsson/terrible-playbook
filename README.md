@@ -1,27 +1,30 @@
-# terrible-playbook
+# M047
 
-A deliberately terrible Ansible playbook designed to trigger every possible
-[APME](https://github.com/ansible/apme) validation rule. This repo exists
-for demo and testing purposes — **do not use this as a reference for writing
-Ansible content.**
+Inventory plugin disable_lookups argument has no effect (removed in 2.23)
 
-## What's wrong with it?
+Validator: **Native**. Scope: **inventory**.
+Primary playbook: [playbook.yml](playbook.yml).
 
-Everything. This playbook violates ~50 lint, modernization, risk, policy,
-and secrets-detection rules simultaneously, including:
+These are static fixtures for APME. Do not execute them with Ansible.
+The expectations follow the documented intent. Incidental findings from other rules are allowed.
+A clean case means this rule should not report the indicated case.
 
-- Short module names instead of FQCN
-- `shell` where `command` suffices, `command` where a module exists
-- Missing `changed_when`, `mode`, `name`, `no_log`
-- Hardcoded secrets (API keys, passwords, private keys)
-- Deprecated bare `include`, `with_items`, Python 2 interpreter
-- Parameterized command execution, downloads from untrusted sources
-- Argspec violations on `community.general` modules
-- Tabs in YAML, bad Jinja spacing, implicit state
-- A role with no `meta/main.yml`
+## Setup and interpretation
 
-## Usage
+- Static Python source only. Core API deprecation is version-dependent.
+
+## Expected results
+
+| Expect | Source | Anchor | Rationale |
+| --- | --- | --- | --- |
+| **hit** | [`plugins/inventory/example_hit.py:10`](plugins/inventory/example_hit.py#L10) | self._set_composite_vars({}, variables, 'fixture_host', disable_lookups=False) | No-op inventory plugin option is set explicitly. |
+| **clean** | [`plugins/inventory/example_clean.py:10`](plugins/inventory/example_clean.py#L10) | self._set_composite_vars({}, variables, 'fixture_host') | No obsolete option is supplied. |
+
+## Scan
 
 ```bash
-apme scan /path/to/terrible-playbook
+apme check --json -vv --skip-dep-scan .
 ```
+
+For initial findings, use the assessment view or the assessment tool on branch `apme/fixtures/all`.
+The CLI can format and apply automatic fixes in memory before returning its final findings. Inspect the initial findings, the proposed diff, and the validator diagnostics before interpreting an empty final report.

@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Static Python source only. Core API deprecation is version-dependent."
+  ],
+  "cases": [
+    {
+      "path": "plugins/inventory/example_hit.py",
+      "anchor": "self._set_composite_vars({}, variables, 'fixture_host', disable_lookups=False)",
+      "expect": "hit",
+      "reason": "No-op inventory plugin option is set explicitly.",
+      "line": 10
+    },
+    {
+      "path": "plugins/inventory/example_clean.py",
+      "anchor": "self._set_composite_vars({}, variables, 'fixture_host')",
+      "expect": "clean",
+      "reason": "No obsolete option is supplied.",
+      "line": 10
+    }
+  ],
+  "id": "M047",
+  "validator": "Native",
+  "description": "Inventory plugin disable_lookups argument has no effect (removed in 2.23)",
+  "implemented": true,
+  "scope": "inventory"
+}
