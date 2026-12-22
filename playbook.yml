@@ -1,0 +1,28 @@
+---
+- name: Check M006 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: M006 trigger 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      become: true
+      ignore_errors: true
+    - name: M006 control 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      become: false
+      ignore_errors: true
+    - name: M006 control 2
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      become: true
+      ignore_errors: false
+    - name: M006 control 3
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      ignore_errors: true
