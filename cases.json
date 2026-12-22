@@ -1,0 +1,32 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L015 trigger 1",
+      "expect": "hit",
+      "reason": "A when expression is wrapped in Jinja delimiters.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L015 trigger 2",
+      "expect": "hit",
+      "reason": "Wrapping an entry in a condition list is equally redundant.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L015 control 1",
+      "expect": "clean",
+      "reason": "when evaluates its expression directly.",
+      "line": 18
+    }
+  ],
+  "id": "L015",
+  "validator": "OPA",
+  "description": "Avoid Jinja in when; use variables.",
+  "implemented": true,
+  "scope": "task"
+}

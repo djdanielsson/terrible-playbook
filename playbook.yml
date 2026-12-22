@@ -1,0 +1,22 @@
+---
+- name: Check L015 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L015 trigger 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when: "{{ fixture_enabled }}"
+    - name: L015 trigger 2
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when:
+        - fixture_ready | bool
+        - '{{ fixture_enabled | bool }}'
+    - name: L015 control 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when: fixture_enabled | bool
