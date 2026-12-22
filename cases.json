@@ -1,0 +1,46 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L046 trigger 1",
+      "expect": "hit",
+      "reason": "Free-form command lacks args.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L046 trigger 2",
+      "expect": "hit",
+      "reason": "Free-form shell lacks args.",
+      "line": 9
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L046 trigger 3",
+      "expect": "hit",
+      "reason": "Raw lacks args.",
+      "line": 12
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L046 control 1",
+      "expect": "clean",
+      "reason": "Explicit args are provided.",
+      "line": 15
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L046 control 2",
+      "expect": "clean",
+      "reason": "Named module parameters already express structured arguments; document if intent instead requires the literal args task keyword.",
+      "line": 20
+    }
+  ],
+  "id": "L046",
+  "validator": "Native",
+  "description": "Avoid raw/command/shell without args key.",
+  "implemented": true,
+  "scope": "task"
+}

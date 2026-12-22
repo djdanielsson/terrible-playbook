@@ -1,0 +1,23 @@
+---
+- name: Check L046 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L046 trigger 1
+      ansible.builtin.command: /usr/bin/printf fixture
+      changed_when: false
+    - name: L046 trigger 2
+      ansible.builtin.shell: /usr/bin/printf fixture
+      changed_when: false
+    - name: L046 trigger 3
+      ansible.builtin.raw: /usr/bin/printf %s fixture
+      changed_when: false
+    - name: L046 control 1
+      ansible.builtin.command: /usr/bin/printf fixture
+      args:
+        chdir: /tmp
+      changed_when: false
+    - name: L046 control 2
+      ansible.builtin.command:
+        cmd: "/usr/bin/printf fixture"
+      changed_when: false
