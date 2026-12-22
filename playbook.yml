@@ -1,0 +1,17 @@
+---
+- name: Named clean fixture play
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Show fixture label
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+
+- name: Use four space play indentation
+    # aligned with the indent under this play
+  hosts: apme_fixture_hosts
+  tasks:
+      - name: Use four space task indentation
+        ansible.builtin.debug:
+            msg: fixture

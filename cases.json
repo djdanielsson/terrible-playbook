@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "- name: Use four space task indentation",
+      "expect": "hit",
+      "reason": "Task sequence is indented four spaces from tasks instead of two.",
+      "line": 15
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Show fixture label",
+      "expect": "clean",
+      "reason": "Task uses standard two-space nesting.",
+      "line": 6
+    }
+  ],
+  "id": "L073",
+  "validator": "Native",
+  "description": "YAML should use 2-space indentation.",
+  "implemented": true,
+  "scope": "playbook"
+}
