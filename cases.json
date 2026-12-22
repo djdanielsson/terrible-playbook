@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M009 trigger 1",
+      "expect": "hit",
+      "reason": "Legacy with_items directive.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M009 trigger 2",
+      "expect": "hit",
+      "reason": "Templating a list does not modernize the directive.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M009 control 1",
+      "expect": "clean",
+      "reason": "Using loop with an explicit list.",
+      "line": 16
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M009 control 2",
+      "expect": "clean",
+      "reason": "No loop.",
+      "line": 21
+    }
+  ],
+  "id": "M009",
+  "validator": "OPA",
+  "description": "with_* loops are deprecated; use loop instead.",
+  "implemented": true,
+  "scope": "task"
+}
