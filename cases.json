@@ -1,0 +1,34 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Test with target core 2.19 or newer. Install the chosen versions of cisco.ios and arista.eos and record them in results. No device is present."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M011 trigger 1",
+      "expect": "hit",
+      "reason": "Network collection may need upgraded compatibility on 2.19.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M011 trigger 2",
+      "expect": "hit",
+      "reason": "Independent network collection supplies the same compatibility boundary.",
+      "line": 9
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M011 control 1",
+      "expect": "clean",
+      "reason": "Built-in debug is not a network collection module.",
+      "line": 12
+    }
+  ],
+  "id": "M011",
+  "validator": "OPA",
+  "description": "Network module may require collection upgrade for 2.19+ compatibility.",
+  "implemented": true,
+  "scope": "collection"
+}

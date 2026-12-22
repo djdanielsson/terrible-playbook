@@ -1,0 +1,15 @@
+---
+- name: Check M011 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: M011 trigger 1
+      cisco.ios.ios_command:
+        commands: [show version]
+    - name: M011 trigger 2
+      arista.eos.eos_command:
+        commands: [show version]
+    - name: M011 control 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
