@@ -1,0 +1,27 @@
+---
+- name: Check M030 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: M030 trigger 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when: 'fixture_enabled and ('
+    - name: M030 trigger 2
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when:
+        - 'fixture_enabled | bool'
+        - 'fixture_missing[0'
+    - name: M030 control 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when: '(fixture_enabled | default(false)) | bool'
+    - name: M030 control 2
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when: 'fixture_color == "("'

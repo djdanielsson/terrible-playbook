@@ -1,0 +1,41 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Runtime enforcement target is core 2.23."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M030 trigger 1",
+      "expect": "hit",
+      "reason": "Incomplete parenthesized expression fails parsing.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M030 trigger 2",
+      "expect": "hit",
+      "reason": "One list element contains an unclosed bracket.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M030 control 1",
+      "expect": "clean",
+      "reason": "Balanced expression.",
+      "line": 18
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M030 control 2",
+      "expect": "clean",
+      "reason": "Parenthesis inside a string literal is valid.",
+      "line": 23
+    }
+  ],
+  "id": "M030",
+  "validator": "Native",
+  "description": "Conditional expressions that fail Jinja2 parsing will error in 2.23 instead of being silently ignored",
+  "implemented": true,
+  "scope": "task"
+}
