@@ -1,0 +1,41 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Target ansible-core 2.19 or later and check the advisory semantics. A positive describes possible trust loss rather than a parser error."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Collect a synthetic command result",
+      "expect": "clean",
+      "reason": "Producer does not consume registered output.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Render registered output in a template",
+      "expect": "hit",
+      "reason": "A template consumes registered output on a trust-sensitive core.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Render a local literal in a template",
+      "expect": "clean",
+      "reason": "No registered or external variable is used.",
+      "line": 15
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Render a string resembling the registered name",
+      "expect": "clean",
+      "reason": "Literal string does not use Jinja.",
+      "line": 21
+    }
+  ],
+  "id": "M005",
+  "validator": "Native",
+  "description": "Registered variable used in Jinja template may be untrusted in 2.19+.",
+  "implemented": true,
+  "scope": "task"
+}
