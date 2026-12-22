@@ -11,7 +11,7 @@ A clean case means this rule should not report the indicated case.
 
 ## Setup and interpretation
 
-- AAP 2.5 introduced gateway paths. Legacy paths/modules are documented as removed in AAP 2.7. Module comparison requires versions of ansible.hub and ansible.platform that provide the relevant metadata.
+- AAP 2.5 introduced gateway paths. Legacy paths and modules are documented as removed in AAP 2.7. The legacy module cases need ansible.hub available. For another clean control on a deployment with ansible.platform installed, replace ansible.hub.ah_token with ansible.platform.token and expect no A002 on the replacement.
 
 ## Expected results
 
@@ -25,8 +25,8 @@ A clean case means this rule should not report the indicated case.
 | **hit** | [`playbook.yml:25`](playbook.yml#L25) | name: A002 trigger 6 | Deprecated user module should be replaced with ansible.platform.user. |
 | **clean** | [`playbook.yml:29`](playbook.yml#L29) | name: A002 control 1 | Controller route through AAP gateway. |
 | **clean** | [`playbook.yml:33`](playbook.yml#L33) | name: A002 control 2 | Hub route through AAP gateway. |
-| **clean** | [`playbook.yml:37`](playbook.yml#L37) | name: A002 control 3 | Uses the replacement platform module. |
-| **clean** | [`playbook.yml:40`](playbook.yml#L40) | name: A002 control 4 | Unrelated builtin action is clean. |
+| **clean** | [`playbook.yml:37`](playbook.yml#L37) | name: A002 control 3 | Gateway controller token API replaces legacy endpoints. |
+| **clean** | [`playbook.yml:41`](playbook.yml#L41) | name: A002 control 4 | Unrelated builtin action is clean. |
 
 ## Scan
 

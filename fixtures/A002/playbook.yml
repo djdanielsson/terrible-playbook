@@ -35,8 +35,9 @@
         method: GET
         url: "https://gateway.invalid/api/hub/v2/namespaces/"
     - name: A002 control 3
-      ansible.platform.token:
-        state: present
+      ansible.builtin.uri:
+        method: GET
+        url: https://gateway.invalid/api/controller/v2/tokens/
     - name: A002 control 4
       ansible.builtin.debug:
         msg: fixture
