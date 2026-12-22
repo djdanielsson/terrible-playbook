@@ -1,0 +1,15 @@
+---
+- name: Check L014 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L014 trigger
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when: fixture_result.changed
+    - name: L014 control
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      when: fixture_result.rc == 0
