@@ -4,7 +4,7 @@
   gather_facts: false
   tasks:
     - name: L037 trigger
-      zz_apme_fixture.zz_missing.zz_module: {}
+      zz_apme_fixture_missing_module: {}
     - name: L037 control
       ansible.builtin.debug:
         msg: fixture

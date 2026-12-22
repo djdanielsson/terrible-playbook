@@ -1,21 +1,21 @@
 {
   "playbook": "playbook.yml",
   "notes": [
-    "The unknown action may also trigger a parser or syntax-check diagnostic."
+    "The unknown action may also trigger a parser or syntax-check diagnostic. A bare name avoids requiring a nonexistent Galaxy collection just to exercise module resolution."
   ],
   "cases": [
     {
       "path": "playbook.yml",
       "anchor": "name: L037 trigger",
       "expect": "hit",
-      "reason": "The action cannot resolve to any installed module.",
+      "reason": "The unqualified action cannot resolve to any installed module.",
       "line": 6
     },
     {
       "path": "playbook.yml",
       "anchor": "name: L037 control",
       "expect": "clean",
-      "reason": "Core debug module resolves.",
+      "reason": "Core debug resolves.",
       "line": 8
     }
   ],
