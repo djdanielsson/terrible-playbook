@@ -1,0 +1,7 @@
+---
+- name: L093 trigger
+  ansible.builtin.set_fact:
+    fixture_role_color: "green"
+- name: L093 control
+  ansible.builtin.set_fact:
+    _fixture_role_selected_color: "green"
