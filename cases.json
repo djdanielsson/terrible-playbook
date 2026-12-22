@@ -1,0 +1,46 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Send synthetic payload using POST",
+      "expect": "hit",
+      "reason": "POST writes data to a destination selected by a variable.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Send synthetic payload using PUT",
+      "expect": "hit",
+      "reason": "PUT writes data to a destination selected by a variable.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Send synthetic payload using PATCH",
+      "expect": "hit",
+      "reason": "PATCH writes data to a destination selected by a variable.",
+      "line": 16
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Send to a fixed receiver",
+      "expect": "clean",
+      "reason": "The payload is variable but the destination is fixed.",
+      "line": 21
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Read through a variable endpoint",
+      "expect": "clean",
+      "reason": "GET without a payload is a read, rather than an outbound data transfer in the advisory's sense.",
+      "line": 26
+    }
+  ],
+  "id": "R105",
+  "validator": "Native",
+  "description": "Outbound transfer to a parameterized destination.",
+  "implemented": true,
+  "scope": "task"
+}
