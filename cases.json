@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Syntax check can fail at the playbook level. A valid task in a failing playbook only serves as a control after the bad task is removed."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L057 trigger",
+      "expect": "hit",
+      "reason": "An unknown module makes ansible-playbook syntax-check fail.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L057 control",
+      "expect": "clean",
+      "reason": "This task syntax is valid; remove the bad task in a temporary control run to verify zero L057.",
+      "line": 8
+    }
+  ],
+  "id": "L057",
+  "validator": "Ansible",
+  "description": "Syntax check via ansible-playbook --syntax-check.",
+  "implemented": true,
+  "scope": "playbook"
+}

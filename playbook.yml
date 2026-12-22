@@ -1,0 +1,11 @@
+---
+- name: Check L057 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L057 trigger
+      ansible.builtin.fixture_nonexistent_module: {}
+    - name: L057 control
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
