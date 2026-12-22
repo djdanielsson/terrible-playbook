@@ -1,0 +1,28 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Check the two collection roots as independent targets if your APME deployment discovers only one collection per project. For missing-file diagnostics, associate the finding with the collection root even if it reports a nearby manifest.",
+    "Repeat with version: experimental in a temporary copy to exercise invalid SemVer independently."
+  ],
+  "cases": [
+    {
+      "path": "collections/ansible_collections/sample/trigger/galaxy.yml",
+      "anchor": "",
+      "expect": "hit",
+      "reason": "Valid SemVer below the documented minimum.",
+      "line": null
+    },
+    {
+      "path": "collections/ansible_collections/sample/control/galaxy.yml",
+      "anchor": "",
+      "expect": "clean",
+      "reason": "Control version is valid SemVer and newer than the minimum.",
+      "line": null
+    }
+  ],
+  "id": "L114",
+  "validator": "Native",
+  "description": "Collection version must be valid semantic version 1.0.0 or newer.",
+  "implemented": true,
+  "scope": "collection"
+}

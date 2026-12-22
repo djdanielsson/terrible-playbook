@@ -1,0 +1,9 @@
+---
+namespace: sample
+name: control
+version: 1.2.3
+readme: README.md
+authors: [Fixture Author]
+description: Static APME fixture
+license: [MIT]
+repository: https://scm.invalid/sample/control
