@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L012 trigger 1",
+      "expect": "hit",
+      "reason": "APT package can change under the same playbook.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L012 trigger 2",
+      "expect": "hit",
+      "reason": "List form is also unpinned.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L012 control 1",
+      "expect": "clean",
+      "reason": "Package version is pinned.",
+      "line": 14
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L012 control 2",
+      "expect": "clean",
+      "reason": "The string latest in a path is unrelated.",
+      "line": 18
+    }
+  ],
+  "id": "L012",
+  "validator": "OPA",
+  "description": "Avoid state=latest; pin package versions.",
+  "implemented": true,
+  "scope": "task"
+}
