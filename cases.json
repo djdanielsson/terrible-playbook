@@ -1,0 +1,67 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Download the static fixture artifact",
+      "expect": "clean",
+      "reason": "Finding belongs to subsequent execution, not the download.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Invoke the statically sourced artifact",
+      "expect": "hit",
+      "reason": "Executes the precise destination of a preceding download even though the source URL is literal.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Download the variable fixture artifact",
+      "expect": "clean",
+      "reason": "A download alone does not execute its output.",
+      "line": 15
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Invoke the dynamically sourced artifact",
+      "expect": "hit",
+      "reason": "Executes the destination of a preceding templated download.",
+      "line": 20
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Only inspect the downloaded artifact",
+      "expect": "clean",
+      "reason": "Reading metadata is distinct from execution.",
+      "line": 24
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Invoke a separate similarly named artifact",
+      "expect": "clean",
+      "reason": "A substring match does not mean the downloaded file was executed.",
+      "line": 27
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Invoke an artifact before its download",
+      "expect": "clean",
+      "reason": "A download later in the sequence cannot be the source of this execution.",
+      "line": 31
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Download the later artifact",
+      "expect": "clean",
+      "reason": "The preceding execution occurred before this download.",
+      "line": 35
+    }
+  ],
+  "id": "R103",
+  "validator": "Native",
+  "description": "Task executes content downloaded by a preceding task.",
+  "implemented": true,
+  "scope": "task"
+}

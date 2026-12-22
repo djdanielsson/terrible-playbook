@@ -1,0 +1,39 @@
+---
+- name: Check R103 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Download the static fixture artifact
+      ansible.builtin.get_url:
+        url: "https://downloads.invalid/static.sh"
+        dest: "/tmp/apme-fixture/static.sh"
+        mode: "0644"
+    - name: Invoke the statically sourced artifact
+      ansible.builtin.command:
+        cmd: "/tmp/apme-fixture/static.sh"
+      changed_when: false
+    - name: Download the variable fixture artifact
+      ansible.builtin.get_url:
+        url: "{{ demo_download_url }}"
+        dest: "/tmp/apme-fixture/dynamic.sh"
+        mode: "0644"
+    - name: Invoke the dynamically sourced artifact
+      ansible.builtin.command:
+        cmd: "/tmp/apme-fixture/dynamic.sh"
+      changed_when: false
+    - name: Only inspect the downloaded artifact
+      ansible.builtin.stat:
+        path: "/tmp/apme-fixture/dynamic.sh"
+    - name: Invoke a separate similarly named artifact
+      ansible.builtin.command:
+        cmd: "/tmp/apme-fixture/dynamic.sh.bak"
+      changed_when: false
+    - name: Invoke an artifact before its download
+      ansible.builtin.command:
+        cmd: "/tmp/apme-fixture/later.sh"
+      changed_when: false
+    - name: Download the later artifact
+      ansible.builtin.get_url:
+        url: "https://downloads.invalid/later.sh"
+        dest: "/tmp/apme-fixture/later.sh"
+        mode: "0644"
