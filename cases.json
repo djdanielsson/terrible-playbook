@@ -1,0 +1,32 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L082 trigger 1",
+      "expect": "hit",
+      "reason": "Jinja template source lacks the .j2 extension.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L082 control 1",
+      "expect": "clean",
+      "reason": "Jinja template clearly marked with .j2.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L082 control 2",
+      "expect": "clean",
+      "reason": "Static copy source does not need the template suffix.",
+      "line": 16
+    }
+  ],
+  "id": "L082",
+  "validator": "Native",
+  "description": "Template source files should use .j2 extension.",
+  "implemented": true,
+  "scope": "task"
+}
