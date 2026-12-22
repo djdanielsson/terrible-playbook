@@ -1,0 +1,15 @@
+---
+- name: Check M001 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: M001 trigger 1
+      debug:
+        msg: fixture
+    - name: M001 trigger 2
+      ansible.legacy.debug:
+        msg: fixture
+    - name: M001 control 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1

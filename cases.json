@@ -1,0 +1,34 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Run against installed ansible-core, with no project-local module shadowing the debug action."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M001 trigger 1",
+      "expect": "hit",
+      "reason": "Core resolves this short name to ansible.builtin.debug.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M001 trigger 2",
+      "expect": "hit",
+      "reason": "Compatibility-qualified action may resolve to a different canonical name without a local override.",
+      "line": 9
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: M001 control 1",
+      "expect": "clean",
+      "reason": "Already uses the canonical name.",
+      "line": 12
+    }
+  ],
+  "id": "M001",
+  "validator": "Ansible",
+  "description": "FQCN resolution \u2014 module resolved to a different canonical name.",
+  "implemented": true,
+  "scope": "task"
+}
