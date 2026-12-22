@@ -1,0 +1,21 @@
+---
+- name: Check M003 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: M003 trigger 1
+      ansible.builtin.yum:
+        name: fixture-package
+        state: present
+    - name: M003 trigger 2
+      ansible.builtin.systemd:
+        name: fixture-service
+        state: started
+    - name: M003 control 1
+      ansible.builtin.dnf:
+        name: "fixture-package"
+        state: "present"
+    - name: M003 control 2
+      ansible.builtin.systemd_service:
+        name: "fixture-service"
+        state: "started"
