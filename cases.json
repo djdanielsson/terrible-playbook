@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L071 trigger 1",
+      "expect": "hit",
+      "reason": "Copy renders inline Jinja in content.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L071 trigger 2",
+      "expect": "hit",
+      "reason": "A Jinja statement also makes content dynamic.",
+      "line": 11
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L071 control 1",
+      "expect": "clean",
+      "reason": "Literal copy content needs no template.",
+      "line": 16
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L071 control 2",
+      "expect": "clean",
+      "reason": "Dedicated template module renders Jinja.",
+      "line": 21
+    }
+  ],
+  "id": "L071",
+  "validator": "OPA",
+  "description": "Consider using template instead of copy with Jinja content.",
+  "implemented": true,
+  "scope": "task"
+}
