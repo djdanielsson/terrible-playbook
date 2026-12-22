@@ -1,0 +1,10 @@
+---
+galaxy_info:
+  role_name: fixture
+  author: Fixture Author
+  description: Fixture role metadata
+  license: MIT
+  min_ansible_version: "2.18"
+  version: '1.2.3'
+  galaxy_tags: [fixture]
+dependencies: []

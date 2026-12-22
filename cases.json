@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "role: nonsemver_role",
+      "expect": "hit",
+      "reason": "Role Galaxy version is not semantic.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "role: semver_role",
+      "expect": "clean",
+      "reason": "Role Galaxy version uses major.minor.patch.",
+      "line": 7
+    }
+  ],
+  "id": "L052",
+  "validator": "Native",
+  "description": "Galaxy version in meta should be semantic.",
+  "implemented": true,
+  "scope": "role"
+}
