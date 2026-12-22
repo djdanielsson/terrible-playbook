@@ -1,0 +1,11 @@
+---
+- name: Check L064 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L064 trigger 1
+      ansible.builtin.meta: end_play
+    - name: L064 control 1
+      ansible.builtin.meta: end_host
+    - name: L064 control 2
+      ansible.builtin.meta: flush_handlers

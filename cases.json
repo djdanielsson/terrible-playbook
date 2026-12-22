@@ -1,0 +1,32 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L064 trigger 1",
+      "expect": "hit",
+      "reason": "Ends the entire play.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L064 control 1",
+      "expect": "clean",
+      "reason": "Ends the play for only the current host.",
+      "line": 8
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L064 control 2",
+      "expect": "clean",
+      "reason": "Unrelated meta operation.",
+      "line": 10
+    }
+  ],
+  "id": "L064",
+  "validator": "OPA",
+  "description": "Avoid meta end_play; prefer meta end_host.",
+  "implemented": true,
+  "scope": "task"
+}
