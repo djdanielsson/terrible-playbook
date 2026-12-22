@@ -1,0 +1,21 @@
+---
+- name: Check R109 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Import an RPM trust key from a variable
+      ansible.builtin.rpm_key:
+        key: "{{ demo_key_url }}"
+        state: "present"
+    - name: Import an APT trust key with a variable ID
+      ansible.builtin.apt_key:
+        id: "{{ demo_key_id }}"
+        state: "present"
+    - name: Import an RPM trust key from a fixed source
+      ansible.builtin.rpm_key:
+        key: "https://packages.invalid/fixture.gpg"
+        state: "present"
+    - name: Display the key location
+      ansible.builtin.debug:
+        msg: "{{ demo_key_url }}"
+        verbosity: 1
