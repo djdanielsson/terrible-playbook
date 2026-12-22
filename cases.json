@@ -1,0 +1,39 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Install a variable package",
+      "expect": "hit",
+      "reason": "The package name is selected by a variable.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Install a mixed package list",
+      "expect": "hit",
+      "reason": "A single parameterized element makes the package set variable.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Install fixed packages",
+      "expect": "clean",
+      "reason": "All package names are literals.",
+      "line": 14
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Remove a variable package",
+      "expect": "clean",
+      "reason": "Package removal is outside the documented installation advisory.",
+      "line": 18
+    }
+  ],
+  "id": "R113",
+  "validator": "Native",
+  "description": "Package installation uses a parameterized package name.",
+  "implemented": true,
+  "scope": "task"
+}
