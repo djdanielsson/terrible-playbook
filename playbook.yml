@@ -1,0 +1,14 @@
+---
+- name: Check P002 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: P002 trigger
+      ansible.builtin.copy:
+        content: "fixture"
+        dest: "/tmp/apme-fixture/output"
+        oops: true
+    - name: P002 control
+      ansible.builtin.copy:
+        content: "fixture"
+        dest: "/tmp/apme-fixture/output"

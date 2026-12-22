@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Legacy policy entry is marked unimplemented in the catalog. Expect no P-rule ID on the pinned revision; a hit encodes the intended policy. Ansible validator may report the corresponding modern lint ID."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: P002 trigger",
+      "expect": "hit",
+      "reason": "oops is not a documented copy argument.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: P002 control",
+      "expect": "clean",
+      "reason": "Supported copy mapping.",
+      "line": 11
+    }
+  ],
+  "id": "P002",
+  "validator": "Ansible",
+  "description": "Validate module argument keys (Ansible required).",
+  "implemented": false,
+  "scope": "task"
+}
