@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "role: dash-fixture",
+      "expect": "hit",
+      "reason": "A hyphen occurs in the role directory and reference.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "role: underscore_fixture",
+      "expect": "clean",
+      "reason": "Underscores are allowed.",
+      "line": 7
+    }
+  ],
+  "id": "L074",
+  "validator": "Native",
+  "description": "Role names should not contain dashes.",
+  "implemented": true,
+  "scope": "role"
+}
