@@ -1,0 +1,32 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "- ansible.builtin.debug:",
+      "expect": "hit",
+      "reason": "Missing name.",
+      "line": 10
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: \"\"",
+      "expect": "hit",
+      "reason": "Empty name does not identify the task.",
+      "line": 13
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: Show fixture label",
+      "expect": "clean",
+      "reason": "Descriptive name is provided.",
+      "line": 6
+    }
+  ],
+  "id": "L024",
+  "validator": "OPA",
+  "description": "Task should have a name.",
+  "implemented": true,
+  "scope": "task"
+}
