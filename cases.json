@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Legacy policy entry is marked unimplemented in the catalog. Expect no P-rule ID on the pinned revision; a hit encodes the intended policy. Ansible validator may report the corresponding modern lint ID."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: P003 trigger",
+      "expect": "hit",
+      "reason": "Value is not an accepted state.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: P003 control",
+      "expect": "clean",
+      "reason": "directory is accepted.",
+      "line": 10
+    }
+  ],
+  "id": "P003",
+  "validator": "Ansible",
+  "description": "Validate module argument values (Ansible required).",
+  "implemented": false,
+  "scope": "task"
+}
