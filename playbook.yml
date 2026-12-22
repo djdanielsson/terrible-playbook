@@ -1,0 +1,24 @@
+---
+- name: Check L061 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L061 trigger 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      no_log: yes
+    - name: L061 trigger 2
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      no_log: False
+    - name: L061 control 1
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      no_log: true
+    - name: L061 control 2
+      ansible.builtin.debug:
+        msg: "yes"
+        verbosity: 1
