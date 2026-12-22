@@ -12,7 +12,7 @@ A clean case means this rule should not report the indicated case.
 ## Setup and interpretation
 
 - Check the two collection roots as independent targets if your APME deployment discovers only one collection per project. For missing-file diagnostics, associate the finding with the collection root even if it reports a nearby manifest.
-- The catalog does not state a size threshold; large and small files bracket the intent.
+- The documented example uses 500 lines. This fixture exceeds 500. As a boundary check in a temporary copy, trim the trailing comments to exactly 500 lines.
 
 ## Expected results
 
