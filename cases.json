@@ -1,0 +1,27 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "Check the two collection roots as independent targets if your APME deployment discovers only one collection per project. For missing-file diagnostics, associate the finding with the collection root even if it reports a nearby manifest."
+  ],
+  "cases": [
+    {
+      "path": "collections/ansible_collections/sample/trigger/galaxy.yml",
+      "anchor": "",
+      "expect": "hit",
+      "reason": "Collection has no changelog file.",
+      "line": null
+    },
+    {
+      "path": "collections/ansible_collections/sample/control/CHANGELOG.md",
+      "anchor": "",
+      "expect": "clean",
+      "reason": "Control specifies a changelog.",
+      "line": null
+    }
+  ],
+  "id": "L103",
+  "validator": "Native",
+  "description": "Collection should have a CHANGELOG file.",
+  "implemented": true,
+  "scope": "collection"
+}
