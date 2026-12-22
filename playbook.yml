@@ -1,0 +1,26 @@
+---
+- name: Enable escalation at play level
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  become: true
+  tasks:
+    - name: Read status under inherited escalation
+      ansible.builtin.debug:
+        msg: "fixture"
+        verbosity: 1
+
+- name: Explicitly disable play escalation
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  become: false
+  tasks:
+    - name: Enable escalation at task level
+      ansible.builtin.debug:
+        msg: "fixture"
+        verbosity: 1
+      become: true
+    - name: Explicitly disable task escalation
+      ansible.builtin.debug:
+        msg: "fixture"
+        verbosity: 1
+      become: false
