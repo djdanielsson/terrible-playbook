@@ -1,0 +1,14 @@
+---
+- name: Check L008 intent
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: L008 trigger
+      local_action:
+        module: ansible.builtin.debug
+        msg: fixture
+    - name: L008 control
+      ansible.builtin.debug:
+        msg: fixture
+        verbosity: 1
+      delegate_to: localhost

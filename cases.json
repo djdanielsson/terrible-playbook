@@ -1,0 +1,25 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L008 trigger",
+      "expect": "hit",
+      "reason": "Uses the legacy local_action shorthand.",
+      "line": 6
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "name: L008 control",
+      "expect": "clean",
+      "reason": "Uses the explicit delegate_to keyword.",
+      "line": 10
+    }
+  ],
+  "id": "L008",
+  "validator": "OPA",
+  "description": "Use delegate_to: localhost instead of local_action.",
+  "implemented": true,
+  "scope": "task"
+}
