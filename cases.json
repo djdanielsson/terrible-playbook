@@ -1,0 +1,34 @@
+{
+  "playbook": "playbook.yml",
+  "notes": [
+    "The last control asserts a conventional quoting exception. If the product requires double quotes without exception it should be recorded as a spec difference."
+  ],
+  "cases": [
+    {
+      "path": "playbook.yml",
+      "anchor": "'single quoted fixture'",
+      "expect": "hit",
+      "reason": "Single-quoted simple string is replaceable with double quotes.",
+      "line": 8
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "\"double quoted fixture\"",
+      "expect": "clean",
+      "reason": "Preferred style is already used.",
+      "line": 12
+    },
+    {
+      "path": "playbook.yml",
+      "anchor": "literal \"nested quotes\"",
+      "expect": "clean",
+      "reason": "Review whether intent exempts strings whose internal quotes would need escaping.",
+      "line": 16
+    }
+  ],
+  "id": "L099",
+  "validator": "Native",
+  "description": "Prefer double quotes for YAML string values.",
+  "implemented": true,
+  "scope": "playbook"
+}

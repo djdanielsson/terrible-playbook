@@ -1,0 +1,17 @@
+---
+- name: Named clean fixture play
+  hosts: apme_fixture_hosts
+  gather_facts: false
+  tasks:
+    - name: Show fixture label
+      ansible.builtin.debug:
+        msg: 'single quoted fixture'
+        verbosity: 1
+    - name: Double quoted control
+      ansible.builtin.debug:
+        msg: "double quoted fixture"
+        verbosity: 1
+    - name: Needed single quoting control
+      ansible.builtin.debug:
+        msg: 'literal "nested quotes"'
+        verbosity: 1
